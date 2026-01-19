@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://bpls2thgym8jo"]
+[gd_scene load_steps=9 format=3 uid="uid://bpls2thgym8jo"]
 
 [ext_resource type="Texture2D" uid="uid://dfmestd2liqg7" path="res://assets/enemys/slime/base.png" id="1_pelmp"]
 [ext_resource type="Script" uid="uid://bahfm6txt6uqp" path="res://scripts/enemys/enemy_slime.gd" id="1_q7gvy"]
 [ext_resource type="Texture2D" uid="uid://bss5umhnbmujv" path="res://assets/enemys/slime/eyes.png" id="2_q7gvy"]
+[ext_resource type="PackedScene" uid="uid://x2agxv71utca" path="res://scenes/enemys/attacks/enemy_slime_pellet.tscn" id="4_3oyyb"]
 
 [sub_resource type="Animation" id="Animation_pelmp"]
 resource_name = "eye_left"
@@ -66,6 +67,9 @@ _data = {
 &"eye_right": SubResource("Animation_q7gvy")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q7gvy"]
+size = Vector2(671.5, 664)
+
 [node name="enemy_slime" type="CharacterBody2D"]
 script = ExtResource("1_q7gvy")
 
@@ -74,8 +78,8 @@ texture = ExtResource("1_pelmp")
 
 [node name="eyes" type="Sprite2D" parent="."]
 modulate = Color(1.6968869, 1.6968869, 1.6968869, 1)
-position = Vector2(-4, -2)
-rotation = 0.029670598
+position = Vector2(4, -2)
+rotation = -0.029670598
 scale = Vector2(1.195, 1.195)
 texture = ExtResource("2_q7gvy")
 
@@ -83,3 +87,38 @@ texture = ExtResource("2_q7gvy")
 libraries = {
 &"": SubResource("AnimationLibrary_3oyyb")
 }
+
+[node name="side_left" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="side_left"]
+position = Vector2(-336, 0)
+scale = Vector2(1.001, 1)
+shape = SubResource("RectangleShape2D_q7gvy")
+debug_color = Color(0.84143424, 0.36909524, 0.2757657, 0.41960785)
+
+[node name="side_right" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="side_right"]
+position = Vector2(336, 0)
+scale = Vector2(1.001, 1)
+shape = SubResource("RectangleShape2D_q7gvy")
+debug_color = Color(0.1339716, 0.6291902, 0.44043288, 0.41960785)
+
+[node name="Timer 1" type="Timer" parent="."]
+
+[node name="Timer 2" type="Timer" parent="."]
+
+[node name="enemy_slime_pellet" parent="." instance=ExtResource("4_3oyyb")]
+z_index = 64
+position = Vector2(2.3841858e-07, 1)
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="area_entered" from="side_left" to="." method="_player_left_side"]
+[connection signal="area_entered" from="side_right" to="." method="_player_right_side"]

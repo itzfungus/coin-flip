@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://cbkhfawl4ryb0"]
+
+[ext_resource type="Texture2D" uid="uid://ddmji20eh0hh4" path="res://assets/GUI/HUD/hp_under.png" id="1_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://cmoklpx3gbysq" path="res://assets/GUI/HUD/hp_progress.png" id="2_5ysmq"]
+[ext_resource type="Texture2D" uid="uid://fb3iv7vpq5bu" path="res://assets/GUI/HUD/pellet_under.png" id="3_047uy"]
+[ext_resource type="Texture2D" uid="uid://xk2t1x1kfx4u" path="res://assets/GUI/HUD/pellet_progress.png" id="4_5pdws"]
+[ext_resource type="Texture2D" uid="uid://cft7whly120al" path="res://assets/GUI/HUD/clutch_under.png" id="5_hd3ao"]
+[ext_resource type="Texture2D" uid="uid://dg0pe6xl4a77k" path="res://assets/GUI/HUD/clutch_progress.png" id="6_0i1j5"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="pellet bar" type="TextureProgressBar" parent="Control"]
+visible = false
+layout_mode = 0
+offset_top = 19.0
+offset_right = 44.0
+offset_bottom = 36.0
+max_value = 3.0
+value = 3.0
+texture_under = ExtResource("3_047uy")
+texture_progress = ExtResource("4_5pdws")
+
+[node name="hp bar" type="TextureProgressBar" parent="Control"]
+layout_mode = 0
+offset_right = 48.0
+offset_bottom = 18.0
+max_value = 8.0
+value = 8.0
+texture_under = ExtResource("1_oo0fn")
+texture_progress = ExtResource("2_5ysmq")
+
+[node name="clutch bar" type="TextureProgressBar" parent="Control"]
+visible = false
+layout_mode = 0
+offset_left = 105.0
+offset_top = 61.0
+offset_right = 126.0
+offset_bottom = 90.0
+max_value = 8.0
+value = 8.0
+fill_mode = 3
+texture_under = ExtResource("5_hd3ao")
+texture_progress = ExtResource("6_0i1j5")

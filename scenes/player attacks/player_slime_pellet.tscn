@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://dyn8dwy5jna5g"]
+
+[ext_resource type="Texture2D" uid="uid://c6kpo8wtbsn26" path="res://assets/player/attacks/slime_pellet.png" id="1_sbfwc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f87rd"]
+radius = 7.499999
+height = 14.999998
+
+[node name="player_slime_pellet" type="CharacterBody2D"]
+scale = Vector2(0.4, 0.4)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_sbfwc")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("CapsuleShape2D_f87rd")

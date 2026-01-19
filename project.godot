@@ -19,6 +19,8 @@ config/icon="uid://lwjynf31af2b"
 
 window/size/mode=4
 window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+mouse_cursor/custom_image="uid://wcdk0gbdijeb"
 
 [input]
 
