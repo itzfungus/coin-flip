@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://drrao1xvb5vc4"]
+
+[ext_resource type="Texture2D" uid="uid://dntx6wgp353g5" path="res://assets/enemys/dummy/base.png" id="1_1gqoj"]
+[ext_resource type="Texture2D" uid="uid://dshymnug27gmy" path="res://assets/enemys/dummy/eyes.png" id="2_wivsf"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1gqoj"]
+radius = 9.0
+height = 18.0
+
+[node name="dummy" type="CharacterBody2D"]
+
+[node name="base" type="Sprite2D" parent="."]
+texture = ExtResource("1_1gqoj")
+
+[node name="eye" type="Sprite2D" parent="."]
+position = Vector2(-6, -4)
+rotation = -0.012217305
+scale = Vector2(1.195, 1.195)
+texture = ExtResource("2_wivsf")
+centered = false
+offset = Vector2(-2.385, -1.71)
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_1gqoj")
