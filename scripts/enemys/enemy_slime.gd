@@ -25,10 +25,6 @@ var pellet_firing : bool
 var target
 var hp 
 
-enum DuplicateFlags{
-	DuplicateFLag = 7
-}
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	hp = MAXHP
@@ -36,23 +32,8 @@ func _ready() -> void:
 
 
 func pellet_attack(attack_speed, number, damage, firerate):
-	#print_rich("[wave][b]NEW ATTACK![/b][/wave]")
-	#print_rich("attack speed is ", "[b]", str(attack_speed), "[/b]")
-	#print_rich("the [wave][color=lightblue]player[/color][/wave] spits outs ", "[i]", str(number), "[/i] pellets per shot!")
-	#print_rich("each shot deals ", "[color=red]", "[b]", "[wave]", str(damage), "[/wave]", "[/b]", "[/color]", " damage!")
-	#print_rich("the player has a firerate of ", "[wave]", str(firerate), "[/wave]", "!")
+	pass
 	
-	slime_pellet.duplicate(number)
-	duplicates += 1
-	if duplicates >> 1:
-		slime_pellet.look_at(target)
-		slime_pellet.velocity += target * slime_pellet.transform
-	#print_rich("the pellet has ", "[wave]", str(pellet_duplicates), "[/wave]" ," duplicates!")
-
-	
-
-func _process(delta: float) -> void:
-	label.text = str(pellet_firing)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:

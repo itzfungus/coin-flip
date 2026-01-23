@@ -1,9 +1,8 @@
-[gd_scene load_steps=9 format=3 uid="uid://bpls2thgym8jo"]
+[gd_scene load_steps=8 format=3 uid="uid://bpls2thgym8jo"]
 
 [ext_resource type="Texture2D" uid="uid://dfmestd2liqg7" path="res://assets/enemys/slime/base.png" id="1_pelmp"]
 [ext_resource type="Script" uid="uid://bahfm6txt6uqp" path="res://scripts/enemys/enemy_slime.gd" id="1_q7gvy"]
 [ext_resource type="Texture2D" uid="uid://bss5umhnbmujv" path="res://assets/enemys/slime/eyes.png" id="2_q7gvy"]
-[ext_resource type="PackedScene" uid="uid://x2agxv71utca" path="res://scenes/enemys/attacks/enemy_slime_pellet.tscn" id="4_3oyyb"]
 
 [sub_resource type="Animation" id="Animation_pelmp"]
 resource_name = "eye_left"
@@ -112,13 +111,11 @@ debug_color = Color(0.1339716, 0.6291902, 0.44043288, 0.41960785)
 
 [node name="Timer 2" type="Timer" parent="."]
 
-[node name="enemy_slime_pellet" parent="." instance=ExtResource("4_3oyyb")]
-z_index = 64
-position = Vector2(2.3841858e-07, 1)
-
 [node name="Label" type="Label" parent="."]
 offset_right = 40.0
 offset_bottom = 23.0
+
+[node name="pellet_spawnpoint" type="Marker2D" parent="."]
 
 [connection signal="area_entered" from="side_left" to="." method="_player_left_side"]
 [connection signal="area_entered" from="side_right" to="." method="_player_right_side"]
