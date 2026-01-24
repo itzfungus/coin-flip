@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="coin-flip"
+run/main_scene="uid://drt3gwi1dm75s"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 
