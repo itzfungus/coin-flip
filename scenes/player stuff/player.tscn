@@ -1,5 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://drt3gwi1dm75s"]
+[gd_scene load_steps=5 format=3 uid="uid://drt3gwi1dm75s"]
 
+[ext_resource type="Script" uid="uid://s7egp1hokuef" path="res://scripts/player stuff/player.gd" id="1_4xdku"]
 [ext_resource type="Texture2D" uid="uid://dlep31th3w53a" path="res://assets/player/body/default.png" id="1_nivmv"]
 [ext_resource type="Texture2D" uid="uid://dbptbs5hp1vii" path="res://assets/player/eyes/default.png" id="2_4xdku"]
 
@@ -7,6 +8,7 @@
 radius = 6.0
 
 [node name="player" type="CharacterBody2D"]
+script = ExtResource("1_4xdku")
 
 [node name="base" type="Sprite2D" parent="."]
 position = Vector2(0, -8)
