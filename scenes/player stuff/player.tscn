@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://drt3gwi1dm75s"]
+
+[ext_resource type="Texture2D" uid="uid://dlep31th3w53a" path="res://assets/player/body/default.png" id="1_nivmv"]
+[ext_resource type="Texture2D" uid="uid://dbptbs5hp1vii" path="res://assets/player/eyes/default.png" id="2_4xdku"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nivmv"]
+radius = 6.0
+
+[node name="player" type="CharacterBody2D"]
+
+[node name="base" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("1_nivmv")
+
+[node name="eyes" type="Sprite2D" parent="base"]
+modulate = Color(1.2810203, 1.3561262, 1.4687854, 1)
+position = Vector2(0, 1)
+texture = ExtResource("2_4xdku")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_nivmv")
