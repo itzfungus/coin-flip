@@ -10,7 +10,8 @@ texture = ExtResource("1_ophvr")
 [sub_resource type="TileSet" id="TileSet_2ih1v"]
 sources/0 = SubResource("TileSetAtlasSource_2fxv8")
 
-[node name="chess_board_world" type="Node"]
+[node name="chess_board_world" type="Node2D"]
+y_sort_enabled = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 scale = Vector2(5.095, 5.095)
