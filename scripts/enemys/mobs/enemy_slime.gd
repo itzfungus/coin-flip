@@ -7,5 +7,5 @@ extends CharacterBody2D
 
 func _physics_process(delta: float) -> void:
 	var direction = global_position.direction_to(player.global_position)
-	velocity = direction * SPEED * 10 * delta
+	velocity = direction * SPEED * 10
 	move_and_slide()
