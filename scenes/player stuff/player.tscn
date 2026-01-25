@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://drt3gwi1dm75s"]
+[gd_scene load_steps=7 format=3 uid="uid://drt3gwi1dm75s"]
 
 [ext_resource type="Script" uid="uid://s7egp1hokuef" path="res://scripts/player stuff/player.gd" id="1_4xdku"]
 [ext_resource type="Texture2D" uid="uid://dlep31th3w53a" path="res://assets/player/body/default.png" id="1_nivmv"]
@@ -6,7 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="4_3ytlk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nivmv"]
-radius = 6.0
+radius = 9.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3ytlk"]
+radius = 7.0
 
 [node name="player" type="CharacterBody2D"]
 script = ExtResource("1_4xdku")
@@ -20,9 +23,14 @@ modulate = Color(1.2810203, 1.3561262, 1.4687854, 1)
 position = Vector2(0, 1)
 texture = ExtResource("2_4xdku")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="collision_box" type="CollisionShape2D" parent="."]
 position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_nivmv")
 
 [node name="pellet_shooter" parent="." instance=ExtResource("4_3ytlk")]
 position = Vector2(0, -7)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_3ytlk")
+debug_color = Color(0.8239385, 0.3382635, 0.55746496, 0.41960785)
