@@ -1,5 +1,8 @@
-[gd_scene format=3 uid="uid://coxjaq1x1s0rn"]
+[gd_scene load_steps=2 format=3 uid="uid://coxjaq1x1s0rn"]
+
+[ext_resource type="Script" uid="uid://beth7eynsvrfp" path="res://scripts/global attacks/pellet_shooter.gd" id="1_kqmyr"]
 
 [node name="pellet_shooter" type="Marker2D"]
+script = ExtResource("1_kqmyr")
 
 [node name="shooting_point" type="Marker2D" parent="."]

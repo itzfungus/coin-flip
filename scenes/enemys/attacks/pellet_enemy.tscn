@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://uwt44vhos5wr"]
+
+[ext_resource type="Script" uid="uid://b0k3kht7wfxy5" path="res://scripts/player stuff/attacks/pellet_player.gd" id="1_6fq7y"]
+[ext_resource type="Texture2D" uid="uid://bppv2ohp7og78" path="res://assets/enemys/slime/attack.png" id="2_gqm1a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_il6rx"]
+radius = 8.0
+
+[node name="pellet_enemy" type="Area2D"]
+top_level = true
+scale = Vector2(0.65, 0.65)
+collision_layer = 0
+script = ExtResource("1_6fq7y")
+
+[node name="SlimePellet" type="Sprite2D" parent="."]
+texture = ExtResource("2_gqm1a")
+
+[node name="hitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_il6rx")
+debug_color = Color(0.8576736, 0.29065415, 0.5705274, 0.41960785)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
