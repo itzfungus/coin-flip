@@ -1,12 +1,14 @@
-[gd_scene load_steps=7 format=3 uid="uid://drt3gwi1dm75s"]
+[gd_scene load_steps=9 format=3 uid="uid://drt3gwi1dm75s"]
 
 [ext_resource type="Script" uid="uid://s7egp1hokuef" path="res://scripts/player stuff/player.gd" id="1_4xdku"]
 [ext_resource type="Texture2D" uid="uid://dlep31th3w53a" path="res://assets/player/body/default.png" id="1_nivmv"]
 [ext_resource type="Texture2D" uid="uid://dbptbs5hp1vii" path="res://assets/player/eyes/default.png" id="2_4xdku"]
 [ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="4_3ytlk"]
+[ext_resource type="Texture2D" uid="uid://ddmji20eh0hh4" path="res://assets/GUI/HUD/hp_under.png" id="5_jmtdh"]
+[ext_resource type="Texture2D" uid="uid://cmoklpx3gbysq" path="res://assets/GUI/HUD/hp_progress.png" id="6_lqsb0"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_nivmv"]
-radius = 9.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3ytlk"]
+size = Vector2(12, 12)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3ytlk"]
 radius = 7.0
@@ -25,12 +27,27 @@ texture = ExtResource("2_4xdku")
 
 [node name="collision_box" type="CollisionShape2D" parent="."]
 position = Vector2(0, -7)
-shape = SubResource("CircleShape2D_nivmv")
+shape = SubResource("RectangleShape2D_3ytlk")
 
 [node name="pellet_shooter" parent="." instance=ExtResource("4_3ytlk")]
 position = Vector2(0, -7)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="hurtbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
 position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_3ytlk")
 debug_color = Color(0.8239385, 0.3382635, 0.55746496, 0.41960785)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+offset_left = -12.0
+offset_top = -28.0
+offset_right = 36.0
+offset_bottom = -10.0
+scale = Vector2(0.5, 0.5)
+max_value = 10.0
+value = 10.0
+texture_under = ExtResource("5_jmtdh")
+texture_progress = ExtResource("6_lqsb0")
