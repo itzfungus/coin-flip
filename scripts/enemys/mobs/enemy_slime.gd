@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-var health = 10
+var health = 999999999999999999999999999999.99999999999999999999
 
 @onready var player: CharacterBody2D = $"../player"
 @onready var cooldown: Timer = $cooldown
@@ -18,6 +18,8 @@ func attack():
 func _physics_process(delta: float) -> void:
 	var direction = global_position.direction_to(player.global_position)
 	velocity = direction * SPEED * 10 * delta
+	
+	
 	move_and_slide()
 
 func take_damage(damage):

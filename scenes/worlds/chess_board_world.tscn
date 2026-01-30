@@ -28,4 +28,4 @@ position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 
 [node name="enemy_slime" parent="." instance=ExtResource("3_8dc4k")]
-position = Vector2(-72, -3)
+position = Vector2(-312, -6)
