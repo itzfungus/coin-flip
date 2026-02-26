@@ -1,105 +1,15 @@
-[gd_scene load_steps=7 format=3 uid="uid://2oa5wx4jdd1u"]
+[gd_scene format=3 uid="uid://2oa5wx4jdd1u"]
 
-[ext_resource type="Texture2D" uid="uid://bvh7e534kknd" path="res://assets/GUI/HUD/hp_tileset.png" id="1_ahwa4"]
-[ext_resource type="Script" uid="uid://d1524pvha3ubd" path="res://scripts/player stuff/hp_bar.gd" id="1_c357m"]
+[node name="HPbar" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c357m"]
-atlas = ExtResource("1_ahwa4")
-region = Rect2(44, 0, 22, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qd6im"]
-atlas = ExtResource("1_ahwa4")
-region = Rect2(22, 0, 22, 21)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lychw"]
-atlas = ExtResource("1_ahwa4")
-region = Rect2(0, 0, 22, 21)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_26b5x"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c357m")
-}],
-"loop": true,
-"name": &"full",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qd6im")
-}],
-"loop": true,
-"name": &"half",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_lychw")
-}],
-"loop": true,
-"name": &"none",
-"speed": 5.0
-}]
-
-[node name="HP_bar" type="Node2D"]
-script = ExtResource("1_c357m")
-
-[node name="HP_sprite_1" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_26b5x")
-animation = &"full"
-offset = Vector2(11, 0)
-
-[node name="HP_sprite_2" type="AnimatedSprite2D" parent="."]
-position = Vector2(24, 0)
-sprite_frames = SubResource("SpriteFrames_26b5x")
-animation = &"full"
-offset = Vector2(11, 0)
-
-[node name="HP_sprite_3" type="AnimatedSprite2D" parent="."]
-position = Vector2(48, 0)
-sprite_frames = SubResource("SpriteFrames_26b5x")
-animation = &"full"
-offset = Vector2(11, 0)
-
-[node name="HP_sprite_4" type="AnimatedSprite2D" parent="."]
-position = Vector2(72, 0)
-sprite_frames = SubResource("SpriteFrames_26b5x")
-animation = &"full"
-offset = Vector2(11, 0)
-
-[node name="HP_sprite_5" type="AnimatedSprite2D" parent="."]
-position = Vector2(96, 0)
-sprite_frames = SubResource("SpriteFrames_26b5x")
-animation = &"full"
-offset = Vector2(11, 0)
-
-[node name="HP_sprite_6" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, 23)
-sprite_frames = SubResource("SpriteFrames_26b5x")
-animation = &"full"
-offset = Vector2(11, 0)
-
-[node name="HP_sprite_7" type="AnimatedSprite2D" parent="."]
-position = Vector2(24, 23)
-sprite_frames = SubResource("SpriteFrames_26b5x")
-animation = &"full"
-offset = Vector2(11, 0)
-
-[node name="HP_sprite_8" type="AnimatedSprite2D" parent="."]
-position = Vector2(48, 23)
-sprite_frames = SubResource("SpriteFrames_26b5x")
-animation = &"full"
-offset = Vector2(11, 0)
-
-[node name="HP_sprite_9" type="AnimatedSprite2D" parent="."]
-position = Vector2(72, 23)
-sprite_frames = SubResource("SpriteFrames_26b5x")
-animation = &"full"
-offset = Vector2(11, 0)
-
-[node name="HP_sprite_10" type="AnimatedSprite2D" parent="."]
-position = Vector2(96, 23)
-sprite_frames = SubResource("SpriteFrames_26b5x")
-animation = &"full"
-offset = Vector2(11, 0)
+[node name="Label" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_right = 144.0
+offset_bottom = 75.0
+bbcode_enabled = true

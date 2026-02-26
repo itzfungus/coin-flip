@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://d1jsi1v2wodbm"]
+
+[ext_resource type="Texture2D" uid="uid://c16lvi1nn6nw5" path="res://assets/player/attacks/slime_clutch_firstframe.png" id="1_0nwho"]
+[ext_resource type="Script" uid="uid://cxleogls0anja" path="res://scripts/player stuff/attacks/slimeclutch_player.gd" id="1_g8fnt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g8fnt"]
+size = Vector2(11, 22.947498)
+
+[node name="slimeclutch_player" type="Area2D"]
+top_level = true
+z_index = 2
+position = Vector2(0, -6.52)
+collision_layer = 20
+collision_mask = 4
+script = ExtResource("1_g8fnt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 3
+position = Vector2(0, -4.999999)
+texture = ExtResource("1_0nwho")
+
+[node name="hitbox" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, -5.006251)
+shape = SubResource("RectangleShape2D_g8fnt")
+debug_color = Color(0.8576736, 0.29065415, 0.5705274, 0.41960785)
+
+[node name="despawner" type="Timer" parent="."]
+wait_time = 2.6
+autostart = true
+
+[node name="parrytimeframe" type="Timer" parent="."]
+wait_time = 0.4
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="despawner" to="." method="_on_despawner_timeout"]
+[connection signal="timeout" from="parrytimeframe" to="." method="_on_parrytimeframe_timeout"]

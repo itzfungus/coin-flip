@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dclcktgbs7wxr"]
+
+[ext_resource type="Script" uid="uid://ljtc76u0u018" path="res://scripts/global attacks/trail_spawner.gd" id="1_hokx1"]
+
+[node name="trail_spawner" type="Marker2D"]
+script = ExtResource("1_hokx1")
+
+[node name="spawnpoint" type="Marker2D" parent="."]

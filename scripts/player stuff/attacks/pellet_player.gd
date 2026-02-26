@@ -1,18 +1,21 @@
 extends Area2D
 
 var travelled_distance : float
+@onready var player = $"."
 
 func _physics_process(delta: float) -> void:
 	var direction := Vector2.RIGHT.rotated(rotation)
-	position += direction * 100.0 * delta # change this value with the attack speed PLEASE PLEASE PLEASE
+	position += direction * Stats.player_pellet_speed * delta 
 	
-	travelled_distance += 100 * delta
-	if travelled_distance > 1200:
+	travelled_distance += int(Stats.player_pellet_speed) * delta
+	if travelled_distance > Stats.player_pellet_range:
 		queue_free()
 		travelled_distance = 0
 	
 
 func _on_body_entered(body: Node2D) -> void:
+	Stats.coin_status = 0
 	queue_free()
 	if body.has_method("take_damage"):
-		body.take_damage(3) #CHANGE THIS VALUE WITH THE DAMAGE OMFG
+		body.take_damage(Stats.player_pellet_damage + Stats.player_base_damage)
+		queue_free()

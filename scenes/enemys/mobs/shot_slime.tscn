@@ -1,0 +1,127 @@
+[gd_scene load_steps=10 format=3 uid="uid://d1n8ekxwwb8k5"]
+
+[ext_resource type="Script" uid="uid://o6430gig17qy" path="res://scripts/enemys/mobs/shot_slime.gd" id="1_du7ra"]
+[ext_resource type="Texture2D" uid="uid://nm5iborl27m" path="res://assets/enemys/shot_slime/base.png" id="2_du7ra"]
+[ext_resource type="Texture2D" uid="uid://cak4c7fx8ml7d" path="res://assets/enemys/shot_slime/eyes.png" id="3_du7ra"]
+[ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="4_aylq4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lxbt8"]
+radius = 6.0
+
+[sub_resource type="Animation" id="Animation_jaq1w"]
+resource_name = "eyes_left"
+length = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("base/eyes:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.02617994]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("base/eyes:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-7, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_br32m"]
+resource_name = "eyes_right"
+length = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("base/eyes:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.02617994]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("base/eyes:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(7, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j606w"]
+_data = {
+&"eyes_left": SubResource("Animation_jaq1w"),
+&"eyes_right": SubResource("Animation_br32m")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lxbt8"]
+size = Vector2(1946, 1478.5)
+
+[node name="shot_slime" type="CharacterBody2D"]
+z_index = 2
+collision_layer = 6
+collision_mask = 23
+platform_floor_layers = 0
+script = ExtResource("1_du7ra")
+
+[node name="base" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("2_du7ra")
+
+[node name="eyes" type="Sprite2D" parent="base"]
+modulate = Color(1.9078391, 2.0181825, 2.1836977, 1)
+position = Vector2(7, 0)
+rotation = 0.02617994
+texture = ExtResource("3_du7ra")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_lxbt8")
+
+[node name="pellet_shooter" parent="." instance=ExtResource("4_aylq4")]
+position = Vector2(0, -7)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_j606w")
+}
+
+[node name="AreaRight" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaRight"]
+position = Vector2(973, 0.5)
+shape = SubResource("RectangleShape2D_lxbt8")
+
+[node name="AreaLeft" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLeft"]
+position = Vector2(-973, 0.75)
+shape = SubResource("RectangleShape2D_lxbt8")
+
+[node name="timerfirerate" type="Timer" parent="."]
+autostart = true
+
+[connection signal="body_entered" from="AreaRight" to="." method="_on_area_right_body_entered"]
+[connection signal="body_entered" from="AreaLeft" to="." method="_on_area_left_body_entered"]
+[connection signal="timeout" from="timerfirerate" to="." method="_on_timerfirerate_timeout"]

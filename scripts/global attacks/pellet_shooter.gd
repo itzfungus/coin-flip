@@ -15,3 +15,24 @@ func shoot_as_enemy():
 	new_pellet.global_position = shooting_point.global_position
 	new_pellet.global_rotation = shooting_point.global_rotation
 	shooting_point.add_child(new_pellet)
+
+func shoot_as_dizzy():
+	const PELLET = preload("res://scenes/enemys/attacks/pellet_dizzy.tscn")
+	var new_pellet = PELLET.instantiate()
+	new_pellet.global_position = shooting_point.global_position
+	new_pellet.global_rotation = shooting_point.global_rotation
+	shooting_point.add_child(new_pellet)
+
+func shoot_as_sunny():
+	const PELLET = preload("res://scenes/enemys/attacks/pellet_sunny.tscn")
+	var new_pellet = PELLET.instantiate()
+	new_pellet.global_position = shooting_point.global_position
+	new_pellet.global_rotation = shooting_point.global_rotation
+	shooting_point.add_child(new_pellet)
+
+func shoot_as_shot():
+	const PELLET = preload("res://scenes/enemys/attacks/pellet_shot.tscn")
+	var new_pellet = PELLET.instantiate()
+	new_pellet.global_position = shooting_point.global_position
+	new_pellet.global_rotation = shooting_point.global_rotation
+	shooting_point.add_child(new_pellet)

@@ -1,0 +1,21 @@
+extends Area2D
+
+@onready var sprite: Sprite2D = $Sprite2D
+var despawner_timeout := false
+
+func _process(delta: float) -> void:
+	if despawner_timeout:
+		sprite.modulate.a -= 0.007
+	
+	if sprite.modulate.a <= 0.2:
+		queue_free()
+	
+
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.has_method("take_damage"):
+		body.take_damage(Stats.ink_trail_damage)
+
+
+func _on_despawntimer_timeout() -> void:
+	despawner_timeout = true
