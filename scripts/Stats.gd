@@ -30,7 +30,7 @@ var coin_status := 0 # 0 not flipped, -1 debuff, 1 buff
 
 @export_category("player slime clutch constants")
 @export var player_clutch_damage := 1.0
-@export var player_clutch_knockback := 0.0
+@export var player_clutch_knockback := 8.0
 
 
 

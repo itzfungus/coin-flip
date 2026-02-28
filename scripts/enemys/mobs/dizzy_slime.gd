@@ -5,7 +5,9 @@ extends CharacterBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @export var enemy_dizzy_health := 3.0
 @onready var timerfirerate: Timer = $timerfirerate
+@onready var stuntimer: Timer = $stuntimer
 var firerate_timeout := false
+var stun := false
 
 func attack():
 	if randf() < 0.5:
@@ -23,14 +25,22 @@ func attack():
 
 func _physics_process(delta: float) -> void:
 	var direction = global_position.direction_to(player.global_position)
-	velocity = direction * Stats.enemy_dizzy_speed * 10 * delta
+	if stun != true:
+		velocity = direction * Stats.enemy_dizzy_speed * 10 * delta
+	elif stun:
+		velocity = lerp(velocity, Vector2(0,0), 0.3)
 	
 	if firerate_timeout:
 		attack()
 	
 	move_and_slide()
 
-func take_damage(damage):
+func take_damage(damage, knockback):
+	if knockback > 0:
+		stun = true
+		stuntimer.start()
+		velocity = -velocity * knockback
+	
 	enemy_dizzy_health -= damage
 	
 	
@@ -52,3 +62,7 @@ func _on_player_restart_game() -> void:
 
 func _on_timerfirerate_timeout() -> void:
 	firerate_timeout = true
+
+
+func _on_stuntimer_timeout() -> void:
+	stun = false

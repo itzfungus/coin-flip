@@ -26,6 +26,7 @@ gdscript/warnings/unassigned_variable=2
 [display]
 
 window/size/mode=4
+window/stretch/aspect="expand"
 mouse_cursor/custom_image="uid://wcdk0gbdijeb"
 mouse_cursor/custom_image_hotspot=Vector2(32, 32)
 

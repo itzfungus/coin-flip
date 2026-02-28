@@ -173,9 +173,13 @@ shape = SubResource("RectangleShape2D_lxbt8")
 wait_time = 0.13
 autostart = true
 
+[node name="stuntimer" type="Timer" parent="."]
+wait_time = 0.25
+
 [node name="trail_spawner" parent="." instance=ExtResource("4_sl622")]
 position = Vector2(0, -8)
 
 [connection signal="body_entered" from="AreaRight" to="." method="_on_area_right_body_entered"]
 [connection signal="body_entered" from="AreaLeft" to="." method="_on_area_left_body_entered"]
 [connection signal="timeout" from="timerfirerate" to="." method="_on_timerfirerate_timeout"]
+[connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]

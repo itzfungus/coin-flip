@@ -17,5 +17,5 @@ func _on_body_entered(body: Node2D) -> void:
 	Stats.coin_status = 0
 	queue_free()
 	if body.has_method("take_damage"):
-		body.take_damage(Stats.player_pellet_damage + Stats.player_base_damage)
+		body.take_damage(Stats.player_pellet_damage + Stats.player_base_damage, Stats.player_pellet_knockback)
 		queue_free()
