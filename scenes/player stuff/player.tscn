@@ -1,10 +1,11 @@
-[gd_scene load_steps=14 format=3 uid="uid://drt3gwi1dm75s"]
+[gd_scene load_steps=15 format=3 uid="uid://drt3gwi1dm75s"]
 
 [ext_resource type="Script" uid="uid://s7egp1hokuef" path="res://scripts/player stuff/player.gd" id="1_4xdku"]
 [ext_resource type="Texture2D" uid="uid://dlep31th3w53a" path="res://assets/player/body/default.png" id="1_nivmv"]
 [ext_resource type="Texture2D" uid="uid://dbptbs5hp1vii" path="res://assets/player/eyes/default.png" id="2_4xdku"]
 [ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="4_3ytlk"]
 [ext_resource type="PackedScene" uid="uid://2oa5wx4jdd1u" path="res://scenes/player stuff/hp_bar.tscn" id="5_i3rim"]
+[ext_resource type="Texture2D" uid="uid://dsmfllbs20kmi" path="res://assets/player/body/shadow.png" id="5_lqsb0"]
 [ext_resource type="FontFile" uid="uid://cmkmggypagq56" path="res://assets/GUI/fonts/Pixer Regular 400.otf" id="6_jmtdh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ytlk"]
@@ -103,6 +104,12 @@ modulate = Color(1.908, 2.019, 2.184, 1)
 position = Vector2(-7, 1)
 rotation = -0.02617994
 texture = ExtResource("2_4xdku")
+
+[node name="shadow" type="Sprite2D" parent="."]
+visible = false
+modulate = Color(0.65034926, 0.65034926, 0.65034926, 0.59607846)
+position = Vector2(0, 24)
+texture = ExtResource("5_lqsb0")
 
 [node name="collision_box" type="CollisionShape2D" parent="."]
 position = Vector2(0, -7)
