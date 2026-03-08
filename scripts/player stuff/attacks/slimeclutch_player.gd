@@ -13,9 +13,6 @@ func _on_despawner_timeout() -> void:
 func take_damage(damage):
 	pass
 
-func _on_hurtbox_area_entered(area: Area2D) -> void:
-	queue_free()
-
 
 func _on_parrytimeframe_timeout() -> void:
 	collision_layer = 3

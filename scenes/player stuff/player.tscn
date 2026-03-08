@@ -89,6 +89,8 @@ collision_layer = 9
 collision_mask = 9
 script = ExtResource("1_4xdku")
 
+[node name="shockwave_spawner" type="Marker2D" parent="."]
+
 [node name="clutch_spawner" type="Marker2D" parent="."]
 position = Vector2(0, -7)
 
@@ -166,6 +168,17 @@ autostart = true
 wait_time = 3.5
 autostart = true
 
+[node name="shockwave_cooldown" type="Timer" parent="."]
+wait_time = 2.5
+autostart = true
+
+[node name="shockwave_startup" type="Timer" parent="."]
+wait_time = 0.8
+
+[node name="stuntimer" type="Timer" parent="."]
+wait_time = 0.25
+one_shot = true
+
 [node name="area_left" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="area_left"]
@@ -174,6 +187,9 @@ shape = SubResource("WorldBoundaryShape2D_jmtdh")
 
 [connection signal="timeout" from="pellet_firerate" to="." method="_on_pellet_firerate_timeout"]
 [connection signal="timeout" from="slimeclutch_cooldown" to="." method="_on_slimeclutch_cooldown_timeout"]
+[connection signal="timeout" from="shockwave_cooldown" to="." method="_on_shockwave_cooldown_timeout"]
+[connection signal="timeout" from="shockwave_startup" to="." method="_on_shockwave_startup_timeout"]
+[connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]
 [connection signal="mouse_entered" from="area_left" to="." method="_on_area_left_mouse_entered"]
 [connection signal="mouse_exited" from="area_left" to="." method="_on_area_left_mouse_exited"]
 

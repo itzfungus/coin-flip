@@ -33,6 +33,12 @@ var coin_status := 0 # 0 not flipped, -1 debuff, 1 buff
 @export var player_clutch_knockback := 8.0
 
 
+@export_category("player shockwave constants")
+@export var player_shockwave_damage := 1.0
+@export var player_shockwave_knockback := 19.0
+@export var player_shockwave_attackspeed := 500.0
+
+
 
 @export_category("enemy constant variables")
 @export var enemy_slime_speed = 300.0

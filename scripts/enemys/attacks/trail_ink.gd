@@ -14,7 +14,7 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
-		body.take_damage(Stats.ink_trail_damage)
+		body.take_damage(Stats.ink_trail_damage, Stats.ink_trail_knockback)
 
 
 func _on_despawntimer_timeout() -> void:

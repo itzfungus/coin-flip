@@ -15,7 +15,7 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	queue_free()
 	if body.has_method("take_damage"):
-		body.take_damage(Stats.sunny_pellet_damage) #CHANGE THIS VALUE WITH THE DAMAGE OMFG
+		body.take_damage(Stats.sunny_pellet_damage, Stats.sunny_pellet_knockback) #CHANGE THIS VALUE WITH THE DAMAGE OMFG
 		queue_free()
 
 
