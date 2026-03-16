@@ -1,0 +1,8 @@
+extends Node
+
+var points : int
+var damage_dealt : float
+var enemys_killed : int
+var abilites : int = 3
+var coin_flips : int
+var enemys_alive : int = 0

@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://4en36rha4des"]
+
+[ext_resource type="Texture2D" uid="uid://ddmji20eh0hh4" path="res://assets/GUI/HUD/hp_under.png" id="1_0wett"]
+[ext_resource type="Texture2D" uid="uid://tafsssckbrim" path="res://assets/GUI/HUD/hp_over.png" id="2_wimwy"]
+[ext_resource type="Texture2D" uid="uid://cmoklpx3gbysq" path="res://assets/GUI/HUD/hp_progress.png" id="3_kvh6r"]
+
+[node name="health_bar" type="TextureProgressBar"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -18.0
+offset_right = 48.0
+grow_vertical = 0
+max_value = 2.0
+value = 2.0
+texture_under = ExtResource("1_0wett")
+texture_over = ExtResource("2_wimwy")
+texture_progress = ExtResource("3_kvh6r")

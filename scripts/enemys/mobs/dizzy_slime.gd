@@ -6,8 +6,12 @@ extends CharacterBody2D
 @export var enemy_dizzy_health := 3.0
 @onready var timerfirerate: Timer = $timerfirerate
 @onready var stuntimer: Timer = $stuntimer
+
 var firerate_timeout := false
 var stun := false
+
+func _ready() -> void:
+	Scores.enemys_alive += 1
 
 func attack():
 	if randf() < 0.5:
@@ -41,18 +45,23 @@ func take_damage(damage, knockback):
 		stuntimer.start()
 		velocity = -velocity * knockback
 	
+	Scores.damage_dealt += damage
+	
 	enemy_dizzy_health -= damage
 	
 	
 	if enemy_dizzy_health <= 0:
+		Scores.enemys_alive -= 1
+		Scores.enemys_killed += 1
+		Scores.points += 30
 		queue_free()
 
 
 
-func _on_area_right_body_entered(body: Node2D) -> void:
+func _on_area_right_body_entered(_body: Node2D) -> void:
 	animation_player.play("eye_right")
 
-func _on_area_left_body_entered(body: Node2D) -> void:
+func _on_area_left_body_entered(_body: Node2D) -> void:
 	animation_player.play("eye_left")
 
 

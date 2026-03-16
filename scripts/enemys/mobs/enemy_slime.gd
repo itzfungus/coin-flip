@@ -10,6 +10,9 @@ extends CharacterBody2D
 var firerate_timeout := false
 var stun := false
 
+func _ready() -> void:
+	Scores.enemys_alive += 1
+
 func attack():
 	pellet_shooter.look_at(player.global_position)
 	pellet_shooter.shoot_as_enemy()
@@ -40,15 +43,20 @@ func take_damage(damage, knockback):
 	
 	enemy_slime_health -= damage
 	
+	Scores.damage_dealt += damage
 	
 	if enemy_slime_health <= 0:
+		Scores.enemys_alive -= 1
+		Scores.points += 25
+		Scores.enemys_killed += 1
+		
 		queue_free()
 
 
-func _on_area_right_body_entered(body: Node2D) -> void:
+func _on_area_right_body_entered(_body: Node2D) -> void:
 	animation_player.play("eyes_right")
 
-func _on_area_left_body_entered(body: Node2D) -> void:
+func _on_area_left_body_entered(_body: Node2D) -> void:
 	animation_player.play("eyes_left")
 
 

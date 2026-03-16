@@ -10,14 +10,15 @@ extends CharacterBody2D
 var firerate_timeout := false
 var stun := false
 
+func _ready() -> void:
+	Scores.enemys_alive += 1
+	pellet_shooter.look_at(player.global_position)
+
 func attack():
 	pellet_shooter.shoot_as_sunny()
 	pellet_shooter.rotation_degrees += randi_range(15, 45)
 	
 	firerate_timeout = false
-
-func _ready() -> void:
-	pellet_shooter.look_at(player.global_position)
 
 func _physics_process(delta: float) -> void:
 	var direction = global_position.direction_to(player.global_position)
@@ -39,15 +40,19 @@ func take_damage(damage, knockback):
 	
 	sunny_slime_health -= damage
 	
+	Scores.damage_dealt += damage
 	
 	if sunny_slime_health <= 0:
+		Scores.enemys_alive -= 1
+		Scores.enemys_killed += 1
+		Scores.points += 30
 		queue_free()
 
 
-func _on_area_right_body_entered(body: Node2D) -> void:
+func _on_area_right_body_entered(_body: Node2D) -> void:
 	animation_player.play("eyes_right")
 
-func _on_area_left_body_entered(body: Node2D) -> void:
+func _on_area_left_body_entered(_body: Node2D) -> void:
 	animation_player.play("eyes_left")
 
 

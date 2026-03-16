@@ -1,7 +1,9 @@
 extends Node2D
 
+var player_alive := true
+
 func spawn_mob():
-	var new_mob
+	var new_mob := preload("res://scenes/enemys/mobs/enemy_slime.tscn").instantiate()
 	
 	var random_int = randi_range(0, 100)
 	
@@ -26,10 +28,19 @@ func _ready() -> void:
 	spawn_mob()
 
 func _on_timer_timeout() -> void:
-	spawn_mob()
+	if player_alive:
+		if Scores.enemys_alive < 36:
+			spawn_mob()
 
 
 func _on_player_restart_game() -> void:
+	
+	print("Coin Flips: ", str(Scores.coin_flips))
+	print("Enemys Killed: ", str(Scores.enemys_killed))
+	print("Damage dealt: ", str(Scores.damage_dealt))
+	print("points: ", str(Scores.points))
+	print("Abilitys: ", str(Scores.abilites))
+	
 	get_tree().reload_current_scene()
 	Stats.player_max_health = 1.0
 	Stats.player_health = Stats.player_max_health
@@ -38,3 +49,7 @@ func _on_player_restart_game() -> void:
 	Stats.coin_chance_debuff = 50
 	Stats.coin_status = 0
 	
+
+
+func _on_player_health_depleted() -> void:
+	player_alive = false

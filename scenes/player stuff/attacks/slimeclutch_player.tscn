@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://d1jsi1v2wodbm"]
+[gd_scene load_steps=7 format=3 uid="uid://d1jsi1v2wodbm"]
 
 [ext_resource type="Texture2D" uid="uid://c16lvi1nn6nw5" path="res://assets/player/attacks/slime_clutch_firstframe.png" id="1_0nwho"]
 [ext_resource type="Script" uid="uid://cxleogls0anja" path="res://scripts/player stuff/attacks/slimeclutch_player.gd" id="1_g8fnt"]
@@ -6,15 +6,53 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g8fnt"]
 size = Vector2(11, 22.947498)
 
+[sub_resource type="Animation" id="Animation_dobhc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(18.892157, 18.892157, 18.892157, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_g8fnt"]
+resource_name = "parry"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.3),
+"transitions": PackedFloat32Array(1, 1e-05, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(18.892157, 18.892157, 18.892157, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_brnhc"]
+_data = {
+&"RESET": SubResource("Animation_dobhc"),
+&"parry": SubResource("Animation_g8fnt")
+}
+
 [node name="slimeclutch_player" type="Area2D"]
 top_level = true
-z_index = 2
+z_index = 732
 position = Vector2(0, -6.52)
 collision_layer = 20
 collision_mask = 4
 script = ExtResource("1_g8fnt")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(18.892157, 18.892157, 18.892157, 1)
 z_index = 3
 position = Vector2(0, -4.999999)
 texture = ExtResource("1_0nwho")
@@ -32,6 +70,17 @@ autostart = true
 wait_time = 0.4
 autostart = true
 
+[node name="parryslowmowindow" type="Timer" parent="."]
+wait_time = 0.78
+one_shot = true
+ignore_time_scale = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_brnhc")
+}
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="despawner" to="." method="_on_despawner_timeout"]
 [connection signal="timeout" from="parrytimeframe" to="." method="_on_parrytimeframe_timeout"]
+[connection signal="timeout" from="parryslowmowindow" to="." method="_on_parryslowmowindow_timeout"]

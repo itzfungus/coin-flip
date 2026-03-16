@@ -1,6 +1,97 @@
 extends Node
 
 
+@export_category("base_player constants")
+@export var base_player_max_health := 1.0
+@export var base_player_speed := 600.0
+@onready var base_player_health := Stats.player_max_health
+
+@export_category("base_player variables")
+@export var base_player_base_damage := 0.0
+@export var base_player_base_knockback := 0.0
+
+
+@export_category("base_player pellet constants")
+@export var base_player_pellet_speed := 100.0
+@export var base_player_pellet_range := 600
+@export var base_player_pellet_damage := 0.5
+@export var base_player_pellet_knockback := 0.0
+
+
+@export_category("base_player slime clutch constants")
+@export var base_player_clutch_damage := 1.0
+@export var base_player_clutch_knockback := 8.0
+
+
+@export_category("base_player shockwave constants")
+@export var base_player_shockwave_damage := 1.0
+@export var base_player_shockwave_knockback := 19.0
+@export var base_player_shockwave_attackspeed := 500.0
+
+
+
+@export_category("base_enemy constant variables")
+@export var base_enemy_slime_speed = 300.0
+#@export var base_enemy_slime_health := 2.0
+
+@export_category("base_enemy pellet constants")
+@export var base_enemy_pellet_speed := 100.0
+@export var base_enemy_pellet_range := 600
+@export var base_enemy_pellet_damage := 0.5
+@export var base_enemy_pellet_knockback := 0.0
+
+
+
+@export_category("base_dizzy constant variables")
+#@export var base_enemy_dizzy_health := 2.0
+@export var base_enemy_dizzy_speed = 300.0
+
+@export_category("base_dizzy pellet constants")
+@export var base_dizzy_pellet_speed := 100.0
+@export var base_dizzy_pellet_range := 600
+@export var base_dizzy_pellet_damage := 0.5
+@export var base_dizzy_pellet_knockback := 0.0
+
+
+
+@export_category("base_sunny constant variables")
+@export var base_sunny_slime_speed = 300.0
+#@export var base_sunny_slime_health := 2.0
+
+
+@export_category("base_sunny pellet constants")
+@export var base_sunny_pellet_speed := 100.0
+@export var base_sunny_pellet_range := 600
+@export var base_sunny_pellet_damage := 0.5
+@export var base_sunny_pellet_knockback := 0.0
+
+
+
+@export_category("base_shot constant variables")
+@export var base_shot_slime_speed = 300.0
+#@export var base_shot_slime_health := 2.0
+
+@export_category("base_shot pellet constants")
+@export var base_shot_pellet_speed := 100.0
+@export var base_shot_pellet_range := 600
+@export var base_shot_pellet_damage := 0.5
+@export var base_shot_pellet_knockback := 0.0
+
+@export_category("base_ink constant variables")
+@export var base_enemy_ink_speed = 470.0
+#@export var base_enemy_ink_health := 2.0
+
+@export_category("base_ink trail constants")
+@export var base_ink_trail_speed := 100.0
+@export var base_ink_trail_range := 600
+@export var base_ink_trail_damage := 0.5
+@export var base_ink_trail_knockback := 0.0
+
+
+
+
+
+
 
 @export_category("player constants")
 @export var player_max_health := 1.0

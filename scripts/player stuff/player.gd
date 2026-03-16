@@ -16,39 +16,50 @@ signal restart_game
 @onready var shadow: Sprite2D = $shadow
 @onready var shockwave_startup: Timer = $shockwave_startup
 @onready var stuntimer: Timer = $stuntimer
+@onready var i_timer: Timer = $i_timer
+@onready var base_sprite: Sprite2D = $base
+@onready var greatsword: Area2D = $greatsword
 
+
+
+var i_timeout := true
 var on_floor := true
-var direction : Vector2
-var pellet_firerate_timeout : bool
-var slimeclutch_timeout : bool
-var shock_timeout : bool
-var shockstartup_timeout : bool
 var stun := false
+var direction : Vector2
+var pellet_firerate_timeout := true
+var slimeclutch_timeout := true
+var shock_timeout := true
+var shockstartup_timeout : bool
 
 
 func _ready() -> void:
-	print(str(collision_layer))
-	print(str(collision_mask))
+	pass
 
 func take_damage(damage, knockback):
-	if knockback > 0:
-		stun = true
-		stuntimer.start()
-		velocity = -velocity * knockback
-	
-	Stats.player_health -= damage
+	if i_timeout:
+		animation_player.play("hurt")
+		if knockback > 0:
+			stun = true
+			stuntimer.start()
+			velocity = -velocity * knockback
+		
+		Stats.player_health -= damage
+		
+		i_timeout = false
+		i_timer.start()
 	
 	
 
 
 func action_check():
-	if Input.is_action_just_pressed("action_one") and not Stats.player_health <= 0 and pellet_firerate_timeout == true and on_floor:
+	if Input.is_action_pressed("action_one") and not Stats.player_health <= 0 and pellet_firerate_timeout == true and on_floor:
 		pellet_shooter.shoot_as_player()
 		pellet_firerate.start()
 		pellet_firerate_timeout = false
 	
-	if Input.is_action_just_pressed("action_two") and not Stats.player_health <= 0 and on_floor:
-		spawn_slime_clutch()
+	if Input.is_action_just_pressed("action_two") and not Stats.player_health <= 0:
+		if slimeclutch_timeout:
+			spawn_slime_clutch()
 		
 	
 	if Input.is_action_just_pressed("action_three") and not Stats.player_health <= 0:
@@ -57,8 +68,14 @@ func action_check():
 				on_floor = false
 				spawn_shockwave()
 	
-	if Input.is_action_pressed("action_restart") and Stats.player_health <= 0 and on_floor:
+	if Input.is_action_just_pressed("action_restart") and Stats.player_health <= 0:
 		emit_signal("restart_game")
+	
+	
+	if Input.is_action_pressed("action_slowed"):
+		Stats.player_speed = 400
+	else:
+		Stats.player_speed = Stats.base_player_speed
 	
 
 
@@ -78,11 +95,13 @@ func update_coin():
 		if not Stats.coin_status >= 1:
 			Stats.coin_status = 0
 		
+		Scores.coin_flips += 1
 		Stats.coin_status += 1
 	elif Input.is_action_just_pressed("action_coin") and random < Stats.coin_chance_buff:
 		if not Stats.coin_status <= -1:
 			Stats.coin_status = 0
 		
+		Scores.coin_flips += 1
 		Stats.coin_status -= 1
 	
 	if Stats.coin_status >= 1:
@@ -110,28 +129,31 @@ func floor_check(BoolValue):
 		collision_mask = 0
 
 func spawn_slime_clutch():
-	if slimeclutch_timeout == true:
-		const CLUTCH = preload("res://scenes/player stuff/attacks/slimeclutch_player.tscn")
-		var new_clutch = CLUTCH.instantiate()
-		var new_clutch_position := Vector2(get_global_mouse_position().x, get_global_mouse_position().y + 20.0)
-		new_clutch.global_position = new_clutch_position
-		clutch_spawner.add_child(new_clutch)
-		slimeclutch_timeout = false
+	const CLUTCH = preload("res://scenes/player stuff/attacks/slimeclutch_player.tscn")
+	var new_clutch = CLUTCH.instantiate()
+	new_clutch.global_position = get_global_mouse_position()
+	clutch_spawner.add_child(new_clutch)
+	slimeclutch_timeout = false
+	slimeclutch_cooldown.start()
 
 
 func spawn_shockwave():
 		
 	direction = global_position.direction_to(get_global_mouse_position()) 
-	var perm_mouse_position := get_global_mouse_position()
 		
 	shockwave_startup.start()
 		
 
 
+	
+
 
 func _physics_process(delta: float) -> void:
 	if not Stats.player_health <= 0 and on_floor:
-		direction = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		direction = Vector2(
+			Input.get_action_strength("move_right") - Input.get_action_strength("move_left"), 
+			Input.get_action_strength("move_down") - Input.get_action_strength("move_up")
+			)
 	
 	if on_floor and not stun:
 		velocity = direction.normalized() * Stats.player_speed * 10 * delta
@@ -144,9 +166,11 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 
 
-
 func _process(_delta: float) -> void:
 	pellet_shooter.look_at(get_global_mouse_position())
+	greatsword.look_at(get_global_mouse_position())
+	greatsword.global_rotation_degrees += 27.5
+	
 	
 	update_coin()
 	update_health_bar()
@@ -177,6 +201,12 @@ func _on_shockwave_cooldown_timeout() -> void:
 
 func _on_shockwave_startup_timeout() -> void:
 	if not on_floor:
+		i_timeout = false
+		i_timer.start()
+		
+		stun = true
+		stuntimer.start(0.7)
+		
 		const SHOCKWAVE = preload("res://scenes/player stuff/attacks/shockwave_player.tscn")
 		var new_shock = SHOCKWAVE.instantiate()
 		var new_shock_position := Vector2(global_position.x, global_position.y + 7.0)
@@ -189,3 +219,7 @@ func _on_shockwave_startup_timeout() -> void:
 
 func _on_stuntimer_timeout() -> void:
 	stun = false
+
+
+func _on_i_timer_timeout() -> void:
+	i_timeout = true

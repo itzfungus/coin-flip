@@ -10,6 +10,9 @@ extends CharacterBody2D
 var firerate_timeout := false
 var stun := false
 
+func _ready() -> void:
+	Scores.enemys_alive += 1
+
 func attack():
 	trail_spawner.spawn_trail_as_ink()
 	
@@ -36,10 +39,15 @@ func take_damage(damage, knockback):
 		stuntimer.start()
 		velocity = -velocity * knockback
 	
+	Scores.damage_dealt += damage
+	
 	enemy_ink_health -= damage
 	
 	
 	if enemy_ink_health <= 0:
+		Scores.enemys_alive -= 1
+		Scores.points += 35
+		Scores.enemys_killed += 1
 		queue_free()
 
 

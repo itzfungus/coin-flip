@@ -3,7 +3,7 @@ extends Area2D
 @onready var sprite: Sprite2D = $Sprite2D
 var despawner_timeout := false
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if despawner_timeout:
 		sprite.modulate.a -= 0.007
 	
