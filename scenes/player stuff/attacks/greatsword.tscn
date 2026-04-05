@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://dcugknxxfsciu"]
+
+[ext_resource type="Script" uid="uid://chb5v3i8ss42c" path="res://scripts/player stuff/attacks/greatsword.gd" id="1_0rqm6"]
+[ext_resource type="Texture2D" uid="uid://dpg22w6qpmaom" path="res://assets/player/attacks/greatsword.png" id="1_o04nc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0rqm6"]
+radius = 7.0
+height = 22.0
+
+[node name="greatsword" type="Marker2D"]
+rotation = -0.58119464
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(0, -15)
+collision_layer = 20
+collision_mask = 20
+script = ExtResource("1_0rqm6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+texture = ExtResource("1_o04nc")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1, -2)
+shape = SubResource("CapsuleShape2D_0rqm6")
+disabled = true
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

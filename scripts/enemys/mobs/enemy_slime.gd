@@ -3,19 +3,59 @@ extends CharacterBody2D
 
 @onready var player: CharacterBody2D = $"../player"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@export var enemy_slime_health := 3.0
 @onready var pellet_shooter: Marker2D = $pellet_shooter
 @onready var timerfirerate: Timer = $timerfirerate
 @onready var stuntimer: Timer = $stuntimer
+@export var enemy_slime_health := 3.0
 var firerate_timeout := false
 var stun := false
+var type := "enemy"
+
+func sprite_change() -> void:
+	if type == "enemy":
+		%base.texture = load("res://assets/enemys/slime/base.png")
+		%eyes.texture = load("res://assets/enemys/slime/eyes.png")
+	elif type == "dizzy":
+		%base.texture = load("res://assets/enemys/dizzy_slime/base.png")
+		%eyes.texture = load("res://assets/enemys/dizzy_slime/eyes.png")
+	elif type == "shot":
+		%base.texture = load("res://assets/enemys/shot_slime/base.png")
+		%eyes.texture = load("res://assets/enemys/shot_slime/eyes.png")
+	elif type == "sunny":
+		%base.texture = load("res://assets/enemys/sunny_slime/base.png")
+		%eyes.texture = load("res://assets/enemys/sunny_slime/eyes.png")
 
 func _ready() -> void:
+	sprite_change()
 	Scores.enemys_alive += 1
 
-func attack():
-	pellet_shooter.look_at(player.global_position)
-	pellet_shooter.shoot_as_enemy()
+func attack() -> void:
+	if type == "enemy":
+		pellet_shooter.look_at(player.global_position)
+		pellet_shooter.shoot_as_enemy("enemy")
+	elif type == "dizzy":
+		if randf() < 0.5:
+			pellet_shooter.look_at(player.global_position)
+			pellet_shooter.rotation_degrees += 20
+		else:
+			pellet_shooter.look_at(player.global_position)
+			pellet_shooter.rotation_degrees -= 20
+		pellet_shooter.shoot_as_enemy("dizzy")
+	elif type == "sunny":
+			pellet_shooter.rotation_degrees += randi_range(15, 45)
+			pellet_shooter.shoot_as_enemy("sunny")
+	elif type == "shot":
+			pellet_shooter.look_at(player.global_position)
+			pellet_shooter.shoot_as_enemy("shot")
+	
+			pellet_shooter.look_at(player.global_position)
+			pellet_shooter.rotation_degrees += 25
+			pellet_shooter.shoot_as_enemy("shot")
+	
+			pellet_shooter.look_at(player.global_position)
+			pellet_shooter.rotation_degrees -= 25
+			pellet_shooter.shoot_as_enemy("shot")
+	
 	
 	timerfirerate.start()
 	firerate_timeout = false
@@ -23,23 +63,37 @@ func attack():
 
 func _physics_process(delta: float) -> void:
 	var direction = global_position.direction_to(player.global_position)
-	if stun != true:
-		velocity = direction * Stats.enemy_slime_speed * 10 * delta
-	elif stun:
-		velocity = lerp(velocity, Vector2(0,0), 0.3)
+
+	if not PlayerProperties.game_paused:
+		if stun != true:
+			if type == "enemy":
+				velocity = direction * Stats.enemy_slime_speed * 10 * delta
+			elif type == "dizzy":
+				velocity = direction * Stats.enemy_dizzy_speed * 10 * delta
+			elif type == "shot":
+				velocity = direction * Stats.shot_slime_speed * 10 * delta
+			elif type == "sunny":
+				velocity = direction * Stats.sunny_slime_speed * 10 * delta
+		elif stun:
+			velocity = lerp(velocity, Vector2(0,0), 0.3)
 	
 	
-	if firerate_timeout:
-		attack()
+		if firerate_timeout:
+			attack()
+	else:
+		velocity = Vector2(0,0)
 	
 	
 	move_and_slide()
 
-func take_damage(damage, knockback):
+func take_damage(damage: float, knockback: float) -> void:
+	animation_player.play("hurt")
+	
 	if knockback > 0:
 		stun = true
 		stuntimer.start()
 		velocity = -velocity * knockback
+	
 	
 	enemy_slime_health -= damage
 	

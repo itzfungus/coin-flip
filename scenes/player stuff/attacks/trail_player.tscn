@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://r58i3u55js1f"]
+
+[ext_resource type="Script" uid="uid://dwrehn74xuddm" path="res://scripts/enemys/attacks/trail_ink.gd" id="1_g35va"]
+[ext_resource type="Texture2D" uid="uid://jfoeiki2tjvq" path="res://assets/enemys/ink/trail.png" id="2_stulq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_amnmu"]
+size = Vector2(14, 8)
+
+[node name="trail_player" type="Area2D"]
+top_level = true
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_g35va")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -8
+position = Vector2(0, -3)
+texture = ExtResource("2_stulq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_amnmu")
+
+[node name="despawntimer" type="Timer" parent="."]
+wait_time = 1.6999999999999995
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="despawntimer" to="." method="_on_despawntimer_timeout"]

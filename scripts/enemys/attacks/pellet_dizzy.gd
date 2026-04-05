@@ -3,13 +3,16 @@ extends Area2D
 var travelled_distance : float
 
 func _physics_process(delta: float) -> void:
-	var direction := Vector2.RIGHT.rotated(rotation)
-	position += direction * Stats.dizzy_pellet_speed * delta # change this value with the attack speed PLEASE PLEASE PLEASE
-	
-	travelled_distance += int(Stats.dizzy_pellet_speed) * delta
-	if travelled_distance > Stats.dizzy_pellet_range:
-		queue_free()
-		travelled_distance = 0
+	if not PlayerProperties.game_paused:
+		var direction := Vector2.RIGHT.rotated(rotation)
+		position += direction * Stats.dizzy_pellet_speed * delta # change this value with the attack speed PLEASE PLEASE PLEASE
+		
+		travelled_distance += int(Stats.dizzy_pellet_speed) * delta
+		if travelled_distance > Stats.dizzy_pellet_range:
+			queue_free()
+			travelled_distance = 0
+		
+		
 	
 
 func _on_body_entered(body: Node2D) -> void:

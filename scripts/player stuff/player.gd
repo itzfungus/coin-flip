@@ -1,13 +1,13 @@
 extends CharacterBody2D
 
-signal  health_depleted
+signal health_depleted
 signal restart_game
+signal coin_updated
 
 @onready var pellet_shooter: Marker2D = $pellet_shooter
 @onready var hurtbox: Area2D = $hurtbox
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var label: RichTextLabel = $HP_bar/Label
-@onready var coin_indicator: RichTextLabel = $"Coin indicator"
+@onready var eye_animation_player: AnimationPlayer = $eye_animation_player
+@onready var i_animation_player: AnimationPlayer = $i_animation_player
 @onready var pellet_firerate: Timer = $pellet_firerate
 @onready var shockwave_spawner: Marker2D = $shockwave_spawner
 @onready var clutch_spawner: Marker2D = $clutch_spawner
@@ -17,11 +17,18 @@ signal restart_game
 @onready var shockwave_startup: Timer = $shockwave_startup
 @onready var stuntimer: Timer = $stuntimer
 @onready var i_timer: Timer = $i_timer
+@onready var greatsword_animationplayer: AnimationPlayer = $greatsword/greatsword_animationplayer
+@onready var greatsword_cooldown: Timer = $greatsword_cooldown
+@onready var greatsword: Area2D = $greatsword/Area2D
+@onready var greatsword_marker: Marker2D = $greatsword
+@onready var trail_spawner: Marker2D = $trail_spawner
+@onready var trail_cooldown: Timer = $trail_cooldown
 @onready var base_sprite: Sprite2D = $base
-@onready var greatsword: Area2D = $greatsword
+@onready var i_coin_timer: Timer = $i_coin_timer
 
-
-
+var i_coin_timer_timeout := true
+var greatsword_timeout := true
+var looking_left : bool
 var i_timeout := true
 var on_floor := true
 var stun := false
@@ -30,14 +37,24 @@ var pellet_firerate_timeout := true
 var slimeclutch_timeout := true
 var shock_timeout := true
 var shockstartup_timeout : bool
+var trail_timeout := true
 
+func hp_regen() -> void:
+	if randf_range(0, 25) == 1:
+		Stats.player_health += 0.5
+		Scores.enemys_killed -= 1
+	
+
+func property_check() -> void:
+	if PlayerProperties.attack_dir["primary"] != "greatsword":
+		greatsword.visible = false
 
 func _ready() -> void:
-	pass
+	property_check()
 
-func take_damage(damage, knockback):
-	if i_timeout:
-		animation_player.play("hurt")
+func take_damage(damage: float, knockback: float) -> void:
+	if i_timeout or i_coin_timer_timeout:
+		i_animation_player.play("hurt")
 		if knockback > 0:
 			stun = true
 			stuntimer.start()
@@ -45,80 +62,106 @@ func take_damage(damage, knockback):
 		
 		Stats.player_health -= damage
 		
+		if Stats.player_health <= 0:
+			health_depleted.emit()
+		
 		i_timeout = false
+		i_coin_timer_timeout = false
 		i_timer.start()
 	
 	
 
 
-func action_check():
-	if Input.is_action_pressed("action_one") and not Stats.player_health <= 0 and pellet_firerate_timeout == true and on_floor:
-		pellet_shooter.shoot_as_player()
-		pellet_firerate.start()
-		pellet_firerate_timeout = false
-	
-	if Input.is_action_just_pressed("action_two") and not Stats.player_health <= 0:
-		if slimeclutch_timeout:
-			spawn_slime_clutch()
+func action_check() -> void:
+	if Input.is_action_pressed("action_one") and not Stats.player_health <= 0 and on_floor and not PlayerProperties.game_paused:
+		if PlayerProperties.attack_dir["primary"] == "pellet":
+			if pellet_firerate_timeout:
+				pellet_shooter.shoot_as_player()
+				pellet_firerate.start()
+				pellet_firerate_timeout = false
+		elif PlayerProperties.attack_dir["primary"] == "greatsword":
+			if Input.is_action_just_pressed("action_one"):
+				if greatsword_timeout:
+					greatsword.attack()
+	if Input.is_action_just_pressed("action_two") and not Stats.player_health <= 0 and not PlayerProperties.game_paused:
+		if PlayerProperties.attack_dir["secondary"] == "clutch":
+			if slimeclutch_timeout:
+				spawn_slime_clutch()
 		
 	
-	if Input.is_action_just_pressed("action_three") and not Stats.player_health <= 0:
-		if on_floor:
-			if shock_timeout:
-				on_floor = false
-				spawn_shockwave()
+	if Input.is_action_pressed("action_three") and not Stats.player_health <= 0 and not PlayerProperties.game_paused:
+		if PlayerProperties.attack_dir["mobility"] == "shock":
+			if Input.is_action_just_pressed("action_three"):
+				if on_floor:
+					if shock_timeout:
+						on_floor = false
+						spawn_shockwave()
+		if PlayerProperties.attack_dir["mobility"] == "trail":
+			if not Stats.player_trail_duration <= Stats.player_trail_duration_cost:
+				if trail_timeout:
+					
+					spawn_trail()
+					collision_layer = 0
+					collision_mask = 0
+					
+					base_sprite.visible = false
+					
+					if PlayerProperties.attack_dir["primary"] == "greatsword":
+						greatsword.visible = false
+			else:
+				base_sprite.visible = true
+				if PlayerProperties.attack_dir["primary"] == "greatsword":
+					greatsword.visible = true
+					
+	elif PlayerProperties.attack_dir["mobility"] == "trail":
+		base_sprite.visible = true
+		
+		if PlayerProperties.attack_dir["primary"] == "greatsword":
+			greatsword.visible = true
 	
 	if Input.is_action_just_pressed("action_restart") and Stats.player_health <= 0:
 		emit_signal("restart_game")
 	
+	if Input.is_action_just_released("action_pause") and not Stats.player_health <= 0:
+		if not PlayerProperties.game_paused:
+			PlayerProperties.game_paused = true
+		elif PlayerProperties.game_paused:
+			PlayerProperties.game_paused = false
+		
+	if Input.is_action_just_pressed("action_coin") and not Stats.player_health <= 0 and not PlayerProperties.game_paused:
+		coin_updated.emit()
+		i_coin_timer_timeout = false
+		i_coin_timer.start()
+		Stats.ui_coin_speed = 2
+		update_coin()
 	
 	if Input.is_action_pressed("action_slowed"):
 		Stats.player_speed = 400
 	else:
 		Stats.player_speed = Stats.base_player_speed
 	
-
-
-func update_health_bar():
-	label.text = str(Stats.player_health) + "/" + str(Stats.player_max_health)
-	
-	if Stats.player_health <= 0:
-		label.text = "You died! Press 'R' To Restart!"
-		emit_signal("health_depleted")
 	
 
 
-func update_coin():
+func update_coin() -> void:
 	var random = randi_range(0, 100)
 	
-	if Input.is_action_just_pressed("action_coin") and random > Stats.coin_chance_buff:
+	if random > Stats.coin_chance_buff:
 		if not Stats.coin_status >= 1:
 			Stats.coin_status = 0
 		
 		Scores.coin_flips += 1
 		Stats.coin_status += 1
-	elif Input.is_action_just_pressed("action_coin") and random < Stats.coin_chance_buff:
+	elif random < Stats.coin_chance_buff:
 		if not Stats.coin_status <= -1:
 			Stats.coin_status = 0
 		
 		Scores.coin_flips += 1
 		Stats.coin_status -= 1
 	
-	if Stats.coin_status >= 1:
-		Stats.player_base_damage += 0.01
-		coin_indicator.text = "+HEADS " + str(Stats.coin_status)
-	elif Stats.coin_status <= -1:
-		if Stats.coin_status == -1:
-			Stats.player_base_damage = -0.04
-		else:
-			Stats.player_base_damage += -0.04
-		
-		coin_indicator.text = "-TAILS " + str(Stats.coin_status)
-	else:
-		Stats.player_base_damage = 0
-		coin_indicator.text = ""
 
-func floor_check(BoolValue):
+
+func floor_check(BoolValue: bool) -> void:
 	if BoolValue:
 		shadow.visible = false
 		collision_layer = 9
@@ -128,7 +171,7 @@ func floor_check(BoolValue):
 		collision_layer = 0
 		collision_mask = 0
 
-func spawn_slime_clutch():
+func spawn_slime_clutch() -> void:
 	const CLUTCH = preload("res://scenes/player stuff/attacks/slimeclutch_player.tscn")
 	var new_clutch = CLUTCH.instantiate()
 	new_clutch.global_position = get_global_mouse_position()
@@ -137,7 +180,7 @@ func spawn_slime_clutch():
 	slimeclutch_cooldown.start()
 
 
-func spawn_shockwave():
+func spawn_shockwave() -> void:
 		
 	direction = global_position.direction_to(get_global_mouse_position()) 
 		
@@ -145,36 +188,55 @@ func spawn_shockwave():
 		
 
 
+func spawn_trail() -> void:
+	if trail_timeout:
+		var trail := preload("res://scenes/player stuff/attacks/trail_player.tscn")
+		var NEW_TRAIL := trail.instantiate()
+		NEW_TRAIL.global_position = global_position
+		add_child(NEW_TRAIL)
+		Stats.player_trail_duration -= Stats.player_trail_duration_cost
+		trail_timeout = false
+		trail_cooldown.start()
 	
 
 
 func _physics_process(delta: float) -> void:
-	if not Stats.player_health <= 0 and on_floor:
+	if not Stats.player_health <= 0 or not PlayerProperties.game_paused and on_floor:
 		direction = Vector2(
 			Input.get_action_strength("move_right") - Input.get_action_strength("move_left"), 
 			Input.get_action_strength("move_down") - Input.get_action_strength("move_up")
 			)
 	
-	if on_floor and not stun:
+	if on_floor and not stun and not PlayerProperties.game_paused:
 		velocity = direction.normalized() * Stats.player_speed * 10 * delta
-	elif not on_floor:
+	elif not on_floor and not PlayerProperties.game_paused:
 		velocity = direction.normalized() * Stats.player_shockwave_attackspeed * 10 * delta
-	elif on_floor and stun:
+	elif on_floor and stun and not PlayerProperties.game_paused:
 		velocity = lerp(velocity, Vector2(0,0), 0.3)
+	
+	if PlayerProperties.game_paused:
+		velocity = Vector2(0,0)
 	
 	if not Stats.player_health <= 0:
 		move_and_slide()
 
 
 func _process(_delta: float) -> void:
-	pellet_shooter.look_at(get_global_mouse_position())
-	greatsword.look_at(get_global_mouse_position())
-	greatsword.global_rotation_degrees += 27.5
+	if PlayerProperties.attack_dir["primary"] == "pellet":
+		pellet_shooter.look_at(get_global_mouse_position())
+	elif PlayerProperties.attack_dir["primary"] == "greatsword":
+		greatsword_marker.look_at(get_global_mouse_position())
+		greatsword_marker.global_rotation_degrees += 33.3
 	
+	if Scores.enemys_killed != 0:
+		hp_regen()
 	
-	update_coin()
-	update_health_bar()
-	action_check()
+	if PlayerProperties.attack_dir["mobility"] == "trail":
+		Stats.player_trail_duration += 0.2
+	
+	if Input.is_anything_pressed():
+		action_check()
+	
 	floor_check(on_floor)
 	
 
@@ -188,11 +250,15 @@ func _on_pellet_firerate_timeout() -> void:
 
 
 func _on_area_left_mouse_entered() -> void:
-	animation_player.play("eyes_right")
+	eye_animation_player.play("eyes_right")
+	looking_left = false
+
 
 
 func _on_area_left_mouse_exited() -> void:
-	animation_player.play("eyes_left")
+	eye_animation_player.play("eyes_left")
+	looking_left = true
+	
 
 
 func _on_shockwave_cooldown_timeout() -> void:
@@ -223,3 +289,16 @@ func _on_stuntimer_timeout() -> void:
 
 func _on_i_timer_timeout() -> void:
 	i_timeout = true
+
+
+func _on_greatsword_cooldown_timeout() -> void:
+	greatsword_timeout = true
+
+
+func _on_trail_cooldown_timeout() -> void:
+	trail_timeout = true
+
+
+func _on_i_coin_timer_timeout() -> void:
+	Stats.ui_coin_speed = 1
+	i_coin_timer_timeout = true

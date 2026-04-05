@@ -1,45 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://uwt44vhos5wr"]
+[gd_scene load_steps=5 format=3 uid="uid://uwt44vhos5wr"]
 
 [ext_resource type="Script" uid="uid://dmoojxvtxeaw2" path="res://scripts/enemys/attacks/pellet_enemy.gd" id="1_6fq7y"]
-[ext_resource type="Texture2D" uid="uid://cx0w4s8qq374d" path="res://assets/enemys/dizzy_slime/attack.png" id="2_50d3w"]
 [ext_resource type="Texture2D" uid="uid://bppv2ohp7og78" path="res://assets/enemys/slime/attack.png" id="2_gqm1a"]
-[ext_resource type="Texture2D" uid="uid://btkq8kwwo3rr6" path="res://assets/enemys/shot_slime/attack.png" id="4_3euhv"]
-[ext_resource type="Texture2D" uid="uid://b6o6wjwmgj8nj" path="res://assets/enemys/sunny_slime/attack.png" id="5_grp18"]
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_3euhv"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_50d3w")
-}],
-"loop": true,
-"name": &"dizzy",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_gqm1a")
-}],
-"loop": true,
-"name": &"normal",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_3euhv")
-}],
-"loop": true,
-"name": &"shot",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("5_grp18")
-}],
-"loop": true,
-"name": &"sunny",
-"speed": 5.0
-}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_il6rx"]
 radius = 8.0
@@ -55,9 +17,9 @@ collision_layer = 8
 collision_mask = 8
 script = ExtResource("1_6fq7y")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_3euhv")
-animation = &"normal"
+[node name="sprite" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+texture = ExtResource("2_gqm1a")
 
 [node name="hitbox" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_il6rx")

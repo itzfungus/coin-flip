@@ -4,13 +4,14 @@ var travelled_distance : float
 @onready var player = $"."
 
 func _physics_process(delta: float) -> void:
-	var direction := Vector2.RIGHT.rotated(rotation)
-	position += direction * Stats.player_pellet_speed * delta 
-	
-	travelled_distance += int(Stats.player_pellet_speed) * delta
-	if travelled_distance > Stats.player_pellet_range:
-		queue_free()
-		travelled_distance = 0
+	if not PlayerProperties.game_paused:
+		var direction := Vector2.RIGHT.rotated(rotation)
+		position += direction * Stats.player_pellet_speed * delta 
+		
+		travelled_distance += int(Stats.player_pellet_speed) * delta
+		if travelled_distance > Stats.player_pellet_range:
+			queue_free()
+			travelled_distance = 0
 	
 
 func _on_body_entered(body: Node2D) -> void:

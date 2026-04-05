@@ -1,15 +1,28 @@
 extends Area2D
 
 var travelled_distance : float
+var type = "enemy"
+
+func _ready() -> void:
+	if type == "enemy":
+		%sprite.texture = load("res://assets/enemys/slime/attack.png")
+	elif type == "dizzy":
+		%sprite.texture = load("res://assets/enemys/dizzy_slime/attack.png")
+	elif type == "shot":
+		%sprite.texture = load("res://assets/enemys/shot_slime/attack.png")
+	elif type == "sunny":
+		%sprite.texture = load("res://assets/enemys/sunny_slime/attack.png")
 
 func _physics_process(delta: float) -> void:
-	var direction := Vector2.RIGHT.rotated(rotation)
-	position += direction * Stats.enemy_pellet_speed * delta # change this value with the attack speed PLEASE PLEASE PLEASE
-	
-	travelled_distance += int(Stats.enemy_pellet_speed) * delta
-	if travelled_distance > Stats.enemy_pellet_range:
-		queue_free()
-		travelled_distance = 0
+	if not PlayerProperties.game_paused:
+		var direction := Vector2.RIGHT.rotated(rotation)
+		position += direction * Stats.enemy_pellet_speed * delta # change this value with the attack speed PLEASE PLEASE PLEASE
+		
+		travelled_distance += int(Stats.enemy_pellet_speed) * delta
+		if travelled_distance > Stats.enemy_pellet_range:
+			queue_free()
+			travelled_distance = 0
+
 	
 
 func _on_body_entered(body: Node2D) -> void:

@@ -1,0 +1,162 @@
+[gd_scene load_steps=9 format=3 uid="uid://bmp3ecjutqbv7"]
+
+[ext_resource type="Texture2D" uid="uid://c0vrepb01shqj" path="res://assets/misc/shop/base.png" id="1_bvxgc"]
+[ext_resource type="Script" uid="uid://dspfeelgdt0us" path="res://scripts/misc/shop.gd" id="1_i2c6s"]
+[ext_resource type="Texture2D" uid="uid://c68rcqykp4c" path="res://assets/misc/shop/dice_three.png" id="2_i0f1s"]
+[ext_resource type="Texture2D" uid="uid://coyqbr7gyxx2e" path="res://assets/misc/shop/shop_button.png" id="4_0a8cs"]
+[ext_resource type="Texture2D" uid="uid://c16lvi1nn6nw5" path="res://assets/player/attacks/slime_clutch_firstframe.png" id="5_viasi"]
+[ext_resource type="FontFile" uid="uid://cmkmggypagq56" path="res://assets/GUI/fonts/Pixer Regular 400.otf" id="6_viasi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bvxgc"]
+size = Vector2(51, 59)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i2c6s"]
+radius = 127.01575
+
+[node name="shop" type="StaticBody2D"]
+collision_layer = 31
+collision_mask = 19
+script = ExtResource("1_i2c6s")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = 4096
+position = Vector2(0, -30)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("1_bvxgc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -29.5)
+shape = SubResource("RectangleShape2D_bvxgc")
+
+[node name="buttons" type="Control" parent="."]
+z_index = 4096
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="dice" type="Button" parent="buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(11, 11)
+action_mode = 0
+flat = true
+
+[node name="dice_sprite" type="Sprite2D" parent="buttons/dice"]
+unique_name_in_owner = true
+z_index = 4096
+position = Vector2(11, 11)
+texture = ExtResource("2_i0f1s")
+
+[node name="dice_price_tag" type="Label" parent="buttons/dice/dice_sprite"]
+offset_left = -3.0
+offset_top = 7.0
+offset_right = 22.0
+offset_bottom = 161.0
+scale = Vector2(0.11, 0.11)
+pivot_offset = Vector2(2.475, 0)
+theme_override_fonts/font = ExtResource("6_viasi")
+theme_override_font_sizes/font_size = 128
+text = "25"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="shop_option_1" type="Button" parent="buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -37.0
+offset_top = -11.0
+offset_right = -15.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(11, 11)
+action_mode = 0
+flat = true
+
+[node name="shop_sprite_1" type="Sprite2D" parent="buttons/shop_option_1"]
+z_index = 4096
+position = Vector2(11, 11)
+texture = ExtResource("4_0a8cs")
+
+[node name="shop_option_sprite_1" type="Sprite2D" parent="buttons/shop_option_1/shop_sprite_1"]
+unique_name_in_owner = true
+rotation = 0.63668615
+scale = Vector2(0.655, 0.655)
+texture = ExtResource("5_viasi")
+
+[node name="shop_price_label_1" type="Label" parent="buttons/shop_option_1/shop_sprite_1"]
+unique_name_in_owner = true
+offset_left = -3.0
+offset_top = 7.0
+offset_right = 22.0
+offset_bottom = 161.0
+scale = Vector2(0.11, 0.11)
+pivot_offset = Vector2(2.475, 0)
+theme_override_fonts/font = ExtResource("6_viasi")
+theme_override_font_sizes/font_size = 128
+text = "0"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="shop_option_2" type="Button" parent="buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = 14.0
+offset_top = -11.0
+offset_right = 36.0
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(11, 11)
+action_mode = 0
+flat = true
+
+[node name="shop_sprite_2" type="Sprite2D" parent="buttons/shop_option_2"]
+z_index = 4096
+position = Vector2(11, 11)
+texture = ExtResource("4_0a8cs")
+
+[node name="shop_option_sprite_2" type="Sprite2D" parent="buttons/shop_option_2/shop_sprite_2"]
+unique_name_in_owner = true
+rotation = 0.63668615
+scale = Vector2(0.655, 0.655)
+texture = ExtResource("5_viasi")
+
+[node name="shop_price_label_2" type="Label" parent="buttons/shop_option_2/shop_sprite_2"]
+unique_name_in_owner = true
+offset_left = -3.0
+offset_top = 7.0
+offset_right = 22.0
+offset_bottom = 161.0
+scale = Vector2(0.11, 0.11)
+pivot_offset = Vector2(2.475, 0)
+theme_override_fonts/font = ExtResource("6_viasi")
+theme_override_font_sizes/font_size = 128
+text = "0"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 18
+collision_mask = 18
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -20)
+shape = SubResource("CircleShape2D_i2c6s")
+
+[connection signal="pressed" from="buttons/dice" to="." method="_on_dice_pressed"]
+[connection signal="pressed" from="buttons/shop_option_1" to="." method="_on_shop_option_1_pressed"]
+[connection signal="pressed" from="buttons/shop_option_2" to="." method="_on_shop_option_2_pressed"]

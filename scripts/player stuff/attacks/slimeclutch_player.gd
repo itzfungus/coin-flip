@@ -12,7 +12,7 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_despawner_timeout() -> void:
 	queue_free()
 
-func take_damage(_damage):
+func take_damage(_damage) -> void:
 	animation_player.play("parry")
 	Engine.time_scale = 0.5
 	parryslowmowindow.start()

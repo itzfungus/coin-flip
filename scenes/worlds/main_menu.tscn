@@ -1,0 +1,128 @@
+[gd_scene load_steps=8 format=3 uid="uid://y7wrgwkossmq"]
+
+[ext_resource type="Script" uid="uid://d1aguedsqrjj7" path="res://scripts/worlds/main_menu.gd" id="1_p8ngq"]
+[ext_resource type="FontFile" uid="uid://cmkmggypagq56" path="res://assets/GUI/fonts/Pixer Regular 400.otf" id="2_wbiwk"]
+[ext_resource type="Texture2D" uid="uid://d11p7sfmncpe1" path="res://assets/GUI/button.png" id="3_sh8mt"]
+[ext_resource type="Texture2D" uid="uid://c6kpo8wtbsn26" path="res://assets/player/attacks/slime_pellet.png" id="4_v0ctj"]
+[ext_resource type="Texture2D" uid="uid://dpg22w6qpmaom" path="res://assets/player/attacks/greatsword.png" id="5_jixok"]
+[ext_resource type="Texture2D" uid="uid://c28mddcsh84lg" path="res://assets/player/attacks/slime_shockwave.png" id="6_oa4j6"]
+[ext_resource type="Texture2D" uid="uid://jfoeiki2tjvq" path="res://assets/enemys/ink/trail.png" id="7_ugu2i"]
+
+[node name="main_menu" type="Node2D"]
+script = ExtResource("1_p8ngq")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="startcontainer" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.915, 1.915)
+
+[node name="start" type="Button" parent="startcontainer"]
+layout_mode = 2
+theme_override_constants/h_separation = -1101
+theme_override_fonts/font = ExtResource("2_wbiwk")
+theme_override_font_sizes/font_size = 96
+text = "start
+"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="startcontainer/start"]
+z_index = -1
+position = Vector2(105.221924, 79.89554)
+scale = Vector2(7, 7)
+texture = ExtResource("3_sh8mt")
+
+[node name="pelletcontainer" type="VBoxContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -288.5
+offset_top = -332.0
+offset_right = 44.5
+offset_bottom = -170.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="pellet" type="Button" parent="pelletcontainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wbiwk")
+theme_override_font_sizes/font_size = 128
+text = "Pellet"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="pelletcontainer/pellet"]
+z_index = -1
+position = Vector2(149.00002, 90.00001)
+scale = Vector2(14.69, 14.69)
+texture = ExtResource("4_v0ctj")
+
+[node name="greatswordcontainer" type="VBoxContainer" parent="."]
+offset_left = 46.0
+offset_top = -268.0
+offset_right = 707.0
+offset_bottom = -106.0
+
+[node name="greatsword" type="Button" parent="greatswordcontainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wbiwk")
+theme_override_font_sizes/font_size = 128
+text = "Greatsword"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="greatswordcontainer/greatsword"]
+z_index = -1
+position = Vector2(295.99997, 93.00002)
+rotation = 1.5707964
+scale = Vector2(12.86, 12.86)
+texture = ExtResource("5_jixok")
+
+[node name="shockcontainer" type="VBoxContainer" parent="."]
+offset_left = -895.0
+offset_top = -182.0
+offset_right = -260.0
+offset_bottom = -20.0
+
+[node name="shock" type="Button" parent="shockcontainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wbiwk")
+theme_override_font_sizes/font_size = 128
+text = "Shockwave"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="shockcontainer/shock"]
+position = Vector2(289, 96)
+scale = Vector2(7.3, 7.3)
+texture = ExtResource("6_oa4j6")
+
+[node name="trailcontainer" type="VBoxContainer" parent="."]
+offset_left = -527.0
+offset_top = 67.0
+offset_right = -276.0
+offset_bottom = 229.0
+
+[node name="trail" type="Button" parent="trailcontainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_wbiwk")
+theme_override_font_sizes/font_size = 128
+text = "Trail"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="trailcontainer/trail"]
+z_index = -1
+position = Vector2(119, 58.999996)
+scale = Vector2(10, 10)
+texture = ExtResource("7_ugu2i")
+
+[connection signal="button_down" from="startcontainer/start" to="." method="_on_start_button_down"]
+[connection signal="button_down" from="pelletcontainer/pellet" to="." method="_on_pellet_button_down"]
+[connection signal="button_down" from="greatswordcontainer/greatsword" to="." method="_on_greatsword_button_down"]
+[connection signal="button_down" from="shockcontainer/shock" to="." method="_on_shock_button_down"]
+[connection signal="button_down" from="trailcontainer/trail" to="." method="_on_trail_button_down"]

@@ -18,6 +18,7 @@ script = ExtResource("1_il6rx")
 texture = ExtResource("1_640q8")
 
 [node name="hitbox" type="CollisionShape2D" parent="."]
+visible = false
 shape = SubResource("CircleShape2D_il6rx")
 debug_color = Color(0.8576736, 0.29065415, 0.5705274, 0.41960785)
 

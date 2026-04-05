@@ -2,7 +2,7 @@ extends Node
 
 
 @export_category("base_player constants")
-@export var base_player_max_health := 1.0
+@export var base_player_max_health := 2.0
 @export var base_player_speed := 600.0
 @onready var base_player_health := Stats.player_max_health
 
@@ -26,8 +26,23 @@ extends Node
 @export_category("base_player shockwave constants")
 @export var base_player_shockwave_damage := 1.0
 @export var base_player_shockwave_knockback := 19.0
-@export var base_player_shockwave_attackspeed := 500.0
 
+
+@export_category("base_player greatsword constants")
+@export var base_player_greatsword_damage := 1.0
+@export var base_player_greatsword_knockback := 19.0
+
+
+@export_category("base_player trail constants")
+@export var base_player_trail_damage := 0.5
+@export var base_player_trail_knockback := 0.0
+@export var base_player_trail_duration := 100.0
+@export var base_player_trail_duration_cost := 0.5
+
+
+@export_category("base_player bazooka constants")
+@export var base_player_bazooka_damage := 1.0
+@export var base_player_bazooka_knockback := 19.0
 
 
 @export_category("base_enemy constant variables")
@@ -94,7 +109,7 @@ extends Node
 
 
 @export_category("player constants")
-@export var player_max_health := 1.0
+@export var player_max_health := 2.0
 @export var player_speed := 600.0
 @onready var player_health := Stats.player_max_health
 
@@ -129,6 +144,22 @@ var coin_status := 0 # 0 not flipped, -1 debuff, 1 buff
 @export var player_shockwave_knockback := 19.0
 @export var player_shockwave_attackspeed := 500.0
 
+
+@export_category("player greatsword constants")
+@export var player_greatsword_damage := 1.0
+@export var player_greatsword_knockback := 19.0
+
+
+@export_category("player trail constants")
+@export var player_trail_damage := 0.5
+@export var player_trail_knockback := 0.0
+@export var player_trail_duration := 100.0
+@export var player_trail_duration_cost := 5.0
+
+
+@export_category("player bazooka constants")
+@export var player_bazooka_damage := 1.0
+@export var player_bazooka_knockback := 19.0
 
 
 @export_category("enemy constant variables")
@@ -187,3 +218,5 @@ var coin_status := 0 # 0 not flipped, -1 debuff, 1 buff
 @export var ink_trail_range := 600
 @export var ink_trail_damage := 0.5
 @export var ink_trail_knockback := 0.0
+
+@export var ui_coin_speed := 1

@@ -4,17 +4,18 @@ extends Area2D
 var despawner_timeout := false
 
 func _process(_delta: float) -> void:
-	if despawner_timeout:
-		sprite.modulate.a -= 0.007
-	
-	if sprite.modulate.a <= 0.2:
-		queue_free()
+	if not PlayerProperties.game_paused:
+		if despawner_timeout:
+			sprite.modulate.a -= 0.007
+		
+		if sprite.modulate.a <= 0.2:
+			queue_free()
 	
 
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
-		body.take_damage(Stats.ink_trail_damage, Stats.ink_trail_knockback)
+		body.take_damage(Stats.player_trail_damage, Stats.player_trail_knockback)
 
 
 func _on_despawntimer_timeout() -> void:

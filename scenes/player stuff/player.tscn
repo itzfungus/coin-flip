@@ -1,12 +1,11 @@
-[gd_scene load_steps=16 format=3 uid="uid://drt3gwi1dm75s"]
+[gd_scene load_steps=17 format=3 uid="uid://drt3gwi1dm75s"]
 
 [ext_resource type="Script" uid="uid://s7egp1hokuef" path="res://scripts/player stuff/player.gd" id="1_4xdku"]
 [ext_resource type="Texture2D" uid="uid://dlep31th3w53a" path="res://assets/player/body/default.png" id="1_nivmv"]
 [ext_resource type="Texture2D" uid="uid://dbptbs5hp1vii" path="res://assets/player/eyes/default.png" id="2_4xdku"]
+[ext_resource type="PackedScene" uid="uid://dcugknxxfsciu" path="res://scenes/player stuff/attacks/greatsword.tscn" id="2_yalps"]
 [ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="4_3ytlk"]
-[ext_resource type="PackedScene" uid="uid://2oa5wx4jdd1u" path="res://scenes/player stuff/hp_bar.tscn" id="5_i3rim"]
 [ext_resource type="Texture2D" uid="uid://dsmfllbs20kmi" path="res://assets/player/body/shadow.png" id="5_lqsb0"]
-[ext_resource type="FontFile" uid="uid://cmkmggypagq56" path="res://assets/GUI/fonts/Pixer Regular 400.otf" id="6_jmtdh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ytlk"]
 size = Vector2(12, 12)
@@ -16,18 +15,6 @@ radius = 7.0
 
 [sub_resource type="Animation" id="Animation_lqsb0"]
 length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("base:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_i3rim"]
 resource_name = "eyes_left"
@@ -84,7 +71,29 @@ tracks/1/keys = {
 "values": [0.02617994]
 }
 
-[sub_resource type="Animation" id="Animation_yalps"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lqsb0"]
+_data = {
+&"RESET": SubResource("Animation_lqsb0"),
+&"eyes_left": SubResource("Animation_i3rim"),
+&"eyes_right": SubResource("Animation_jmtdh")
+}
+
+[sub_resource type="Animation" id="Animation_evfur"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("base:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7lsvw"]
 resource_name = "hurt"
 length = 0.0667
 tracks/0/type = "value"
@@ -94,18 +103,16 @@ tracks/0/path = NodePath("base:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.0176, 0.06666668),
+"times": PackedFloat32Array(0, 0.0176, 0.0667),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(18.892157, 18.892157, 18.892157, 1), Color(1, 1, 1, 1)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_lqsb0"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_evfur"]
 _data = {
-&"RESET": SubResource("Animation_lqsb0"),
-&"eyes_left": SubResource("Animation_i3rim"),
-&"eyes_right": SubResource("Animation_jmtdh"),
-&"hurt": SubResource("Animation_yalps")
+&"RESET": SubResource("Animation_evfur"),
+&"hurt": SubResource("Animation_7lsvw")
 }
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jmtdh"]
@@ -117,6 +124,12 @@ position = Vector2(1, 0)
 collision_layer = 9
 collision_mask = 9
 script = ExtResource("1_4xdku")
+
+[node name="trail_spawner" type="Marker2D" parent="."]
+
+[node name="greatsword" parent="." instance=ExtResource("2_yalps")]
+position = Vector2(-1.1920929e-07, -3.9999995)
+scale = Vector2(1.83, 1.83)
 
 [node name="shockwave_spawner" type="Marker2D" parent="."]
 
@@ -156,38 +169,15 @@ position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_3ytlk")
 debug_color = Color(0.8239385, 0.3382635, 0.55746496, 0.41960785)
 
-[node name="HP_bar" parent="." instance=ExtResource("5_i3rim")]
-offset_left = -21.0
-offset_top = -26.0
-offset_right = -21.0
-offset_bottom = -26.0
-scale = Vector2(0.465, 0.465)
-
-[node name="Label" parent="HP_bar" index="0"]
-offset_left = 17.20459
-offset_top = 58.064453
-offset_right = 14318.266
-offset_bottom = 7047.3145
-scale = Vector2(0.02, 0.02)
-theme_override_fonts/normal_font = ExtResource("6_jmtdh")
-theme_override_font_sizes/normal_font_size = 1024
-text = "123"
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="eye_animation_player" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_lqsb0")
 }
 
-[node name="Coin indicator" type="RichTextLabel" parent="."]
-offset_left = -13.999866
-offset_top = 8.999971
-offset_right = 5577.3984
-offset_bottom = 2374.5913
-scale = Vector2(0.01, 0.01)
-theme_override_fonts/normal_font = ExtResource("6_jmtdh")
-theme_override_font_sizes/normal_font_size = 1024
-bbcode_enabled = true
-text = "+TAILS"
+[node name="i_animation_player" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_evfur")
+}
 
 [node name="pellet_firerate" type="Timer" parent="."]
 wait_time = 0.4
@@ -209,10 +199,25 @@ one_shot = true
 wait_time = 1.6999999999999995
 one_shot = true
 
+[node name="greatsword_cooldown" type="Timer" parent="."]
+
+[node name="trail_cooldown" type="Timer" parent="."]
+wait_time = 0.05
+
+[node name="i_coin_timer" type="Timer" parent="."]
+wait_time = 0.8
+
 [node name="area_left" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="area_left"]
 position = Vector2(-1, 0)
+shape = SubResource("WorldBoundaryShape2D_jmtdh")
+
+[node name="area_right" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_right"]
+position = Vector2(-1, 0)
+scale = Vector2(-1, 1)
 shape = SubResource("WorldBoundaryShape2D_jmtdh")
 
 [connection signal="timeout" from="pellet_firerate" to="." method="_on_pellet_firerate_timeout"]
@@ -221,7 +226,12 @@ shape = SubResource("WorldBoundaryShape2D_jmtdh")
 [connection signal="timeout" from="shockwave_startup" to="." method="_on_shockwave_startup_timeout"]
 [connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]
 [connection signal="timeout" from="i_timer" to="." method="_on_i_timer_timeout"]
+[connection signal="timeout" from="greatsword_cooldown" to="." method="_on_greatsword_cooldown_timeout"]
+[connection signal="timeout" from="trail_cooldown" to="." method="_on_trail_cooldown_timeout"]
+[connection signal="timeout" from="i_coin_timer" to="." method="_on_i_coin_timer_timeout"]
 [connection signal="mouse_entered" from="area_left" to="." method="_on_area_left_mouse_entered"]
 [connection signal="mouse_exited" from="area_left" to="." method="_on_area_left_mouse_exited"]
+[connection signal="mouse_entered" from="area_right" to="." method="_on_area_left_mouse_exited"]
+[connection signal="mouse_exited" from="area_right" to="." method="_on_area_left_mouse_entered"]
 
-[editable path="HP_bar"]
+[editable path="greatsword"]

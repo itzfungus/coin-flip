@@ -22,18 +22,23 @@ func attack():
 
 func _physics_process(delta: float) -> void:
 	var direction = global_position.direction_to(player.global_position)
-	if stun != true:
-		velocity = direction * Stats.enemy_ink_speed * 10 * delta
-	elif stun == true:
-		velocity = lerp(velocity, Vector2(0,0), 0.3)
+	if not PlayerProperties.game_paused:
+		if stun != true:
+			velocity = direction * Stats.enemy_ink_speed * 10 * delta
+		elif stun:
+			velocity = lerp(velocity, Vector2(0,0), 0.3)
 	
-	if firerate_timeout:
-		attack()
 	
+		if firerate_timeout:
+			attack()
+	else:
+		velocity = Vector2(0,0)
 	
 	move_and_slide()
 
 func take_damage(damage, knockback):
+	animation_player.play("hurt")
+	
 	if knockback > 0:
 		stun = true
 		stuntimer.start()

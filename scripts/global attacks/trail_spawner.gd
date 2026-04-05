@@ -2,7 +2,7 @@ extends Marker2D
 
 @onready var spawnpoint: Marker2D = $spawnpoint
 
-func spawn_trail_as_ink():
+func spawn_trail_as_ink() -> void:
 	const trail = preload("res://scenes/enemys/attacks/trail_ink.tscn")
 	var new_trail = trail.instantiate()
 	new_trail.global_position = spawnpoint.global_position
