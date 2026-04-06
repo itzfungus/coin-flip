@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://bmp3ecjutqbv7"]
+[gd_scene load_steps=10 format=3 uid="uid://bmp3ecjutqbv7"]
 
 [ext_resource type="Texture2D" uid="uid://c0vrepb01shqj" path="res://assets/misc/shop/base.png" id="1_bvxgc"]
 [ext_resource type="Script" uid="uid://dspfeelgdt0us" path="res://scripts/misc/shop.gd" id="1_i2c6s"]
 [ext_resource type="Texture2D" uid="uid://c68rcqykp4c" path="res://assets/misc/shop/dice_three.png" id="2_i0f1s"]
 [ext_resource type="Texture2D" uid="uid://coyqbr7gyxx2e" path="res://assets/misc/shop/shop_button.png" id="4_0a8cs"]
+[ext_resource type="Texture2D" uid="uid://u27s5r7bo50k" path="res://assets/misc/shop/reroll.png" id="5_e4qjj"]
 [ext_resource type="Texture2D" uid="uid://c16lvi1nn6nw5" path="res://assets/player/attacks/slime_clutch_firstframe.png" id="5_viasi"]
 [ext_resource type="FontFile" uid="uid://cmkmggypagq56" path="res://assets/GUI/fonts/Pixer Regular 400.otf" id="6_viasi"]
 
@@ -65,7 +66,40 @@ scale = Vector2(0.11, 0.11)
 pivot_offset = Vector2(2.475, 0)
 theme_override_fonts/font = ExtResource("6_viasi")
 theme_override_font_sizes/font_size = 128
-text = "25"
+text = "P25"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="reroll" type="Button" parent="buttons"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.4
+anchor_bottom = 0.4
+offset_left = -11.0
+offset_top = 24.0
+offset_right = 11.0
+offset_bottom = 46.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(11, 11)
+action_mode = 0
+flat = true
+
+[node name="dice_sprite" type="Sprite2D" parent="buttons/reroll"]
+z_index = 4096
+position = Vector2(11, 11)
+texture = ExtResource("5_e4qjj")
+
+[node name="dice_price_tag" type="Label" parent="buttons/reroll/dice_sprite"]
+offset_left = -3.0
+offset_top = 7.0
+offset_right = 22.0
+offset_bottom = 161.0
+scale = Vector2(0.11, 0.11)
+pivot_offset = Vector2(2.475, 0)
+theme_override_fonts/font = ExtResource("6_viasi")
+theme_override_font_sizes/font_size = 128
+text = "G25"
 horizontal_alignment = 1
 autowrap_mode = 2
 
@@ -158,5 +192,6 @@ position = Vector2(0, -20)
 shape = SubResource("CircleShape2D_i2c6s")
 
 [connection signal="pressed" from="buttons/dice" to="." method="_on_dice_pressed"]
+[connection signal="pressed" from="buttons/reroll" to="." method="_on_reroll_pressed"]
 [connection signal="pressed" from="buttons/shop_option_1" to="." method="_on_shop_option_1_pressed"]
 [connection signal="pressed" from="buttons/shop_option_2" to="." method="_on_shop_option_2_pressed"]

@@ -225,8 +225,9 @@ func _process(_delta: float) -> void:
 	if PlayerProperties.attack_dir["primary"] == "pellet":
 		pellet_shooter.look_at(get_global_mouse_position())
 	elif PlayerProperties.attack_dir["primary"] == "greatsword":
-		greatsword_marker.look_at(get_global_mouse_position())
-		greatsword_marker.global_rotation_degrees += 33.3
+		if not PlayerProperties.game_paused:
+			greatsword_marker.look_at(get_global_mouse_position())
+			greatsword_marker.global_rotation_degrees += 33.3
 	
 	if Scores.enemys_killed != 0:
 		hp_regen()

@@ -106,8 +106,8 @@ func update_coin_text() -> void:
 		coin_text.text = ""
 
 func _process(_delta: float) -> void:
-	score_label.text = str(Scores.points)
-	gamb_label.text = " " + str(Scores.gambs)
+	score_label.text = "P" + str(Scores.points)
+	gamb_label.text = " G " + str(Scores.gambs)
 	hp_bar.value = Stats.player_health * 2
 	
 	update_coin_text()

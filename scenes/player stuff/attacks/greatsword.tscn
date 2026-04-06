@@ -21,8 +21,8 @@ texture = ExtResource("1_o04nc")
 flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+unique_name_in_owner = true
 position = Vector2(1, -2)
 shape = SubResource("CapsuleShape2D_0rqm6")
-disabled = true
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
