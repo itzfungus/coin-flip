@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3 uid="uid://dclo5s5c3wws1"]
+
+[ext_resource type="Script" uid="uid://b2ymc04mwkdq5" path="res://scenes/player stuff/attacks/bazooka_player.gd" id="1_8g335"]
+[ext_resource type="Texture2D" uid="uid://bfjoafqxmsmvr" path="res://assets/player/attacks/bazooka_pellet.png" id="2_a2wh8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_il6rx"]
+size = Vector2(18.46154, 18.46154)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_il6rx"]
+radius = 38.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_plcyx"]
+
+[node name="bazooka_player" type="Area2D"]
+top_level = true
+z_index = 4
+scale = Vector2(0.65, 0.65)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_8g335")
+
+[node name="SlimePellet" type="Sprite2D" parent="."]
+texture = ExtResource("2_a2wh8")
+
+[node name="parrybox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="parrybox"]
+position = Vector2(-1.8339892e-07, 0)
+shape = SubResource("RectangleShape2D_il6rx")
+
+[node name="hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="hitboxshape" type="CollisionShape2D" parent="hitbox"]
+shape = SubResource("CircleShape2D_il6rx")
+debug_color = Color(0.8576736, 0.29065415, 0.5705274, 0.41960785)
+
+[node name="impact_detector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="impact_detector"]
+shape = SubResource("CircleShape2D_plcyx")
+
+[node name="bazooka_hit_delay" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[connection signal="area_entered" from="parrybox" to="." method="_on_area_entered"]
+[connection signal="area_entered" from="impact_detector" to="." method="_on_area_entered"]
+[connection signal="body_entered" from="impact_detector" to="." method="_on_impact_detector_body_entered"]
+[connection signal="timeout" from="bazooka_hit_delay" to="." method="_on_bazookahit_delay_timeout"]

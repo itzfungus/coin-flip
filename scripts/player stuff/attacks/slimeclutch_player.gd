@@ -14,7 +14,6 @@ func _on_despawner_timeout() -> void:
 
 func take_damage(_damage) -> void:
 	animation_player.play("parry")
-	Engine.time_scale = 0.5
 	parryslowmowindow.start()
 	
 

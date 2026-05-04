@@ -4,11 +4,14 @@ extends Marker2D
 
 
 const player_normal_pellet = preload("res://scenes/player stuff/attacks/pellet_player.tscn")
+const player_bazooka_pellet = preload("res://scenes/player stuff/attacks/bazooka_player.tscn")
 const enemy_pellet = preload("res://scenes/enemys/attacks/pellet_enemy.tscn")
-const dizzy_pellet = preload("res://scenes/enemys/attacks/pellet_dizzy.tscn")
-const shot_pellet = preload("res://scenes/enemys/attacks/pellet_shot.tscn")
-const sunny_pellet = preload("res://scenes/enemys/attacks/pellet_sunny.tscn")
 
+func shoot_as_player_bazooka() -> void:
+	var new_pellet = player_bazooka_pellet.instantiate()
+	new_pellet.global_position = shooting_point.global_position
+	new_pellet.global_rotation = shooting_point.global_rotation
+	shooting_point.add_child(new_pellet)
 
 func shoot_as_player() -> void:
 	var new_pellet = player_normal_pellet.instantiate()

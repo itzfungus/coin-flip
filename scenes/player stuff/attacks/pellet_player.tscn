@@ -1,10 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://dl5pmkl453jen"]
+[gd_scene load_steps=5 format=3 uid="uid://dl5pmkl453jen"]
 
 [ext_resource type="Texture2D" uid="uid://c6kpo8wtbsn26" path="res://assets/player/attacks/slime_pellet.png" id="1_640q8"]
 [ext_resource type="Script" uid="uid://b0k3kht7wfxy5" path="res://scripts/player stuff/attacks/pellet_player.gd" id="1_il6rx"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_il6rx"]
+size = Vector2(18.46154, 18.46154)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_il6rx"]
-radius = 8.0
+radius = 38.492294
 
 [node name="pellet_player" type="Area2D"]
 top_level = true
@@ -17,9 +20,31 @@ script = ExtResource("1_il6rx")
 [node name="SlimePellet" type="Sprite2D" parent="."]
 texture = ExtResource("1_640q8")
 
-[node name="hitbox" type="CollisionShape2D" parent="."]
+[node name="parrybox" type="Area2D" parent="."]
 visible = false
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="parrybox"]
+position = Vector2(-1.8339892e-07, 0)
+shape = SubResource("RectangleShape2D_il6rx")
+
+[node name="hitbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+
+[node name="hitboxshape" type="CollisionShape2D" parent="hitbox"]
 shape = SubResource("CircleShape2D_il6rx")
 debug_color = Color(0.8576736, 0.29065415, 0.5705274, 0.41960785)
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="impact_detector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="hitboxshape" type="CollisionShape2D" parent="impact_detector"]
+shape = SubResource("CircleShape2D_il6rx")
+debug_color = Color(0.8576736, 0.29065415, 0.5705274, 0.41960785)
+
+[connection signal="area_entered" from="parrybox" to="." method="_on_area_entered"]
+[connection signal="area_entered" from="impact_detector" to="." method="_on_area_entered"]
+[connection signal="body_entered" from="impact_detector" to="." method="_on_impact_detector_body_entered"]

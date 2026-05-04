@@ -1,17 +1,20 @@
 extends Area2D
 
+@onready var sprite: Sprite2D = $sprite
 var travelled_distance : float
 var type = "enemy"
 
 func _ready() -> void:
 	if type == "enemy":
-		%sprite.texture = load("res://assets/enemys/slime/attack.png")
+		sprite.texture = load("res://assets/enemys/slime/attack.png")
 	elif type == "dizzy":
-		%sprite.texture = load("res://assets/enemys/dizzy_slime/attack.png")
+		sprite.texture = load("res://assets/enemys/dizzy_slime/attack.png")
 	elif type == "shot":
-		%sprite.texture = load("res://assets/enemys/shot_slime/attack.png")
+		sprite.texture = load("res://assets/enemys/shot_slime/attack.png")
 	elif type == "sunny":
-		%sprite.texture = load("res://assets/enemys/sunny_slime/attack.png")
+		sprite.texture = load("res://assets/enemys/sunny_slime/attack.png")
+	elif type == "bob":
+		sprite.texture = load("res://assets/enemys/bob/attack.png")
 
 func _physics_process(delta: float) -> void:
 	if not PlayerProperties.game_paused:
@@ -28,7 +31,10 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	queue_free()
 	if body.has_method("take_damage"):
-		body.take_damage(Stats.enemy_pellet_damage, Stats.enemy_pellet_knockback)
+		if type != "bob":
+			body.take_damage(Stats.enemy_pellet_damage, Stats.enemy_pellet_knockback)
+		else:
+			body.take_damage(Stats.bob_pellet_damage, Stats.bob_pellet_knockback)
 		queue_free()
 	
 
@@ -36,5 +42,5 @@ func _on_body_entered(body: Node2D) -> void:
 func _on_area_entered(area: Area2D) -> void:
 	queue_free()
 	if area.has_method("take_damage"):
-		area.take_damage(Stats.enemy_pellet_damage) #CHANGE THIS VALUE WITH THE DAMAGE OMFG
+		area.take_damage(Stats.enemy_pellet_damage)
 		queue_free()

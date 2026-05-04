@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="coin-flip"
-config/version="v0.2"
+config/version="v0.19.1"
 run/main_scene="uid://y7wrgwkossmq"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="uid://lwjynf31af2b"
@@ -29,6 +29,7 @@ gdscript/warnings/unassigned_variable=2
 [display]
 
 window/size/mode=4
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 mouse_cursor/custom_image="uid://wcdk0gbdijeb"
 mouse_cursor/custom_image_hotspot=Vector2(32, 32)
@@ -102,6 +103,15 @@ action_pause={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
+
+[layer_names]
+
+2d_physics/layer_1="player"
+2d_physics/layer_2="enemy"
+2d_physics/layer_3="player  attack"
+2d_physics/layer_4="enemy attack"
+2d_physics/layer_5="player parry"
+2d_physics/layer_6="enemy parry"
 
 [rendering]
 

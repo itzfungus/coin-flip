@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://bmp3ecjutqbv7"]
+[gd_scene load_steps=11 format=3 uid="uid://bmp3ecjutqbv7"]
 
 [ext_resource type="Texture2D" uid="uid://c0vrepb01shqj" path="res://assets/misc/shop/base.png" id="1_bvxgc"]
 [ext_resource type="Script" uid="uid://dspfeelgdt0us" path="res://scripts/misc/shop.gd" id="1_i2c6s"]
 [ext_resource type="Texture2D" uid="uid://c68rcqykp4c" path="res://assets/misc/shop/dice_three.png" id="2_i0f1s"]
+[ext_resource type="Texture2D" uid="uid://cwlxldcah13hy" path="res://assets/misc/shop/safe_area.png" id="3_f601x"]
 [ext_resource type="Texture2D" uid="uid://coyqbr7gyxx2e" path="res://assets/misc/shop/shop_button.png" id="4_0a8cs"]
 [ext_resource type="Texture2D" uid="uid://u27s5r7bo50k" path="res://assets/misc/shop/reroll.png" id="5_e4qjj"]
 [ext_resource type="Texture2D" uid="uid://c16lvi1nn6nw5" path="res://assets/player/attacks/slime_clutch_firstframe.png" id="5_viasi"]
@@ -12,11 +13,11 @@
 size = Vector2(51, 59)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i2c6s"]
-radius = 127.01575
+radius = 104.019226
 
 [node name="shop" type="StaticBody2D"]
-collision_layer = 31
-collision_mask = 19
+collision_layer = 0
+collision_mask = 0
 script = ExtResource("1_i2c6s")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -24,6 +25,11 @@ z_index = 4096
 position = Vector2(0, -30)
 scale = Vector2(1.6, 1.6)
 texture = ExtResource("1_bvxgc")
+
+[node name="safe_zone_sprite" type="Sprite2D" parent="Sprite2D"]
+position = Vector2(0, 13.124998)
+scale = Vector2(2, 2)
+texture = ExtResource("3_f601x")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-0.5, -29.5)
@@ -183,15 +189,35 @@ text = "0"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="Area2D" type="Area2D" parent="."]
-collision_layer = 18
+[node name="safe_zone" type="Area2D" parent="."]
+collision_layer = 50
 collision_mask = 18
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(0, -20)
+[node name="safe_zone_hitbox" type="CollisionShape2D" parent="safe_zone"]
+position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_i2c6s")
+
+[node name="safe_zone_scanner" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="safe_zone_scanner"]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_i2c6s")
+
+[node name="safe_zone_timer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[node name="safe_zone_cooldown" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
 
 [connection signal="pressed" from="buttons/dice" to="." method="_on_dice_pressed"]
 [connection signal="pressed" from="buttons/reroll" to="." method="_on_reroll_pressed"]
 [connection signal="pressed" from="buttons/shop_option_1" to="." method="_on_shop_option_1_pressed"]
 [connection signal="pressed" from="buttons/shop_option_2" to="." method="_on_shop_option_2_pressed"]
+[connection signal="body_entered" from="safe_zone" to="." method="_on_safe_zone_body_entered"]
+[connection signal="body_entered" from="safe_zone_scanner" to="." method="_on_safe_zone_scanner_body_entered"]
+[connection signal="body_exited" from="safe_zone_scanner" to="." method="_on_safe_zone_scanner_body_exited"]
+[connection signal="timeout" from="safe_zone_timer" to="." method="_on_safe_zone_timer_timeout"]
+[connection signal="timeout" from="safe_zone_cooldown" to="." method="_on_safe_zone_cooldown_timeout"]

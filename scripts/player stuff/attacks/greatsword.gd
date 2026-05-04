@@ -1,6 +1,8 @@
 extends Area2D
 
 var tween : Tween
+@onready var greatsword: Marker2D = $".."
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D
 
 func attack():
 	
@@ -9,16 +11,16 @@ func attack():
 	tween.set_ease(Tween.EASE_OUT)
 	
 	tween.tween_property(
-		%CollisionShape2D,
+		collision_shape_2d,
 		"disabled",
 		false,
 		0.1
 	)
 	
 	tween.tween_property(
-		$"..",
+		greatsword,
 		"global_rotation_degrees",
-		$"..".global_rotation_degrees + 129.2,
+		greatsword.global_rotation_degrees + 129.2,
 		0.7
 	)
 	
@@ -26,14 +28,14 @@ func attack():
 	tween.set_ease(Tween.EASE_IN)
 	
 	tween.tween_property(
-		$"..",
+		greatsword,
 		"global_rotation_degrees",
-		$"..".global_rotation_degrees - 47.1,
+		greatsword.global_rotation_degrees - 47.1,
 		0.8
 	)
 	
 	tween.tween_property(
-		%CollisionShape2D,
+		collision_shape_2d,
 		"disabled",
 		true,
 		0.01

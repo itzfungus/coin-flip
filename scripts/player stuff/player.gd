@@ -9,8 +9,6 @@ signal coin_updated
 @onready var eye_animation_player: AnimationPlayer = $eye_animation_player
 @onready var i_animation_player: AnimationPlayer = $i_animation_player
 @onready var pellet_firerate: Timer = $pellet_firerate
-@onready var shockwave_spawner: Marker2D = $shockwave_spawner
-@onready var clutch_spawner: Marker2D = $clutch_spawner
 @onready var shockwave_cooldown: Timer = $shockwave_cooldown
 @onready var slimeclutch_cooldown: Timer = $slimeclutch_cooldown
 @onready var shadow: Sprite2D = $shadow
@@ -21,10 +19,11 @@ signal coin_updated
 @onready var greatsword_cooldown: Timer = $greatsword_cooldown
 @onready var greatsword: Area2D = $greatsword/Area2D
 @onready var greatsword_marker: Marker2D = $greatsword
-@onready var trail_spawner: Marker2D = $trail_spawner
 @onready var trail_cooldown: Timer = $trail_cooldown
 @onready var base_sprite: Sprite2D = $base
+@onready var bazooka_launcher: Sprite2D = $bazooka_launcher
 @onready var i_coin_timer: Timer = $i_coin_timer
+@onready var eyes: Sprite2D = $base/eyes
 
 var i_coin_timer_timeout := true
 var greatsword_timeout := true
@@ -39,18 +38,69 @@ var shock_timeout := true
 var shockstartup_timeout : bool
 var trail_timeout := true
 
-func hp_regen() -> void:
-	if randf_range(0, 25) == 1:
-		Stats.player_health += 0.5
-		Scores.enemys_killed -= 1
+var current_primary_weapon_instance : Node 
+var current_secondary_weapon_instance : Node
+
+@onready var last_attack_dir := PlayerProperties.attack_dir
+
+func set_weapon(slot: String, weapon_name: String):
+	var weapon_path : String = PlayerProperties.weapon_scene_path[weapon_name]
+	if weapon_path == "":
+		return
+	
+	if slot == "primary":
+		if current_primary_weapon_instance:
+			current_primary_weapon_instance.queue_free()
+			current_primary_weapon_instance = null
+	elif slot == "secondary" and not name == "clutch":
+		if current_secondary_weapon_instance:
+			current_secondary_weapon_instance.queue_free()
+			current_secondary_weapon_instance = null
+	
+	var weapon_scene := load(weapon_path) 
+	if slot == "primary":
+		current_primary_weapon_instance = weapon_scene.instantiate()
+		if weapon_name == "pellet":
+			current_primary_weapon_instance.position = Vector2(1, -7.0)
+		elif weapon_name == "greatsword":
+			current_primary_weapon_instance.z_index -= 1
+			current_primary_weapon_instance.scale = Vector2(2.0, 2.0)
+		elif weapon_name == "bazooka":
+			current_primary_weapon_instance.global_position = Vector2(1, -10.0)
+		
+		add_child(current_primary_weapon_instance)
+	elif slot == "secondary" and not name == "clutch":
+		current_secondary_weapon_instance = weapon_scene.instantiate()
+		add_child(current_secondary_weapon_instance)
+	
+	if weapon_name == "pellet":
+		pellet_shooter = $pellet_shooter
+	elif weapon_name == "greatsword":
+		greatsword_animationplayer = $greatsword/greatsword_animationplayer
+		greatsword_cooldown = $greatsword_cooldown
+		greatsword = $greatsword/Area2D
+		greatsword_marker = $greatsword
+	elif weapon_name == "bazooka":
+		bazooka_launcher = $bazooka_launcher
 	
 
-func property_check() -> void:
-	if PlayerProperties.attack_dir["primary"] != "greatsword":
-		greatsword.visible = false
+func hp_regen() -> void:
+	if randi_range(1, 25) == 1:
+		if Stats.player_health != Stats.player_max_health:
+			Stats.player_health += 0.5
+	
 
 func _ready() -> void:
-	property_check()
+	#"pellet"
+	#"bazooka"
+	
+	PlayerProperties.attack_dir = {
+	"primary": "pellet",
+	"secondary": "",
+	"mobility": ""
+	}
+	
+	set_weapon("primary", "pellet")
 
 func take_damage(damage: float, knockback: float) -> void:
 	if i_timeout or i_coin_timer_timeout:
@@ -72,17 +122,27 @@ func take_damage(damage: float, knockback: float) -> void:
 	
 
 
-func action_check() -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_action_pressed("action_one") and not Stats.player_health <= 0 and on_floor and not PlayerProperties.game_paused:
 		if PlayerProperties.attack_dir["primary"] == "pellet":
 			if pellet_firerate_timeout:
 				pellet_shooter.shoot_as_player()
-				pellet_firerate.start()
+				if PlayerProperties.voucher_dir[1] == "likelyhood" or PlayerProperties.voucher_dir[2] == "likelyhood" or PlayerProperties.voucher_dir[3] == "likelyhood":
+					if Stats.coin_status >= 1:
+						pellet_shooter.global_rotation_degrees += 180
+						pellet_shooter.shoot_as_player()
+				pellet_firerate.start(0.4)
 				pellet_firerate_timeout = false
 		elif PlayerProperties.attack_dir["primary"] == "greatsword":
 			if Input.is_action_just_pressed("action_one"):
 				if greatsword_timeout:
 					greatsword.attack()
+		elif PlayerProperties.attack_dir["primary"] == "bazooka":
+			if pellet_firerate_timeout:
+				bazooka_launcher.attack()
+				pellet_firerate.start(0.8)
+				pellet_firerate_timeout = false
+			
 	if Input.is_action_just_pressed("action_two") and not Stats.player_health <= 0 and not PlayerProperties.game_paused:
 		if PlayerProperties.attack_dir["secondary"] == "clutch":
 			if slimeclutch_timeout:
@@ -175,7 +235,7 @@ func spawn_slime_clutch() -> void:
 	const CLUTCH = preload("res://scenes/player stuff/attacks/slimeclutch_player.tscn")
 	var new_clutch = CLUTCH.instantiate()
 	new_clutch.global_position = get_global_mouse_position()
-	clutch_spawner.add_child(new_clutch)
+	add_child(new_clutch)
 	slimeclutch_timeout = false
 	slimeclutch_cooldown.start()
 
@@ -228,15 +288,15 @@ func _process(_delta: float) -> void:
 		if not PlayerProperties.game_paused:
 			greatsword_marker.look_at(get_global_mouse_position())
 			greatsword_marker.global_rotation_degrees += 33.3
+	elif PlayerProperties.attack_dir["primary"] == "bazooka":
+		bazooka_launcher.look_at(get_global_mouse_position())
 	
 	if Scores.enemys_killed != 0:
+		Scores.enemys_killed -= 1
 		hp_regen()
 	
 	if PlayerProperties.attack_dir["mobility"] == "trail":
 		Stats.player_trail_duration += 0.2
-	
-	if Input.is_anything_pressed():
-		action_check()
 	
 	floor_check(on_floor)
 	
@@ -251,13 +311,15 @@ func _on_pellet_firerate_timeout() -> void:
 
 
 func _on_area_left_mouse_entered() -> void:
-	eye_animation_player.play("eyes_right")
+	eyes.position.x = 7.0
+	eyes.rotation_degrees = 1.5
 	looking_left = false
 
 
 
 func _on_area_left_mouse_exited() -> void:
-	eye_animation_player.play("eyes_left")
+	eyes.position.x = -7.0
+	eyes.rotation_degrees = -1.5
 	looking_left = true
 	
 
@@ -278,7 +340,7 @@ func _on_shockwave_startup_timeout() -> void:
 		var new_shock = SHOCKWAVE.instantiate()
 		var new_shock_position := Vector2(global_position.x, global_position.y + 7.0)
 		new_shock.global_position = new_shock_position
-		clutch_spawner.add_child(new_shock)
+		add_child(new_shock)
 		shock_timeout = false
 		shockwave_cooldown.start()
 		on_floor = true

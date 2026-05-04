@@ -1,0 +1,187 @@
+[gd_scene load_steps=10 format=3 uid="uid://djkwp4gyww336"]
+
+[ext_resource type="Script" uid="uid://pkg7tnuxj2f3" path="res://scripts/enemys/mobs/doo_doo_bird.gd" id="1_wm4ak"]
+[ext_resource type="Texture2D" uid="uid://b48gg7qgng8bo" path="res://assets/enemys/doodoo bird/base.png" id="1_yjyqb"]
+[ext_resource type="Texture2D" uid="uid://smjx1cdp2grs" path="res://assets/enemys/doodoo bird/eyes.png" id="2_wm4ak"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_op1n8"]
+radius = 6.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccuaa"]
+size = Vector2(1946, 1478.5)
+
+[sub_resource type="Animation" id="Animation_d6en5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("base/eyes:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-7.0000005, 5.0000005)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("base/eyes:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.02617994]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("base:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_takat"]
+resource_name = "eye_left"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("base/eyes:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-7.0000005, 5.0000005)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("base/eyes:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.02617994]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("base:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_yytn7"]
+resource_name = "eye_right"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("base:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("base/eyes:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.02617994]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("base/eyes:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(7, 5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e1wwr"]
+_data = {
+&"RESET": SubResource("Animation_d6en5"),
+&"eye_left": SubResource("Animation_takat"),
+&"eye_right": SubResource("Animation_yytn7")
+}
+
+[node name="doo_doo_bird" type="CharacterBody2D"]
+collision_layer = 6
+collision_mask = 23
+script = ExtResource("1_wm4ak")
+
+[node name="base" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -8)
+texture = ExtResource("1_yjyqb")
+flip_h = true
+
+[node name="eyes" type="Sprite2D" parent="base"]
+unique_name_in_owner = true
+modulate = Color(0.55815613, 0.55815613, 0.55815613, 1)
+position = Vector2(-7.0000005, 5.0000005)
+rotation = -0.02617994
+texture = ExtResource("2_wm4ak")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_op1n8")
+
+[node name="AreaRight" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaRight"]
+position = Vector2(973, 0.5)
+shape = SubResource("RectangleShape2D_ccuaa")
+
+[node name="AreaLeft" type="Area2D" parent="."]
+visible = false
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLeft"]
+position = Vector2(-973, 0.75)
+shape = SubResource("RectangleShape2D_ccuaa")
+
+[node name="stuntimer" type="Timer" parent="."]
+wait_time = 0.25
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_e1wwr")
+}
+
+[connection signal="body_entered" from="AreaRight" to="." method="_on_area_right_body_entered"]
+[connection signal="body_entered" from="AreaLeft" to="." method="_on_area_left_body_entered"]
+[connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]

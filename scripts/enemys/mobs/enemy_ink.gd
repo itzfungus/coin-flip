@@ -7,6 +7,8 @@ extends CharacterBody2D
 @onready var timerfirerate: Timer = $timerfirerate
 @onready var trail_spawner: Marker2D = $trail_spawner
 @onready var stuntimer: Timer = $stuntimer
+@onready var eyes: Sprite2D = $base/eyes
+@onready var base: Sprite2D = $base
 var firerate_timeout := false
 var stun := false
 
@@ -37,7 +39,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func take_damage(damage, knockback):
-	animation_player.play("hurt")
+	if not damage <= 0.0:
+		animation_player.play("hurt")
 	
 	if knockback > 0:
 		stun = true
@@ -53,14 +56,19 @@ func take_damage(damage, knockback):
 		Scores.enemys_alive -= 1
 		Scores.points += 35
 		Scores.enemys_killed += 1
+		Scores.real_kills += 1
 		queue_free()
 
 
 func _on_area_right_body_entered(_body: Node2D) -> void:
-	animation_player.play("eyes_right")
+	base.flip_h = true
+	eyes.position.x = 7.0
+	eyes.rotation_degrees = 1.5
 
 func _on_area_left_body_entered(_body: Node2D) -> void:
-	animation_player.play("eyes_left")
+	base.flip_h = false
+	eyes.position.x = -7.0
+	eyes.rotation_degrees = -1.5
 
 
 func _on_player_restart_game() -> void:
@@ -73,3 +81,8 @@ func _on_timerfirerate_timeout() -> void:
 
 func _on_stuntimer_timeout() -> void:
 	stun = false
+
+
+func _on_pellet_hurtbox_area_entered(area: Area2D) -> void:
+	Stats.coin_status = 0
+	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)

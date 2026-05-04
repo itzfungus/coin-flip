@@ -2,7 +2,7 @@ extends Node
 
 
 @export_category("base_player constants")
-@export var base_player_max_health := 2.0
+@export var base_player_max_health := 5.0
 @export var base_player_speed := 600.0
 @onready var base_player_health := Stats.player_max_health
 
@@ -109,7 +109,7 @@ extends Node
 
 
 @export_category("player constants")
-@export var player_max_health := 2.0
+@export var player_max_health := 5.0
 @export var player_speed := 600.0
 @onready var player_health := Stats.player_max_health
 
@@ -128,7 +128,7 @@ var coin_status := 0 # 0 not flipped, -1 debuff, 1 buff
 
 
 @export_category("player pellet constants")
-@export var player_pellet_speed := 100.0
+@export var player_pellet_speed := 130.0
 @export var player_pellet_range := 600
 @export var player_pellet_damage := 0.5
 @export var player_pellet_knockback := 0.0
@@ -218,5 +218,19 @@ var coin_status := 0 # 0 not flipped, -1 debuff, 1 buff
 @export var ink_trail_range := 600
 @export var ink_trail_damage := 0.5
 @export var ink_trail_knockback := 0.0
+
+
+@export_category("bob constant variables")
+@export var bob_slime_speed = 250.0
+
+@export_category("bob pellet constants")
+@export var bob_pellet_speed := 100.0
+@export var bob_pellet_range := 600
+@export var bob_pellet_damage := 1.0
+@export var bob_pellet_knockback := 0.0
+
+@export_category("bob slime clutch constants")
+@export var bob_clutch_damage := 1.5
+@export var bob_clutch_knockback := 8.0
 
 @export var ui_coin_speed := 1

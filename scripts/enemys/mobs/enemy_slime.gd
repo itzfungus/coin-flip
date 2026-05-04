@@ -7,23 +7,25 @@ extends CharacterBody2D
 @onready var timerfirerate: Timer = $timerfirerate
 @onready var stuntimer: Timer = $stuntimer
 @export var enemy_slime_health := 3.0
+@onready var base: Sprite2D = $base
+@onready var eyes: Sprite2D = $base/eyes
 var firerate_timeout := false
 var stun := false
 var type := "enemy"
 
 func sprite_change() -> void:
 	if type == "enemy":
-		%base.texture = load("res://assets/enemys/slime/base.png")
-		%eyes.texture = load("res://assets/enemys/slime/eyes.png")
+		base.texture = load("res://assets/enemys/slime/base.png")
+		eyes.texture = load("res://assets/enemys/slime/eyes.png")
 	elif type == "dizzy":
-		%base.texture = load("res://assets/enemys/dizzy_slime/base.png")
-		%eyes.texture = load("res://assets/enemys/dizzy_slime/eyes.png")
+		base.texture = load("res://assets/enemys/dizzy_slime/base.png")
+		eyes.texture = load("res://assets/enemys/dizzy_slime/eyes.png")
 	elif type == "shot":
-		%base.texture = load("res://assets/enemys/shot_slime/base.png")
-		%eyes.texture = load("res://assets/enemys/shot_slime/eyes.png")
+		base.texture = load("res://assets/enemys/shot_slime/base.png")
+		eyes.texture = load("res://assets/enemys/shot_slime/eyes.png")
 	elif type == "sunny":
-		%base.texture = load("res://assets/enemys/sunny_slime/base.png")
-		%eyes.texture = load("res://assets/enemys/sunny_slime/eyes.png")
+		base.texture = load("res://assets/enemys/sunny_slime/base.png")
+		eyes.texture = load("res://assets/enemys/sunny_slime/eyes.png")
 
 func _ready() -> void:
 	sprite_change()
@@ -33,6 +35,10 @@ func attack() -> void:
 	if type == "enemy":
 		pellet_shooter.look_at(player.global_position)
 		pellet_shooter.shoot_as_enemy("enemy")
+		if PlayerProperties.voucher_dir[1] == "likelyhood" or PlayerProperties.voucher_dir[2] == "likelyhood" or PlayerProperties.voucher_dir[3] == "likelyhood":
+			if Stats.coin_status <= -1:
+				pellet_shooter.global_rotation_degrees += 180
+				pellet_shooter.shoot_as_enemy("enemy")
 	elif type == "dizzy":
 		if randf() < 0.5:
 			pellet_shooter.look_at(player.global_position)
@@ -87,7 +93,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func take_damage(damage: float, knockback: float) -> void:
-	animation_player.play("hurt")
+	if not damage <= 0.0:
+		animation_player.play("hurt")
 	
 	if knockback > 0:
 		stun = true
@@ -102,16 +109,19 @@ func take_damage(damage: float, knockback: float) -> void:
 	if enemy_slime_health <= 0:
 		Scores.enemys_alive -= 1
 		Scores.points += 25
+		Scores.real_kills += 1
 		Scores.enemys_killed += 1
 		
 		queue_free()
 
 
 func _on_area_right_body_entered(_body: Node2D) -> void:
-	animation_player.play("eyes_right")
+	eyes.position.x = 7.0
+	eyes.rotation_degrees = 1.5
 
 func _on_area_left_body_entered(_body: Node2D) -> void:
-	animation_player.play("eyes_left")
+	eyes.position.x = -7.0
+	eyes.rotation_degrees = -1.5
 
 
 func _on_player_restart_game() -> void:
@@ -124,3 +134,8 @@ func _on_timerfirerate_timeout() -> void:
 
 func _on_stuntimer_timeout() -> void:
 	stun = false
+
+
+func _on_pellet_hurtbox_area_entered(area: Area2D) -> void:
+	Stats.coin_status = 0
+	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)

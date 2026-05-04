@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dr8cl7xeskofh"
-path="res://.godot/imported/pellet_shadow.png-1c0040b8602f542dd2571cdf1f30290e.ctex"
+uid="uid://bmleq33mk6c4h"
+path="res://.godot/imported/base.png-8a657df30abc5737ce26a6346f6fae8f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/pellet_shadow.png"
-dest_files=["res://.godot/imported/pellet_shadow.png-1c0040b8602f542dd2571cdf1f30290e.ctex"]
+source_file="res://assets/enemys/bob/base.png"
+dest_files=["res://.godot/imported/base.png-8a657df30abc5737ce26a6346f6fae8f.ctex"]
 
 [params]
 
