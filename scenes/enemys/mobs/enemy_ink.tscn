@@ -1,6 +1,7 @@
-[gd_scene load_steps=17 format=3 uid="uid://ddq04nr3swfkg"]
+[gd_scene load_steps=18 format=3 uid="uid://ddq04nr3swfkg"]
 
 [ext_resource type="Script" uid="uid://cfl674iedyeor" path="res://scripts/enemys/mobs/enemy_ink.gd" id="1_p8u3l"]
+[ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="2_q6yku"]
 [ext_resource type="Texture2D" uid="uid://dpxu6aotgry3" path="res://assets/enemys/ink/base.png" id="2_sl622"]
 [ext_resource type="Texture2D" uid="uid://d3kui5v5gk5u6" path="res://assets/enemys/ink/eyes.png" id="3_q6yku"]
 [ext_resource type="PackedScene" uid="uid://dclcktgbs7wxr" path="res://scenes/global attacks/trail_spawner.tscn" id="4_sl622"]
@@ -239,6 +240,9 @@ collision_mask = 23
 platform_floor_layers = 0
 script = ExtResource("1_p8u3l")
 
+[node name="pellet_shooter" parent="." instance=ExtResource("2_q6yku")]
+position = Vector2(0, -8)
+
 [node name="base" type="Sprite2D" parent="."]
 position = Vector2(0, -8)
 texture = ExtResource("2_sl622")
@@ -260,6 +264,10 @@ autostart = true
 
 [node name="stuntimer" type="Timer" parent="."]
 wait_time = 0.25
+
+[node name="pellet_firerate" type="Timer" parent="."]
+wait_time = 0.8
+one_shot = true
 
 [node name="trail_spawner" parent="." instance=ExtResource("4_sl622")]
 position = Vector2(0, -8)
@@ -299,6 +307,7 @@ shape = SubResource("CircleShape2D_sl622")
 
 [connection signal="timeout" from="timerfirerate" to="." method="_on_timerfirerate_timeout"]
 [connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]
+[connection signal="timeout" from="pellet_firerate" to="." method="_on_pellet_firerate_timeout"]
 [connection signal="body_entered" from="AreaRight" to="." method="_on_area_left_body_entered"]
 [connection signal="body_exited" from="AreaRight" to="." method="_on_area_right_body_entered"]
 [connection signal="body_entered" from="AreaLeft" to="." method="_on_area_right_body_entered"]

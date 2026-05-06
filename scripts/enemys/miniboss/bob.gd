@@ -18,6 +18,7 @@ var firerate_timeout := false
 var clutch_timeout := false
 var stun := false
 var follow_player := true
+var type := "enemy"
 
 const CLUTCH := preload("res://scenes/enemys/attacks/slimeclutch_enemy.tscn")
 
@@ -74,6 +75,8 @@ func _process(_delta: float) -> void:
 func take_damage(damage: float, knockback: float) -> void:
 	if not damage <= 0.0:
 		animation_player.play("hurt")
+	
+	PlayerProperties.pellet_type = "enemy"
 	
 	if knockback > 0:
 		stun = true

@@ -15,6 +15,8 @@ func _ready() -> void:
 		sprite.texture = load("res://assets/enemys/sunny_slime/attack.png")
 	elif type == "bob":
 		sprite.texture = load("res://assets/enemys/bob/attack.png")
+	elif type == "ink":
+		sprite.texture = load("res://assets/enemys/ink/pellet.png")
 
 func _physics_process(delta: float) -> void:
 	if not PlayerProperties.game_paused:

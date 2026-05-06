@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://bww1ihtguq1mf"]
+[gd_scene load_steps=13 format=4 uid="uid://bww1ihtguq1mf"]
 
 [ext_resource type="Script" uid="uid://dq128qp2psqfm" path="res://scripts/worlds/chess_board_world.gd" id="1_2odc3"]
 [ext_resource type="Texture2D" uid="uid://drkh5krpp0tb8" path="res://assets/tileset/normal.png" id="1_ophvr"]
@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://tafsssckbrim" path="res://assets/GUI/HUD/hp_over.png" id="4_gfv0j"]
 [ext_resource type="Texture2D" uid="uid://cmoklpx3gbysq" path="res://assets/GUI/HUD/hp_progress.png" id="5_gggrj"]
 [ext_resource type="Texture2D" uid="uid://lwjynf31af2b" path="res://assets/GUI/icon.png" id="6_gfv0j"]
-[ext_resource type="PackedScene" uid="uid://bmp3ecjutqbv7" path="res://scenes/misc/shop.tscn" id="10_nswkq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2fxv8"]
 texture = ExtResource("1_ophvr")
@@ -18,7 +17,7 @@ texture = ExtResource("1_ophvr")
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSet" id="TileSet_2ih1v"]
-physics_layer_0/collision_layer = 255
+physics_layer_0/collision_layer = 253
 physics_layer_0/collision_mask = 255
 sources/0 = SubResource("TileSetAtlasSource_2fxv8")
 
@@ -227,9 +226,6 @@ rotation = -0.0013853367
 [node name="Timer" type="Timer" parent="."]
 wait_time = 7.7
 autostart = true
-
-[node name="shop" parent="." instance=ExtResource("10_nswkq")]
-position = Vector2(-157, -50)
 
 [connection signal="health_depleted" from="player" to="." method="_on_player_health_depleted"]
 [connection signal="restart_game" from="player" to="." method="_on_player_restart_game"]

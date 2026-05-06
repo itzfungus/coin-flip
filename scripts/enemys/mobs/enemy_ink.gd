@@ -9,8 +9,14 @@ extends CharacterBody2D
 @onready var stuntimer: Timer = $stuntimer
 @onready var eyes: Sprite2D = $base/eyes
 @onready var base: Sprite2D = $base
+@onready var pellet_shooter: Marker2D = $pellet_shooter
+@onready var pellet_firerate: Timer = $pellet_firerate
+
 var firerate_timeout := false
+var pellet_timeout := true
 var stun := false
+var type := "ink"
+
 
 func _ready() -> void:
 	Scores.enemys_alive += 1
@@ -38,9 +44,22 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
+func _process(_delta: float) -> void:
+	if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+		if Stats.coin_status < 0:
+			if PlayerProperties.pellet_type == "ink":
+				if pellet_timeout:
+					pellet_shooter.look_at(player.global_position)
+					pellet_shooter.shoot_as_enemy("ink")
+					pellet_timeout = false
+					pellet_firerate.start()
+					
+
 func take_damage(damage, knockback):
 	if not damage <= 0.0:
 		animation_player.play("hurt")
+	
+	PlayerProperties.pellet_type = "enemy"
 	
 	if knockback > 0:
 		stun = true
@@ -86,3 +105,7 @@ func _on_stuntimer_timeout() -> void:
 func _on_pellet_hurtbox_area_entered(area: Area2D) -> void:
 	Stats.coin_status = 0
 	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)
+
+
+func _on_pellet_firerate_timeout() -> void:
+	pellet_timeout = true

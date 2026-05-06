@@ -4,6 +4,7 @@ signal health_depleted
 signal restart_game
 signal coin_updated
 
+@onready var enemy_scanner: Area2D = $enemy_scanner
 @onready var pellet_shooter: Marker2D = $pellet_shooter
 @onready var hurtbox: Area2D = $hurtbox
 @onready var eye_animation_player: AnimationPlayer = $eye_animation_player
@@ -42,6 +43,32 @@ var current_primary_weapon_instance : Node
 var current_secondary_weapon_instance : Node
 
 @onready var last_attack_dir := PlayerProperties.attack_dir
+
+func shoot_pellet():
+	if PlayerProperties.pellet_type == "enemy":
+		pellet_shooter.shoot_as_player()
+	elif PlayerProperties.pellet_type == "dizzy":
+		if randf() < 0.5:
+			pellet_shooter.rotation_degrees += 20
+		else:
+			pellet_shooter.rotation_degrees -= 20
+		pellet_shooter.shoot_as_player()
+	elif PlayerProperties.pellet_type == "shot":
+		pellet_shooter.shoot_as_player()
+	
+		pellet_shooter.rotation_degrees += 25
+		pellet_shooter.shoot_as_player()
+	
+		pellet_shooter.rotation_degrees -= 50
+		pellet_shooter.shoot_as_player()
+	elif PlayerProperties.pellet_type == "sunny":
+		pellet_shooter.rotation_degrees += randi_range(15, 45)
+		pellet_shooter.shoot_as_player()
+	else:
+		pellet_shooter.shoot_as_player()
+	
+	pellet_firerate.start(0.4)
+	pellet_firerate_timeout = false
 
 func set_weapon(slot: String, weapon_name: String):
 	var weapon_path : String = PlayerProperties.weapon_scene_path[weapon_name]
@@ -126,13 +153,13 @@ func _input(_event: InputEvent) -> void:
 	if Input.is_action_pressed("action_one") and not Stats.player_health <= 0 and on_floor and not PlayerProperties.game_paused:
 		if PlayerProperties.attack_dir["primary"] == "pellet":
 			if pellet_firerate_timeout:
-				pellet_shooter.shoot_as_player()
+				if PlayerProperties.pellet_type != "shot":
+					pellet_shooter.look_at(get_global_mouse_position())
+				shoot_pellet()
 				if PlayerProperties.voucher_dir[1] == "likelyhood" or PlayerProperties.voucher_dir[2] == "likelyhood" or PlayerProperties.voucher_dir[3] == "likelyhood":
-					if Stats.coin_status >= 1:
+					if Stats.coin_status > 0:
 						pellet_shooter.global_rotation_degrees += 180
-						pellet_shooter.shoot_as_player()
-				pellet_firerate.start(0.4)
-				pellet_firerate_timeout = false
+						shoot_pellet()
 		elif PlayerProperties.attack_dir["primary"] == "greatsword":
 			if Input.is_action_just_pressed("action_one"):
 				if greatsword_timeout:
@@ -282,14 +309,18 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	if PlayerProperties.attack_dir["primary"] == "pellet":
-		pellet_shooter.look_at(get_global_mouse_position())
-	elif PlayerProperties.attack_dir["primary"] == "greatsword":
+	if PlayerProperties.attack_dir["primary"] == "greatsword":
 		if not PlayerProperties.game_paused:
 			greatsword_marker.look_at(get_global_mouse_position())
 			greatsword_marker.global_rotation_degrees += 33.3
 	elif PlayerProperties.attack_dir["primary"] == "bazooka":
 		bazooka_launcher.look_at(get_global_mouse_position())
+	
+	if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+		if Stats.coin_status > 0:
+			if enemy_scanner.get_overlapping_bodies().size() > 0:
+				PlayerProperties.pellet_type = enemy_scanner.get_overlapping_bodies().front().type
+				
 	
 	if Scores.enemys_killed != 0:
 		Scores.enemys_killed -= 1

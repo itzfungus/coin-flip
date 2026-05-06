@@ -40,17 +40,37 @@ func attack() -> void:
 				pellet_shooter.global_rotation_degrees += 180
 				pellet_shooter.shoot_as_enemy("enemy")
 	elif type == "dizzy":
-		if randf() < 0.5:
-			pellet_shooter.look_at(player.global_position)
-			pellet_shooter.rotation_degrees += 20
+		if PlayerProperties.pellet_type == "dizzy":
+			if Stats.coin_status < 0:
+				if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+					pellet_shooter.look_at(player.global_position)
+					pellet_shooter.shoot_as_enemy("dizzy")
+					
 		else:
-			pellet_shooter.look_at(player.global_position)
-			pellet_shooter.rotation_degrees -= 20
-		pellet_shooter.shoot_as_enemy("dizzy")
+			if randf() < 0.5:
+				pellet_shooter.look_at(player.global_position)
+				pellet_shooter.rotation_degrees += 20
+			else:
+				pellet_shooter.look_at(player.global_position)
+				pellet_shooter.rotation_degrees -= 20
+			pellet_shooter.shoot_as_enemy("dizzy")
 	elif type == "sunny":
+		if PlayerProperties.pellet_type == "sunny":
+			if Stats.coin_status < 0:
+				if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+					pellet_shooter.look_at(player.global_position)
+					pellet_shooter.shoot_as_enemy("sunny")
+		else:
 			pellet_shooter.rotation_degrees += randi_range(15, 45)
+			
 			pellet_shooter.shoot_as_enemy("sunny")
 	elif type == "shot":
+		if PlayerProperties.pellet_type == "shot":
+			if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+				if Stats.coin_status < 0:
+					pellet_shooter.look_at(player.global_position)
+					pellet_shooter.shoot_as_enemy("shot")
+		else:
 			pellet_shooter.look_at(player.global_position)
 			pellet_shooter.shoot_as_enemy("shot")
 	
@@ -95,6 +115,8 @@ func _physics_process(delta: float) -> void:
 func take_damage(damage: float, knockback: float) -> void:
 	if not damage <= 0.0:
 		animation_player.play("hurt")
+	
+	PlayerProperties.pellet_type = "enemy"
 	
 	if knockback > 0:
 		stun = true

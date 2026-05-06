@@ -34,14 +34,14 @@ func randomize_option_types() -> void:
 func randomize_option(option: String) -> void:
 	if option == "one":
 		if option_one_type == "weapon":
-			option_one = "bazooka" #str(PlayerProperties.weapon_list.pick_random())
+			option_one = str(PlayerProperties.weapon_list.pick_random())
 		elif option_one_type == "voucher":
 			option_one = str(PlayerProperties.voucher_list.pick_random())
 	elif option == "two":
 		if option_two_type == "weapon":
 			option_two = str(PlayerProperties.weapon_list.pick_random())
 		elif option_two_type == "voucher":
-			option_two = "likelyhood" #str(PlayerProperties.voucher_list.pick_random())
+			option_two = str(PlayerProperties.voucher_list.pick_random())
 			
 
 func randomize_whole_option(option: String) -> void:
@@ -62,7 +62,7 @@ func button_update():
 	shop_price_label_2.text = "G" + str(PlayerProperties.rarity_price_dir[PlayerProperties.rarity_dir[option_two]])
 	
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if not safe_zone_active:
 		safe_zone_sprite.visible = false
 		safe_zone_hitbox.disabled = true

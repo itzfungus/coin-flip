@@ -1,5 +1,7 @@
 extends Node
 
+var pellet_type = "enemy"
+
 var attack_dir := {
 	"primary": "pellet",
 	"secondary": "",
@@ -7,19 +9,20 @@ var attack_dir := {
 }
 
 var voucher_dir := {
-	1: "",
+	1: "dopplegambler",
 	2: "",
 	3: ""
 }
 
 const rarity_dir := {
+	"likelyhood": "legendary",
+	"dopplegambler": "legendary",
 	"pellet": "common",
 	"greatsword": "uncommon",
 	"bazooka": "rare",
 	"clutch": "uncommon",
 	"shock": "rare",
-	"trail": "uncommon",
-	"likelyhood": "legendary"
+	"trail": "uncommon"
 }
 
 const weapon_properties_dir := {
@@ -32,21 +35,22 @@ const weapon_properties_dir := {
 }
 
 const rarity_price_dir := {
-	"common": 3,
-	"uncommon": 8,
-	"rare": 10,
-	"epic": 15,
-	"legendary": 20
+	"common": 5,
+	"uncommon": 9,
+	"rare": 14,
+	"epic": 17,
+	"legendary": 24
 }
 
 const item_sprite_path := {
+	"likelyhood": "res://assets/misc/vouchers/likelyhood.png",
+	"dopplegambler": "res://assets/misc/vouchers/doppelgambler.png",
 	"pellet": "res://assets/player/attacks/slime_pellet.png",
 	"greatsword": "res://assets/player/attacks/greatsword.png",
+	"bazooka": "res://assets/player/attacks/bazooka_launcher.png",
 	"clutch": "res://assets/player/attacks/slime_clutch_firstframe.png",
 	"shock": "res://assets/player/attacks/slime_shockwave.png",
-	"trail": "res://assets/enemys/ink/trail.png",
-	"likelyhood": "res://assets/misc/vouchers/likelyhood.png",
-	"bazooka": "res://assets/player/attacks/bazooka_launcher.png"
+	"trail": "res://assets/enemys/ink/trail.png"
 }
 
 const weapon_scene_path := {
@@ -59,10 +63,11 @@ const weapon_scene_path := {
 }
 
 const voucher_sprite_path := {
-	"likelyhood": "res://assets/misc/vouchers/likelyhood.png"
+	"likelyhood": "res://assets/misc/vouchers/likelyhood.png",
+	"dopplegambler": "res://assets/misc/vouchers/doppelgambler.png"
 }
 
 const weapon_list := ["pellet", "greatsword", "clutch", "shock", "trail", "bazooka"]
-const voucher_list := ["likelyhood", "likelyhood", "likelyhood", "likelyhood", "likelyhood"]
+const voucher_list := ["likelyhood", "dopplegambler"]
 
 var game_paused := false
