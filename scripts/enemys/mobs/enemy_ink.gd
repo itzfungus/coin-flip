@@ -11,6 +11,7 @@ extends CharacterBody2D
 @onready var base: Sprite2D = $base
 @onready var pellet_shooter: Marker2D = $pellet_shooter
 @onready var pellet_firerate: Timer = $pellet_firerate
+@onready var movement_player: AnimationPlayer = $movement_player
 
 var firerate_timeout := false
 var pellet_timeout := true
@@ -45,6 +46,11 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _process(_delta: float) -> void:
+	if velocity < Vector2(0.5, 0.5):
+		movement_player.play("idle")
+	else :
+		movement_player.play("moving")
+	
 	if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
 		if Stats.coin_status < 0:
 			if PlayerProperties.pellet_type == "ink":

@@ -9,6 +9,7 @@ signal coin_updated
 @onready var hurtbox: Area2D = $hurtbox
 @onready var eye_animation_player: AnimationPlayer = $eye_animation_player
 @onready var i_animation_player: AnimationPlayer = $i_animation_player
+@onready var movement_player: AnimationPlayer = $movement_player
 @onready var pellet_firerate: Timer = $pellet_firerate
 @onready var shockwave_cooldown: Timer = $shockwave_cooldown
 @onready var slimeclutch_cooldown: Timer = $slimeclutch_cooldown
@@ -309,6 +310,11 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
+	if velocity < Vector2(0.5, 0.5):
+		movement_player.play("idle")
+	else :
+		movement_player.play("moving")
+	
 	if PlayerProperties.attack_dir["primary"] == "greatsword":
 		if not PlayerProperties.game_paused:
 			greatsword_marker.look_at(get_global_mouse_position())

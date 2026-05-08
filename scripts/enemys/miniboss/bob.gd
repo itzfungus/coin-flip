@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 @onready var player: CharacterBody2D = $"../player"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var movement_player: AnimationPlayer = $movement_player
 @onready var pellet_shooter: Marker2D = $pellet_shooter
 @onready var timerfirerate: Timer = $timerfirerate
 @onready var stuntimer: Timer = $stuntimer
@@ -60,6 +61,11 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _process(_delta: float) -> void:
+	if velocity < Vector2(0.5, 0.5):
+		movement_player.play("idle")
+	else :
+		movement_player.play("moving")
+	
 	if clutch_startup_timeout:
 		spawn_clutch()
 		clutch_timeout = false

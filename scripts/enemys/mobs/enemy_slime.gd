@@ -9,6 +9,7 @@ extends CharacterBody2D
 @export var enemy_slime_health := 3.0
 @onready var base: Sprite2D = $base
 @onready var eyes: Sprite2D = $base/eyes
+@onready var movement_player: AnimationPlayer = $movement_player
 var firerate_timeout := false
 var stun := false
 var type := "enemy"
@@ -30,6 +31,12 @@ func sprite_change() -> void:
 func _ready() -> void:
 	sprite_change()
 	Scores.enemys_alive += 1
+
+func _process(delta: float) -> void:
+	if velocity < Vector2(0.5, 0.5):
+		movement_player.play("idle")
+	else :
+		movement_player.play("moving")
 
 func attack() -> void:
 	if type == "enemy":

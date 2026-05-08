@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://drt3gwi1dm75s"]
+[gd_scene load_steps=16 format=3 uid="uid://drt3gwi1dm75s"]
 
 [ext_resource type="Script" uid="uid://s7egp1hokuef" path="res://scripts/player stuff/player.gd" id="1_4xdku"]
 [ext_resource type="Texture2D" uid="uid://dlep31th3w53a" path="res://assets/player/body/default.png" id="1_nivmv"]
@@ -112,6 +112,46 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.5, 1),
 "transitions": PackedFloat32Array(1, 0.48296815, 1),
 "update": 0,
+"values": [Vector2(1, 1), Vector2(1.06, 0.93), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("base:skew")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.008726646, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_jmtdh"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("base:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -8), Vector2(0, -7.73), Vector2(0, -8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("base:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 0.48296815, 1),
+"update": 0,
 "values": [Vector2(1, 1), Vector2(1.03, 0.96), Vector2(1, 1)]
 }
 tracks/2/type = "value"
@@ -130,6 +170,7 @@ tracks/2/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jmtdh"]
 _data = {
 &"RESET": SubResource("Animation_i3rim"),
+&"idle": SubResource("Animation_jmtdh"),
 &"moving": SubResource("Animation_3ytlk")
 }
 
@@ -137,7 +178,7 @@ _data = {
 normal = Vector2(-1, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i3rim"]
-radius = 3156.637
+radius = 185.2188
 
 [node name="player" type="CharacterBody2D"]
 z_index = 4
@@ -187,7 +228,7 @@ libraries = {
 libraries = {
 &"": SubResource("AnimationLibrary_jmtdh")
 }
-autoplay = "moving"
+autoplay = "idle"
 speed_scale = 2.0
 
 [node name="pellet_firerate" type="Timer" parent="."]
@@ -236,6 +277,7 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_scanner"]
+visible = false
 position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_i3rim")
 
