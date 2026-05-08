@@ -46,6 +46,7 @@ var current_secondary_weapon_instance : Node
 @onready var last_attack_dir := PlayerProperties.attack_dir
 
 func shoot_pellet():
+	velocity = lerp(-velocity * 50000000000, Vector2(0,0), 0.3)
 	if PlayerProperties.pellet_type == "enemy":
 		pellet_shooter.shoot_as_player()
 	elif PlayerProperties.pellet_type == "dizzy":
