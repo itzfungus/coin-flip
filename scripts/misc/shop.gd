@@ -21,12 +21,12 @@ func randomize_option_types() -> void:
 	var random_one = randi_range(0,100)
 	var random_two = randi_range(0,100)
 	
-	if random_one <= 50 or true:
+	if random_one <= 50:
 		option_one_type = "weapon"
 	elif random_one <= 100:
 		option_one_type = "voucher"
 	
-	if false == true: #random_two <= 50:
+	if random_two <= 50:
 		option_two_type = "weapon"
 	elif random_two <= 100:
 		option_two_type = "voucher"

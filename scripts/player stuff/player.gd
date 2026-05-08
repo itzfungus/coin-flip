@@ -120,6 +120,7 @@ func hp_regen() -> void:
 	
 
 func _ready() -> void:
+	
 	#"pellet"
 	#"bazooka"
 	

@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://bmp3ecjutqbv7"]
+[gd_scene load_steps=12 format=3 uid="uid://bmp3ecjutqbv7"]
 
 [ext_resource type="Texture2D" uid="uid://c0vrepb01shqj" path="res://assets/misc/shop/base.png" id="1_bvxgc"]
 [ext_resource type="Script" uid="uid://dspfeelgdt0us" path="res://scripts/misc/shop.gd" id="1_i2c6s"]
 [ext_resource type="Texture2D" uid="uid://c68rcqykp4c" path="res://assets/misc/shop/dice_three.png" id="2_i0f1s"]
 [ext_resource type="Texture2D" uid="uid://cwlxldcah13hy" path="res://assets/misc/shop/safe_area.png" id="3_f601x"]
 [ext_resource type="Texture2D" uid="uid://coyqbr7gyxx2e" path="res://assets/misc/shop/shop_button.png" id="4_0a8cs"]
+[ext_resource type="Script" uid="uid://phjcutp8cmfo" path="res://scripts/misc/button.gd" id="4_vxksm"]
 [ext_resource type="Texture2D" uid="uid://u27s5r7bo50k" path="res://assets/misc/shop/reroll.png" id="5_e4qjj"]
 [ext_resource type="Texture2D" uid="uid://c16lvi1nn6nw5" path="res://assets/player/attacks/slime_clutch_firstframe.png" id="5_viasi"]
 [ext_resource type="FontFile" uid="uid://cmkmggypagq56" path="res://assets/GUI/fonts/Pixer Regular 400.otf" id="6_viasi"]
@@ -56,6 +57,7 @@ grow_vertical = 2
 pivot_offset = Vector2(11, 11)
 action_mode = 0
 flat = true
+script = ExtResource("4_vxksm")
 
 [node name="dice_sprite" type="Sprite2D" parent="buttons/dice"]
 unique_name_in_owner = true
@@ -90,6 +92,7 @@ grow_vertical = 2
 pivot_offset = Vector2(11, 11)
 action_mode = 0
 flat = true
+script = ExtResource("4_vxksm")
 
 [node name="dice_sprite" type="Sprite2D" parent="buttons/reroll"]
 z_index = 4096
@@ -123,6 +126,7 @@ grow_vertical = 2
 pivot_offset = Vector2(11, 11)
 action_mode = 0
 flat = true
+script = ExtResource("4_vxksm")
 
 [node name="shop_sprite_1" type="Sprite2D" parent="buttons/shop_option_1"]
 z_index = 4096
@@ -163,6 +167,7 @@ grow_vertical = 2
 pivot_offset = Vector2(11, 11)
 action_mode = 0
 flat = true
+script = ExtResource("4_vxksm")
 
 [node name="shop_sprite_2" type="Sprite2D" parent="buttons/shop_option_2"]
 z_index = 4096

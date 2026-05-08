@@ -9,7 +9,7 @@ var attack_dir := {
 }
 
 var voucher_dir := {
-	1: "dopplegambler",
+	1: "",
 	2: "",
 	3: ""
 }
