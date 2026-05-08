@@ -10,6 +10,8 @@ extends CharacterBody2D
 @onready var base: Sprite2D = $base
 @onready var eyes: Sprite2D = $base/eyes
 @onready var movement_player: AnimationPlayer = $movement_player
+@onready var onhit_particle: CPUParticles2D = $onhit_particle
+
 var firerate_timeout := false
 var stun := false
 var type := "enemy"
@@ -120,7 +122,17 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func take_damage(damage: float, knockback: float) -> void:
-	if not damage <= 0.0:
+	if not damage == 0.0:
+		if type == "enemy":
+			onhit_particle.color = Color(0.76, 0.35, 0.35)
+		elif type == "dizzy":
+			onhit_particle.color = Color(0.555, 0.391, 0.62)
+		elif type == "shot":
+			onhit_particle.color = Color(0.89, 0.618, 0.436)
+		elif type == "sunny":
+			onhit_particle.color = Color(0.78, 0.765, 0.475)
+		
+		onhit_particle.emitting = true
 		animation_player.play("hurt")
 	
 	PlayerProperties.pellet_type = "enemy"

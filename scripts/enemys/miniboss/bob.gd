@@ -13,6 +13,7 @@ extends CharacterBody2D
 @onready var clutchfirerate: Timer = $clutchfirerate
 @onready var clutch_spawner: Marker2D = $clutch_spawner
 @onready var clutch_startup: Timer = $clutch_startup
+@onready var onhit_particle: CPUParticles2D = $onhit_particle
 
 var clutch_startup_timeout := false
 var firerate_timeout := false
@@ -79,7 +80,8 @@ func _process(_delta: float) -> void:
 		clutch_spawner.global_position = player.global_position
 
 func take_damage(damage: float, knockback: float) -> void:
-	if not damage <= 0.0:
+	if not damage == 0.0:
+		onhit_particle.emitting = true
 		animation_player.play("hurt")
 	
 	PlayerProperties.pellet_type = "enemy"

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bgj0o1hfggs74"]
+[gd_scene load_steps=16 format=3 uid="uid://bgj0o1hfggs74"]
 
 [ext_resource type="Texture2D" uid="uid://dfmestd2liqg7" path="res://assets/enemys/slime/base.png" id="1_ahn03"]
 [ext_resource type="Script" uid="uid://bv6enxujjwthw" path="res://scripts/enemys/mobs/enemy_slime.gd" id="1_ga7fn"]
@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="4_lxbt8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lxbt8"]
-radius = 6.0
+radius = 11.0
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lxbt8"]
 normal = Vector2(1, 0)
@@ -225,6 +225,10 @@ _data = {
 &"hurt": SubResource("Animation_7lsvw")
 }
 
+[sub_resource type="Curve" id="Curve_lxbt8"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [node name="enemy_slime" type="CharacterBody2D"]
 z_index = 2
 collision_layer = 6
@@ -243,7 +247,6 @@ rotation = -0.02617994
 texture = ExtResource("2_ga7fn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
 position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_lxbt8")
 
@@ -274,7 +277,6 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pellet_hurtbox"]
-visible = false
 position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_lxbt8")
 
@@ -289,6 +291,32 @@ speed_scale = 2.0
 libraries = {
 &"": SubResource("AnimationLibrary_evfur")
 }
+
+[node name="onhit_particle" type="CPUParticles2D" parent="."]
+position = Vector2(0, -6)
+emitting = false
+amount = 40
+one_shot = true
+speed_scale = 4.0
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 35.0
+angular_velocity_min = 197.05
+angular_velocity_max = 197.05
+linear_accel_min = 31.58
+linear_accel_max = 31.58
+radial_accel_min = 18.95
+radial_accel_max = 46.5
+damping_min = 11.579
+damping_max = 11.634
+angle_max = 720.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_lxbt8")
+color = Color(0.78039217, 0.7647059, 0.4745098, 1)
 
 [connection signal="body_entered" from="AreaRight" to="." method="_on_area_left_body_entered"]
 [connection signal="body_exited" from="AreaRight" to="." method="_on_area_right_body_entered"]

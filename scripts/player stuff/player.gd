@@ -26,6 +26,7 @@ signal coin_updated
 @onready var bazooka_launcher: Sprite2D = $bazooka_launcher
 @onready var i_coin_timer: Timer = $i_coin_timer
 @onready var eyes: Sprite2D = $base/eyes
+@onready var onhit_particle: CPUParticles2D = $onhit_particle
 
 var i_coin_timer_timeout := true
 var greatsword_timeout := true
@@ -46,7 +47,6 @@ var current_secondary_weapon_instance : Node
 @onready var last_attack_dir := PlayerProperties.attack_dir
 
 func shoot_pellet():
-	velocity = lerp(-velocity * 50000000000, Vector2(0,0), 0.3)
 	if PlayerProperties.pellet_type == "enemy":
 		pellet_shooter.shoot_as_player()
 	elif PlayerProperties.pellet_type == "dizzy":
@@ -132,8 +132,10 @@ func _ready() -> void:
 	set_weapon("primary", "pellet")
 
 func take_damage(damage: float, knockback: float) -> void:
-	if i_timeout or i_coin_timer_timeout:
+	if i_timeout or i_coin_timer_timeout and damage == 0:
 		i_animation_player.play("hurt")
+		onhit_particle.emitting = true
+		
 		if knockback > 0:
 			stun = true
 			stuntimer.start()

@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var pellet_shooter: Marker2D = $pellet_shooter
 @onready var pellet_firerate: Timer = $pellet_firerate
 @onready var movement_player: AnimationPlayer = $movement_player
+@onready var onhit_particle: CPUParticles2D = $onhit_particle
 
 var firerate_timeout := false
 var pellet_timeout := true
@@ -62,7 +63,8 @@ func _process(_delta: float) -> void:
 					
 
 func take_damage(damage, knockback):
-	if not damage <= 0.0:
+	if not damage == 0.0:
+		onhit_particle.emitting = true
 		animation_player.play("hurt")
 	
 	PlayerProperties.pellet_type = "enemy"

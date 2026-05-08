@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://dclo5s5c3wws1"]
+[gd_scene load_steps=7 format=3 uid="uid://dclo5s5c3wws1"]
 
 [ext_resource type="Script" uid="uid://b2ymc04mwkdq5" path="res://scenes/player stuff/attacks/bazooka_player.gd" id="1_8g335"]
 [ext_resource type="Texture2D" uid="uid://bfjoafqxmsmvr" path="res://assets/player/attacks/bazooka_pellet.png" id="2_a2wh8"]
@@ -10,6 +10,10 @@ size = Vector2(18.46154, 18.46154)
 radius = 38.5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_plcyx"]
+
+[sub_resource type="Curve" id="Curve_8g335"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="bazooka_player" type="Area2D"]
 top_level = true
@@ -46,8 +50,34 @@ collision_mask = 2
 shape = SubResource("CircleShape2D_plcyx")
 
 [node name="bazooka_hit_delay" type="Timer" parent="."]
-wait_time = 0.1
+wait_time = 0.25
 one_shot = true
+
+[node name="onhit_particle" type="CPUParticles2D" parent="."]
+position = Vector2(0, -6)
+emitting = false
+amount = 40
+one_shot = true
+speed_scale = 4.0
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 35.0
+angular_velocity_min = 197.05
+angular_velocity_max = 197.05
+linear_accel_min = 31.58
+linear_accel_max = 31.58
+radial_accel_min = 18.95
+radial_accel_max = 46.5
+damping_min = 11.579
+damping_max = 11.634
+angle_max = 720.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_8g335")
+color = Color(0.2784314, 0.49019608, 0.7058824, 1)
 
 [connection signal="area_entered" from="parrybox" to="." method="_on_area_entered"]
 [connection signal="area_entered" from="impact_detector" to="." method="_on_area_entered"]

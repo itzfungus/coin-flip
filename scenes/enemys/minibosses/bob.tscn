@@ -108,9 +108,6 @@ normal = Vector2(1, 0)
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gucj0"]
 normal = Vector2(-1, 0)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_gucj0"]
-radius = 6.0
-
 [sub_resource type="Animation" id="Animation_gucj0"]
 length = 0.001
 tracks/0/type = "value"
@@ -322,6 +319,10 @@ _data = {
 &"hurt": SubResource("Animation_7lsvw")
 }
 
+[sub_resource type="Curve" id="Curve_gucj0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [node name="bob" type="CharacterBody2D"]
 z_index = 6
 collision_layer = 6
@@ -370,7 +371,6 @@ wait_time = 0.555
 one_shot = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-visible = false
 position = Vector2(0, -9)
 shape = SubResource("CircleShape2D_kiqm6")
 
@@ -391,9 +391,8 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pellet_hurtbox"]
-visible = false
-position = Vector2(0, -7)
-shape = SubResource("CircleShape2D_gucj0")
+position = Vector2(0, -9)
+shape = SubResource("CircleShape2D_kiqm6")
 
 [node name="movement_player" type="AnimationPlayer" parent="."]
 libraries = {
@@ -406,6 +405,32 @@ speed_scale = 2.0
 libraries = {
 &"": SubResource("AnimationLibrary_evfur")
 }
+
+[node name="onhit_particle" type="CPUParticles2D" parent="."]
+position = Vector2(0, -6)
+emitting = false
+amount = 40
+one_shot = true
+speed_scale = 4.0
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 35.0
+angular_velocity_min = 197.05
+angular_velocity_max = 197.05
+linear_accel_min = 31.58
+linear_accel_max = 31.58
+radial_accel_min = 18.95
+radial_accel_max = 46.5
+damping_min = 11.579
+damping_max = 11.634
+angle_max = 720.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_gucj0")
+color = Color(0.76, 0.35, 0.35, 1)
 
 [connection signal="timeout" from="timerfirerate" to="." method="_on_timerfirerate_timeout"]
 [connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]

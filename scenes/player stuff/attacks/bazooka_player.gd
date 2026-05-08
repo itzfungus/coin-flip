@@ -9,6 +9,8 @@ var move_permisson := true
 @onready var player = $"."
 @onready var damage = Stats.player_bazooka_damage
 @onready var knockback = Stats.player_bazooka_knockback
+@onready var onhit_particle: CPUParticles2D = $onhit_particle
+@onready var slime_pellet: Sprite2D = $SlimePellet
 
 
 func _physics_process(delta: float) -> void:
@@ -34,10 +36,11 @@ func _on_area_entered(area: Area2D) -> void:
 func _on_impact_detector_body_entered(_body: Node2D) -> void:
 	hitbox.collision_layer = 4 + 8
 	hitbox.collision_mask = 8
+	onhit_particle.emitting = true
 	
 	move_permisson = false
 	bazooka_hit_delay.start()
-	visible = false
+	slime_pellet.visible = false
 	
 
 func _on_bazookahit_delay_timeout() -> void:
