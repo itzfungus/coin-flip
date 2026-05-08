@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 
 @onready var player: CharacterBody2D = $"../player"
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var animation_player: AnimationPlayer = $i_animation_player
 @export var enemy_ink_health := 3.0
 @onready var timerfirerate: Timer = $timerfirerate
 @onready var trail_spawner: Marker2D = $trail_spawner
