@@ -335,6 +335,7 @@ damping_max = 1.053
 scale_amount_curve = SubResource("Curve_takat")
 
 [connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]
+[connection signal="timeout" from="pellet_firerate" to="." method="_on_pellet_firerate_timeout"]
 [connection signal="timeout" from="healer_timer" to="." method="_on_healer_timer_timeout"]
 [connection signal="body_entered" from="AreaRight" to="." method="_on_area_right_body_entered"]
 [connection signal="body_exited" from="AreaRight" to="." method="_on_area_left_body_entered"]

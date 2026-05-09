@@ -13,7 +13,9 @@ extends CharacterBody2D
 @onready var onhit_particle: CPUParticles2D = $onhit_particle
 @onready var healer_spawner: Marker2D = $healer_spawner
 @onready var base: Sprite2D = $base
+@onready var pellet_firerate: Timer = $pellet_firerate
 
+var pellet_timeout := true
 var stun := false
 var type := "doodoo"
 
@@ -42,6 +44,17 @@ func _process(_delta: float) -> void:
 		movement_player.play("idle")
 	else :
 		movement_player.play("moving")
+		
+	
+	if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+		if Stats.coin_status < 0:
+			if PlayerProperties.pellet_type == "doodoo":
+				if pellet_timeout:
+					pellet_shooter.look_at(player.global_position)
+					pellet_shooter.shoot_as_enemy("doodoo")
+					pellet_timeout = false
+					pellet_firerate.start()
+	
 
 func take_damage(damage: float, knockback: float) -> void:
 	if not damage > 0.0:
@@ -99,3 +112,7 @@ func _on_healer_timer_timeout() -> void:
 	new_healer.global_position = healer_spawner.global_position
 	add_child(new_healer)
 	
+
+
+func _on_pellet_firerate_timeout() -> void:
+	pellet_timeout = true

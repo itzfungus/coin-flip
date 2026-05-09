@@ -323,8 +323,6 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
-	$enemy_scanner/CollisionShape2D.disabled = true
-	$enemy_scanner/CollisionShape2D.disabled = false
 	
 	if velocity < Vector2(0.5, 0.5):
 		movement_player.play("idle")

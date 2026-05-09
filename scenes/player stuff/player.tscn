@@ -149,8 +149,8 @@ _data = {
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jmtdh"]
 normal = Vector2(-1, 0)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_i3rim"]
-radius = 185.2188
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3rim"]
+size = Vector2(308, 157)
 
 [sub_resource type="Animation" id="Animation_evfur"]
 length = 0.001
@@ -371,9 +371,8 @@ collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_scanner"]
-visible = false
-position = Vector2(0, -7)
-shape = SubResource("CircleShape2D_i3rim")
+position = Vector2(0, -6.5)
+shape = SubResource("RectangleShape2D_i3rim")
 
 [node name="i_animation_player" type="AnimationPlayer" parent="."]
 libraries = {
