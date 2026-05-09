@@ -1,5 +1,8 @@
 extends Area2D
 
+var damage := Stats.player_shockwave_damage
+var knockback := Stats.player_shockwave_knockback
+
 
 func _on_body_entered(body: Node2D) -> void:
 	Stats.coin_status = 0

@@ -1,9 +1,10 @@
 extends CharacterBody2D
 
+@export var enemy_ink_max_health := 3.0
 
+@onready var enemy_ink_health := enemy_ink_max_health
 @onready var player: CharacterBody2D = $"../player"
 @onready var animation_player: AnimationPlayer = $i_animation_player
-@export var enemy_ink_health := 3.0
 @onready var timerfirerate: Timer = $timerfirerate
 @onready var trail_spawner: Marker2D = $trail_spawner
 @onready var stuntimer: Timer = $stuntimer
@@ -13,6 +14,7 @@ extends CharacterBody2D
 @onready var pellet_firerate: Timer = $pellet_firerate
 @onready var movement_player: AnimationPlayer = $movement_player
 @onready var onhit_particle: CPUParticles2D = $onhit_particle
+@onready var healing_paricle: CPUParticles2D = $healing_paricle
 
 var firerate_timeout := false
 var pellet_timeout := true
@@ -76,7 +78,8 @@ func take_damage(damage, knockback):
 	
 	Scores.damage_dealt += damage
 	
-	enemy_ink_health -= damage
+	if damage > 0:
+		enemy_ink_health -= damage
 	
 	
 	if enemy_ink_health <= 0:
@@ -85,6 +88,10 @@ func take_damage(damage, knockback):
 		Scores.enemys_killed += 1
 		Scores.real_kills += 1
 		queue_free()
+	
+	elif damage < 0 and enemy_ink_health < enemy_ink_max_health:
+		enemy_ink_health -= damage
+		healing_paricle.emitting = true
 
 
 func _on_area_right_body_entered(_body: Node2D) -> void:

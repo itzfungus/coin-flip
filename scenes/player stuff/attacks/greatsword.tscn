@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://dcugknxxfsciu"]
+[gd_scene load_steps=5 format=3 uid="uid://dcugknxxfsciu"]
 
 [ext_resource type="Script" uid="uid://chb5v3i8ss42c" path="res://scripts/player stuff/attacks/greatsword.gd" id="1_0rqm6"]
 [ext_resource type="Texture2D" uid="uid://dpg22w6qpmaom" path="res://assets/player/attacks/greatsword.png" id="1_o04nc"]
+[ext_resource type="Script" uid="uid://curg18jb6a6bb" path="res://scripts/player stuff/attacks/greatsword_marker.gd" id="1_txrub"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0rqm6"]
 radius = 7.0
@@ -9,6 +10,7 @@ height = 22.0
 
 [node name="greatsword" type="Marker2D"]
 rotation = -0.58119464
+script = ExtResource("1_txrub")
 
 [node name="Area2D" type="Area2D" parent="."]
 position = Vector2(0, -15)

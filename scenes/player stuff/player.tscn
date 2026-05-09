@@ -1,12 +1,17 @@
-[gd_scene load_steps=17 format=3 uid="uid://drt3gwi1dm75s"]
+[gd_scene load_steps=19 format=3 uid="uid://drt3gwi1dm75s"]
 
 [ext_resource type="Script" uid="uid://s7egp1hokuef" path="res://scripts/player stuff/player.gd" id="1_4xdku"]
 [ext_resource type="Texture2D" uid="uid://dlep31th3w53a" path="res://assets/player/body/default.png" id="1_nivmv"]
 [ext_resource type="Texture2D" uid="uid://dbptbs5hp1vii" path="res://assets/player/eyes/default.png" id="2_4xdku"]
+[ext_resource type="Texture2D" uid="uid://cjxlmkv8arjmu" path="res://assets/misc/healing_effect.png" id="2_i3rim"]
 [ext_resource type="Texture2D" uid="uid://dsmfllbs20kmi" path="res://assets/player/body/shadow.png" id="5_lqsb0"]
 
 [sub_resource type="Curve" id="Curve_3ytlk"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_jmtdh"]
+_data = [Vector2(0.05952382, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7191011), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3ytlk"]
@@ -265,6 +270,20 @@ scale_amount_min = 2.0
 scale_amount_max = 4.0
 scale_amount_curve = SubResource("Curve_3ytlk")
 color = Color(0.2784314, 0.49019608, 0.7058824, 1)
+
+[node name="healing_paricle" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 3
+texture = ExtResource("2_i3rim")
+one_shot = true
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(10.455, 0)
+gravity = Vector2(0, -50)
+radial_accel_max = 0.6
+tangential_accel_max = 2.11
+damping_max = 1.053
+scale_amount_curve = SubResource("Curve_jmtdh")
 
 [node name="base" type="Sprite2D" parent="."]
 position = Vector2(0, -8)

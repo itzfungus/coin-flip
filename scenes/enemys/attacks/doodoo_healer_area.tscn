@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://1be078n10d3n"]
+
+[ext_resource type="Script" uid="uid://cwxt6w3f7uogt" path="res://scripts/enemys/attacks/doodoo_healer_area.gd" id="1_kcp8d"]
+[ext_resource type="Texture2D" uid="uid://buo4eut7nrykc" path="res://assets/enemys/doodoo bird/healer.png" id="2_bk1ov"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_28x3s"]
+radius = 33.01515
+
+[node name="doodoo_healer_area" type="Area2D"]
+top_level = true
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("1_kcp8d")
+
+[node name="aoe_area" type="Sprite2D" parent="."]
+scale = Vector2(1.885, 1.885)
+texture = ExtResource("2_bk1ov")
+
+[node name="lifetime" type="Timer" parent="."]
+wait_time = 1.2
+autostart = true
+
+[node name="real_area" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="real_area"]
+shape = SubResource("CircleShape2D_28x3s")
+
+[connection signal="timeout" from="lifetime" to="." method="_on_lifetime_timeout"]
+[connection signal="body_entered" from="real_area" to="." method="_on_real_area_body_entered"]

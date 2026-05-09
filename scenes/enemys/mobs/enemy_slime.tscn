@@ -1,9 +1,10 @@
-[gd_scene load_steps=16 format=3 uid="uid://bgj0o1hfggs74"]
+[gd_scene load_steps=18 format=3 uid="uid://bgj0o1hfggs74"]
 
 [ext_resource type="Texture2D" uid="uid://dfmestd2liqg7" path="res://assets/enemys/slime/base.png" id="1_ahn03"]
 [ext_resource type="Script" uid="uid://bv6enxujjwthw" path="res://scripts/enemys/mobs/enemy_slime.gd" id="1_ga7fn"]
 [ext_resource type="Texture2D" uid="uid://bss5umhnbmujv" path="res://assets/enemys/slime/eyes.png" id="2_ga7fn"]
 [ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="4_lxbt8"]
+[ext_resource type="Texture2D" uid="uid://cjxlmkv8arjmu" path="res://assets/misc/healing_effect.png" id="5_jaq1w"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lxbt8"]
 radius = 11.0
@@ -53,46 +54,6 @@ tracks/2/keys = {
 "values": [0.0]
 }
 
-[sub_resource type="Animation" id="Animation_3ytlk"]
-resource_name = "moving"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("base:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(0, -8), Vector2(0, -7.73), Vector2(0, -8)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("base:scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 0.48296815, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1.06, 0.93), Vector2(1, 1)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("base:skew")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [0.0, 0.008726646, 0.0]
-}
-
 [sub_resource type="Animation" id="Animation_5x658"]
 resource_name = "idle"
 loop_mode = 1
@@ -119,6 +80,46 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 0.48296815, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.03, 0.96), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("base:skew")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.008726646, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_3ytlk"]
+resource_name = "moving"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("base:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -8), Vector2(0, -7.73), Vector2(0, -8)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("base:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 0.48296815, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.06, 0.93), Vector2(1, 1)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -229,6 +230,10 @@ _data = {
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="Curve" id="Curve_br32m"]
+_data = [Vector2(0.05952382, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7191011), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [node name="enemy_slime" type="CharacterBody2D"]
 z_index = 2
 collision_layer = 6
@@ -317,6 +322,20 @@ scale_amount_min = 2.0
 scale_amount_max = 4.0
 scale_amount_curve = SubResource("Curve_lxbt8")
 color = Color(0.78039217, 0.7647059, 0.4745098, 1)
+
+[node name="healing_paricle" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 3
+texture = ExtResource("5_jaq1w")
+one_shot = true
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(10.455, 0)
+gravity = Vector2(0, -50)
+radial_accel_max = 0.6
+tangential_accel_max = 2.11
+damping_max = 1.053
+scale_amount_curve = SubResource("Curve_br32m")
 
 [connection signal="body_entered" from="AreaRight" to="." method="_on_area_left_body_entered"]
 [connection signal="body_exited" from="AreaRight" to="." method="_on_area_right_body_entered"]

@@ -1,12 +1,23 @@
 extends CharacterBody2D
 
+@export var enemy_slime_max_health := 3.0
 
+@onready var enemy_slime_health := enemy_slime_max_health
 @onready var player: CharacterBody2D = $"../player"
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var pellet_shooter: Marker2D = $pellet_shooter
 @onready var stuntimer: Timer = $stuntimer
-@export var enemy_slime_health := 3.0
+@onready var healing_paricle: CPUParticles2D = $healing_paricle
+@onready var eyes: Sprite2D = $base/eyes
+@onready var i_animation_player: AnimationPlayer = $i_animation_player
+@onready var movement_player: AnimationPlayer = $movement_player
+@onready var onhit_particle: CPUParticles2D = $onhit_particle
+@onready var healer_spawner: Marker2D = $healer_spawner
+@onready var base: Sprite2D = $base
+
 var stun := false
+var type := "doodoo"
+
+const healer_effect := preload("res://scenes/enemys/attacks/doodoo_healer_area.tscn")
 
 func _ready() -> void:
 	Scores.enemys_alive += 1
@@ -26,9 +37,18 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
+func _process(_delta: float) -> void:
+	if velocity < Vector2(0.5, 0.5):
+		movement_player.play("idle")
+	else :
+		movement_player.play("moving")
+
 func take_damage(damage: float, knockback: float) -> void:
-	if knockback != 1.0:
-		animation_player.play("hurt")
+	if not damage > 0.0:
+		onhit_particle.emitting = true
+		i_animation_player.play("hurt")
+	
+	PlayerProperties.pellet_type = "enemy"
 	
 	if knockback > 0:
 		stun = true
@@ -36,23 +56,34 @@ func take_damage(damage: float, knockback: float) -> void:
 		velocity = -velocity * knockback
 	
 	
-	enemy_slime_health -= damage
+	if damage > 0:
+		enemy_slime_health -= damage
 	
 	Scores.damage_dealt += damage
 	
 	if enemy_slime_health <= 0:
 		Scores.enemys_alive -= 1
 		Scores.points += 25
+		Scores.real_kills += 1
 		Scores.enemys_killed += 1
 		
 		queue_free()
+		
+	elif damage < 0 and enemy_slime_health < enemy_slime_max_health:
+		enemy_slime_health -= damage
+		healing_paricle.emitting = true
 
 
 func _on_area_right_body_entered(_body: Node2D) -> void:
-	animation_player.play("eyes_right")
+	eyes.position.x = -7.0
+	eyes.rotation_degrees = -1.5
+	base.flip_h = true
+	
 
 func _on_area_left_body_entered(_body: Node2D) -> void:
-	animation_player.play("eyes_left")
+	eyes.position.x = 7.0
+	eyes.rotation_degrees = 1.5
+	base.flip_h = false
 
 
 func _on_player_restart_game() -> void:
@@ -61,3 +92,14 @@ func _on_player_restart_game() -> void:
 
 func _on_stuntimer_timeout() -> void:
 	stun = false
+
+func _on_pellet_hurtbox_area_entered(area: Area2D) -> void:
+	Stats.coin_status = 0
+	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)
+
+
+func _on_healer_timer_timeout() -> void:
+	var new_healer := healer_effect.instantiate()
+	new_healer.global_position = healer_spawner.global_position
+	add_child(new_healer)
+	

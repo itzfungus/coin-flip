@@ -23,6 +23,7 @@ var required_bob_kills := 15
 const ENEMY := preload("res://scenes/enemys/mobs/enemy_slime.tscn")
 const INK := preload("res://scenes/enemys/mobs/enemy_ink.tscn")
 const BOB := preload("res://scenes/enemys/minibosses/bob.tscn")
+const DOODOO := preload("res://scenes/enemys/mobs/doo_doo_bird.tscn")
 
 func spawn_shop():
 	path_follow_2d.progress_ratio = randf()
@@ -32,22 +33,24 @@ func spawn_shop():
 func spawn_mob() -> void:
 	
 	if player_alive:
-		var random_int = randi_range(0, 100)
+		var random_int = randi_range(1, 6)
 		
-		if random_int <= 20:
+		if random_int == 1:
 			new_mob = ENEMY.instantiate()
 			new_mob.type = "dizzy"
-		elif random_int <= 40:
+		elif random_int == 2:
 			new_mob = ENEMY.instantiate()
 			new_mob.type = "sunny"
-		elif random_int <= 60:
+		elif random_int == 3:
 			new_mob = ENEMY.instantiate()
 			new_mob.type = "shot"
-		elif random_int <= 80:
+		elif random_int == 4:
 			new_mob = ENEMY.instantiate()
 			new_mob.type = "enemy"
-		elif random_int <= 100:
+		elif random_int == 5:
 			new_mob = INK.instantiate()
+		elif random_int == 6:
+			new_mob = DOODOO.instantiate()
 		else:
 			new_mob = ENEMY.instantiate()
 			new_mob.type = "enemy"

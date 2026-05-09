@@ -1,7 +1,9 @@
 extends CharacterBody2D
 
-@export var bob_slime_health := 18.0
+@export var bob_slime_max_health := 18.0
 
+@onready var bob_slime_health := bob_slime_max_health
+@onready var healing_paricle: CPUParticles2D = $healing_paricle
 @onready var player: CharacterBody2D = $"../player"
 @onready var animation_player: AnimationPlayer = $i_animation_player
 @onready var movement_player: AnimationPlayer = $movement_player
@@ -80,7 +82,7 @@ func _process(_delta: float) -> void:
 		clutch_spawner.global_position = player.global_position
 
 func take_damage(damage: float, knockback: float) -> void:
-	if not damage == 0.0:
+	if not damage > 0.0:
 		onhit_particle.emitting = true
 		animation_player.play("hurt")
 	
@@ -92,7 +94,8 @@ func take_damage(damage: float, knockback: float) -> void:
 		velocity = -velocity * knockback
 	
 	
-	bob_slime_health -= damage
+	if damage > 0:
+		bob_slime_health -= damage
 	
 	Scores.damage_dealt += damage
 	
@@ -103,6 +106,10 @@ func take_damage(damage: float, knockback: float) -> void:
 		Scores.enemys_killed += 1
 		
 		queue_free()
+		
+	elif damage < 0 and bob_slime_health < bob_slime_max_health:
+		bob_slime_health -= damage
+		healing_paricle.emitting = true
 
 
 func _on_area_right_body_entered(_body: Node2D) -> void:

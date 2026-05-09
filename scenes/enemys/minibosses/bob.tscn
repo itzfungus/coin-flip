@@ -1,10 +1,11 @@
-[gd_scene load_steps=22 format=3 uid="uid://cup86bsd7xjx4"]
+[gd_scene load_steps=24 format=3 uid="uid://cup86bsd7xjx4"]
 
 [ext_resource type="Script" uid="uid://mjxp38jpdf72" path="res://scripts/enemys/miniboss/bob.gd" id="1_kiqm6"]
 [ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="1_lqwej"]
 [ext_resource type="Texture2D" uid="uid://bmleq33mk6c4h" path="res://assets/enemys/bob/base.png" id="1_yild4"]
 [ext_resource type="Texture2D" uid="uid://dytnwqi56cck3" path="res://assets/enemys/bob/eyes.png" id="2_yild4"]
 [ext_resource type="Texture2D" uid="uid://db78851yqqagq" path="res://assets/enemys/bob/clutch_indicator.png" id="3_gucj0"]
+[ext_resource type="Texture2D" uid="uid://cjxlmkv8arjmu" path="res://assets/misc/healing_effect.png" id="6_5x658"]
 
 [sub_resource type="Animation" id="Animation_lqsb0"]
 length = 0.001
@@ -323,6 +324,10 @@ _data = {
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="Curve" id="Curve_3mxv4"]
+_data = [Vector2(0.05952382, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7191011), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [node name="bob" type="CharacterBody2D"]
 z_index = 6
 collision_layer = 6
@@ -431,6 +436,20 @@ scale_amount_min = 2.0
 scale_amount_max = 4.0
 scale_amount_curve = SubResource("Curve_gucj0")
 color = Color(0.76, 0.35, 0.35, 1)
+
+[node name="healing_paricle" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 3
+texture = ExtResource("6_5x658")
+one_shot = true
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(10.455, 0)
+gravity = Vector2(0, -50)
+radial_accel_max = 0.6
+tangential_accel_max = 2.11
+damping_max = 1.053
+scale_amount_curve = SubResource("Curve_3mxv4")
 
 [connection signal="timeout" from="timerfirerate" to="." method="_on_timerfirerate_timeout"]
 [connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]

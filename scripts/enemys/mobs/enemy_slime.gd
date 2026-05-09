@@ -1,16 +1,18 @@
 extends CharacterBody2D
 
+@export var enemy_slime_max_health := 3.0
 
+@onready var enemy_slime_health := enemy_slime_max_health
 @onready var player: CharacterBody2D = $"../player"
 @onready var animation_player: AnimationPlayer = $i_animation_player
 @onready var pellet_shooter: Marker2D = $pellet_shooter
 @onready var timerfirerate: Timer = $timerfirerate
 @onready var stuntimer: Timer = $stuntimer
-@export var enemy_slime_health := 3.0
 @onready var base: Sprite2D = $base
 @onready var eyes: Sprite2D = $base/eyes
 @onready var movement_player: AnimationPlayer = $movement_player
 @onready var onhit_particle: CPUParticles2D = $onhit_particle
+@onready var healing_paricle: CPUParticles2D = $healing_paricle
 
 var firerate_timeout := false
 var stun := false
@@ -122,7 +124,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func take_damage(damage: float, knockback: float) -> void:
-	if not damage == 0.0:
+	if damage > 0.0:
 		if type == "enemy":
 			onhit_particle.color = Color(0.76, 0.35, 0.35)
 		elif type == "dizzy":
@@ -143,7 +145,8 @@ func take_damage(damage: float, knockback: float) -> void:
 		velocity = -velocity * knockback
 	
 	
-	enemy_slime_health -= damage
+	if damage > 0:
+		enemy_slime_health -= damage
 	
 	Scores.damage_dealt += damage
 	
@@ -154,6 +157,10 @@ func take_damage(damage: float, knockback: float) -> void:
 		Scores.enemys_killed += 1
 		
 		queue_free()
+		
+	elif damage < 0 and enemy_slime_health < enemy_slime_max_health:
+		enemy_slime_health -= damage
+		healing_paricle.emitting = true
 
 
 func _on_area_right_body_entered(_body: Node2D) -> void:

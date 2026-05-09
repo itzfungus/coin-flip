@@ -233,4 +233,8 @@ var coin_status := 0 # 0 not flipped, -1 debuff, 1 buff
 @export var bob_clutch_damage := 1.5
 @export var bob_clutch_knockback := 8.0
 
+@export_category("doodoo bird constants")
+@export var doodoo_slime_speed = 250.0
+@export var doodoo_healing_amount := -0.5
+
 @export var ui_coin_speed := 1

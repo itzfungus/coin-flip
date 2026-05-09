@@ -10,6 +10,7 @@ signal coin_updated
 @onready var eye_animation_player: AnimationPlayer = $eye_animation_player
 @onready var i_animation_player: AnimationPlayer = $i_animation_player
 @onready var movement_player: AnimationPlayer = $movement_player
+@onready var healing_paricle: CPUParticles2D = $healing_paricle
 @onready var pellet_firerate: Timer = $pellet_firerate
 @onready var shockwave_cooldown: Timer = $shockwave_cooldown
 @onready var slimeclutch_cooldown: Timer = $slimeclutch_cooldown
@@ -116,6 +117,7 @@ func set_weapon(slot: String, weapon_name: String):
 func hp_regen() -> void:
 	if randi_range(1, 25) == 1:
 		if Stats.player_health != Stats.player_max_health:
+			healing_paricle.emitting = true
 			Stats.player_health += 0.5
 	
 
@@ -133,7 +135,7 @@ func _ready() -> void:
 	set_weapon("primary", "pellet")
 
 func take_damage(damage: float, knockback: float) -> void:
-	if i_timeout or i_coin_timer_timeout and damage == 0:
+	if i_timeout or i_coin_timer_timeout and damage > 0:
 		i_animation_player.play("hurt")
 		onhit_particle.emitting = true
 		
@@ -142,7 +144,8 @@ func take_damage(damage: float, knockback: float) -> void:
 			stuntimer.start()
 			velocity = -velocity * knockback
 		
-		Stats.player_health -= damage
+		if damage > 0:
+			Stats.player_health -= damage
 		
 		if Stats.player_health <= 0:
 			health_depleted.emit()
@@ -151,6 +154,9 @@ func take_damage(damage: float, knockback: float) -> void:
 		i_coin_timer_timeout = false
 		i_timer.start()
 	
+	elif damage < 0 and Stats.player_health < Stats.player_max_health:
+		Stats.player_health -= damage
+		healing_paricle.emitting = true
 	
 
 
@@ -314,6 +320,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
+	$enemy_scanner/CollisionShape2D.disabled = true
+	$enemy_scanner/CollisionShape2D.disabled = false
+	
 	if velocity < Vector2(0.5, 0.5):
 		movement_player.play("idle")
 	else :
