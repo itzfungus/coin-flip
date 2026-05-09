@@ -282,14 +282,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_evfur")
 }
 
-[node name="pellet_hurtbox" type="Area2D" parent="."]
-collision_layer = 0
-collision_mask = 4
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="pellet_hurtbox"]
-position = Vector2(0, -7)
-shape = SubResource("CircleShape2D_op1n8")
-
 [node name="onhit_particle" type="CPUParticles2D" parent="."]
 position = Vector2(0, -6)
 emitting = false
@@ -344,7 +336,6 @@ scale_amount_curve = SubResource("Curve_takat")
 
 [connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]
 [connection signal="timeout" from="healer_timer" to="." method="_on_healer_timer_timeout"]
-[connection signal="area_entered" from="pellet_hurtbox" to="." method="_on_pellet_hurtbox_area_entered"]
 [connection signal="body_entered" from="AreaRight" to="." method="_on_area_right_body_entered"]
 [connection signal="body_exited" from="AreaRight" to="." method="_on_area_left_body_entered"]
 [connection signal="body_entered" from="AreaLeft" to="." method="_on_area_left_body_entered"]

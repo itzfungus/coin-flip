@@ -143,8 +143,3 @@ func _on_clutchfirerate_timeout() -> void:
 
 func _on_clutch_startup_timeout() -> void:
 	clutch_startup_timeout = true
-
-
-func _on_pellet_hurtbox_area_entered(area: Area2D) -> void:
-	Stats.coin_status = 0
-	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)

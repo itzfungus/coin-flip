@@ -1,5 +1,6 @@
 extends Node2D
 
+
 var player_alive := true
 var new_mob : Node
 var new_shop := preload("res://scenes/misc/shop.tscn").instantiate()
@@ -18,6 +19,7 @@ var required_bob_kills := 15
 @onready var coin_sprite: Sprite2D = $gui/coin_icon/coin_text/coin_sprite
 @onready var coin_text: Label = $gui/coin_icon/coin_text
 @onready var path_follow_2d: PathFollow2D = %PathFollow2D
+@onready var player: CharacterBody2D = $player
 
 
 const ENEMY := preload("res://scenes/enemys/mobs/enemy_slime.tscn")

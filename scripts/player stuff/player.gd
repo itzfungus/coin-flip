@@ -28,6 +28,7 @@ signal coin_updated
 @onready var i_coin_timer: Timer = $i_coin_timer
 @onready var eyes: Sprite2D = $base/eyes
 @onready var onhit_particle: CPUParticles2D = $onhit_particle
+@onready var collision_box: CollisionShape2D = $collision_box
 
 var i_coin_timer_timeout := true
 var greatsword_timeout := true
@@ -125,6 +126,7 @@ func _ready() -> void:
 	
 	#"pellet"
 	#"bazooka"
+	#"trail"
 	
 	PlayerProperties.attack_dir = {
 	"primary": "pellet",
@@ -133,6 +135,7 @@ func _ready() -> void:
 	}
 	
 	set_weapon("primary", "pellet")
+	
 
 func take_damage(damage: float, knockback: float) -> void:
 	if i_timeout or i_coin_timer_timeout and damage > 0:
@@ -199,8 +202,7 @@ func _input(_event: InputEvent) -> void:
 				if trail_timeout:
 					
 					spawn_trail()
-					collision_layer = 0
-					collision_mask = 0
+					collision_box.disabled = true
 					
 					base_sprite.visible = false
 					
@@ -208,6 +210,7 @@ func _input(_event: InputEvent) -> void:
 						greatsword.visible = false
 			else:
 				base_sprite.visible = true
+				collision_box.disabled = false
 				if PlayerProperties.attack_dir["primary"] == "greatsword":
 					greatsword.visible = true
 					

@@ -3,6 +3,9 @@ extends Area2D
 @onready var sprite: Sprite2D = $Sprite2D
 var despawner_timeout := false
 
+var damage := Stats.player_trail_damage
+var knockback := Stats.player_trail_knockback
+
 func _process(_delta: float) -> void:
 	if not PlayerProperties.game_paused:
 		if despawner_timeout:

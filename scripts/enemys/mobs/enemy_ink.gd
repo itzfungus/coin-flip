@@ -117,10 +117,5 @@ func _on_stuntimer_timeout() -> void:
 	stun = false
 
 
-func _on_pellet_hurtbox_area_entered(area: Area2D) -> void:
-	Stats.coin_status = 0
-	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)
-
-
 func _on_pellet_firerate_timeout() -> void:
 	pellet_timeout = true

@@ -63,6 +63,9 @@ func button_update():
 	
 
 func _process(_delta: float) -> void:
+	if Stats.player_health == 0:
+		queue_free()
+	
 	if not safe_zone_active:
 		safe_zone_sprite.visible = false
 		safe_zone_hitbox.disabled = true

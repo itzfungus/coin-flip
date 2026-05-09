@@ -93,10 +93,6 @@ func _on_player_restart_game() -> void:
 func _on_stuntimer_timeout() -> void:
 	stun = false
 
-func _on_pellet_hurtbox_area_entered(area: Area2D) -> void:
-	Stats.coin_status = 0
-	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)
-
 
 func _on_healer_timer_timeout() -> void:
 	var new_healer := healer_effect.instantiate()
