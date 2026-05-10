@@ -230,7 +230,7 @@ _data = {
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="Curve" id="Curve_br32m"]
+[sub_resource type="Curve" id="Curve_jaq1w"]
 _data = [Vector2(0.05952382, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7191011), 0.0, 0.0, 0, 0]
 point_count = 2
 
@@ -324,6 +324,7 @@ scale_amount_curve = SubResource("Curve_lxbt8")
 color = Color(0.78039217, 0.7647059, 0.4745098, 1)
 
 [node name="healing_paricle" type="CPUParticles2D" parent="."]
+z_index = 4096
 emitting = false
 amount = 3
 texture = ExtResource("5_jaq1w")
@@ -335,7 +336,8 @@ gravity = Vector2(0, -50)
 radial_accel_max = 0.6
 tangential_accel_max = 2.11
 damping_max = 1.053
-scale_amount_curve = SubResource("Curve_br32m")
+scale_amount_curve = SubResource("Curve_jaq1w")
+color = Color(0.7564044, 0.7564044, 0.7564044, 1)
 
 [connection signal="body_entered" from="AreaRight" to="." method="_on_area_left_body_entered"]
 [connection signal="body_exited" from="AreaRight" to="." method="_on_area_right_body_entered"]

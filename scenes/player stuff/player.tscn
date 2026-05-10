@@ -272,6 +272,7 @@ scale_amount_curve = SubResource("Curve_3ytlk")
 color = Color(0.2784314, 0.49019608, 0.7058824, 1)
 
 [node name="healing_paricle" type="CPUParticles2D" parent="."]
+z_index = 4096
 emitting = false
 amount = 3
 texture = ExtResource("2_i3rim")
@@ -284,6 +285,7 @@ radial_accel_max = 0.6
 tangential_accel_max = 2.11
 damping_max = 1.053
 scale_amount_curve = SubResource("Curve_jmtdh")
+color = Color(0.7564044, 0.7564044, 0.7564044, 1)
 
 [node name="base" type="Sprite2D" parent="."]
 position = Vector2(0, -8)
@@ -367,6 +369,7 @@ scale = Vector2(-1, 1)
 shape = SubResource("WorldBoundaryShape2D_jmtdh")
 
 [node name="enemy_scanner" type="Area2D" parent="."]
+visible = false
 collision_layer = 0
 collision_mask = 2
 
