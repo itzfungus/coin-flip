@@ -1,20 +1,28 @@
 extends CharacterBody2D
 
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var eyes: Sprite2D = $base/eyes
+@onready var i_animation_player: AnimationPlayer = $i_animation_player
+@onready var onhit_particle: CPUParticles2D = $onhit_particle
+@onready var healing_paricle: CPUParticles2D = $healing_paricle
 
 func take_damage(damage: float, knockback: float) -> void:
 	if not damage <= 0.0:
-		animation_player.play("hurt")
+		onhit_particle.emitting = true
+		i_animation_player.play("hurt")
+	else:
+		healing_paricle.emitting = true
 	
 	if knockback > 0:
 		velocity = -velocity * knockback
 
 
 func _on_area_right_body_entered(_body: Node2D) -> void:
-	animation_player.play("eyes_right")
+	eyes.position.x = 7.0
+	eyes.rotation_degrees = 1.5
 
 func _on_area_left_body_entered(_body: Node2D) -> void:
-	animation_player.play("eyes_left")
+	eyes.position.x = -7.0
+	eyes.rotation_degrees = -1.5
 
 
 func _on_player_restart_game() -> void:

@@ -17,8 +17,8 @@ size = Vector2(51, 59)
 radius = 104.019226
 
 [node name="shop" type="StaticBody2D"]
-collision_layer = 0
-collision_mask = 0
+collision_layer = 63
+collision_mask = 63
 script = ExtResource("1_i2c6s")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
