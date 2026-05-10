@@ -156,6 +156,9 @@ func take_damage(damage: float, knockback: float) -> void:
 		Scores.real_kills += 1
 		Scores.enemys_killed += 1
 		
+		base.visible = false
+		onhit_particle.emitting = true
+		await get_tree().create_timer(0.25).timeout
 		queue_free()
 		
 	elif damage < 0 and enemy_slime_health < enemy_slime_max_health:

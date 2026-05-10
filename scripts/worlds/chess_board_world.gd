@@ -20,6 +20,7 @@ var required_bob_kills := 15
 @onready var coin_text: Label = $gui/coin_icon/coin_text
 @onready var path_follow_2d: PathFollow2D = %PathFollow2D
 @onready var player: CharacterBody2D = $player
+@onready var exit_option: VBoxContainer = $gui/exit_option
 
 
 const ENEMY := preload("res://scenes/enemys/mobs/enemy_slime.tscn")
@@ -75,6 +76,7 @@ func spawn_miniboss(type: String):
 
 func _ready() -> void:
 	spawn_mob()
+	exit_option.visible = false
 	death_colorrect_container.visible = false
 	restart_contaner.visible = false
 	death_score_contaner.visible = false
@@ -94,6 +96,7 @@ func _on_player_health_depleted() -> void:
 	death_colorrect_container.visible = true
 	restart_contaner.visible = true
 	death_score_contaner.visible = true
+	exit_option.visible = true
 	
 	death_score_text.text = str(Scores.points)
 
@@ -167,9 +170,15 @@ func _process(_delta: float) -> void:
 	
 	if PlayerProperties.game_paused and player_alive:
 		restart_text.text = "Game is paused"
+		exit_option.visible = true
 		death_colorrect_container.visible = true
 		restart_contaner.visible = true
 	elif player_alive:
+		exit_option.visible = false
 		death_colorrect_container.visible = false
 		restart_contaner.visible = false
 	
+
+
+func _on_exit_button_pressed() -> void:
+	get_tree().quit()

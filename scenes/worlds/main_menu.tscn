@@ -76,5 +76,36 @@ position = Vector2(205, 93)
 scale = Vector2(7, 7)
 texture = ExtResource("3_sh8mt")
 
+[node name="exit" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -571.0
+offset_top = -88.0
+offset_right = -166.82599
+offset_bottom = 101.33899
+pivot_offset = Vector2(193.235, 91.358)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="exit" type="Button" parent="exit"]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 404.0
+offset_bottom = 156.0
+pivot_offset = Vector2(202, 83.815)
+theme_override_constants/h_separation = -1101
+theme_override_fonts/font = ExtResource("2_wbiwk")
+theme_override_font_sizes/font_size = 96
+text = "Exit"
+flat = true
+script = ExtResource("3_v0ctj")
+
+[node name="Sprite2D" type="Sprite2D" parent="exit/exit"]
+z_index = -1
+position = Vector2(205, 93)
+scale = Vector2(7, 7)
+texture = ExtResource("3_sh8mt")
+
 [connection signal="button_down" from="startcontainer/start" to="." method="_on_start_button_down"]
 [connection signal="button_down" from="tutorial/tutorial" to="." method="_on_tutorial_button_down"]
+[connection signal="pressed" from="exit/exit" to="." method="_on_exit_pressed"]

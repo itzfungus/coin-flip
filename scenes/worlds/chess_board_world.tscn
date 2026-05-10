@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://bww1ihtguq1mf"]
+[gd_scene load_steps=14 format=4 uid="uid://bww1ihtguq1mf"]
 
 [ext_resource type="Script" uid="uid://dq128qp2psqfm" path="res://scripts/worlds/chess_board_world.gd" id="1_2odc3"]
 [ext_resource type="Texture2D" uid="uid://drkh5krpp0tb8" path="res://assets/tileset/normal.png" id="1_ophvr"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://tafsssckbrim" path="res://assets/GUI/HUD/hp_over.png" id="4_gfv0j"]
 [ext_resource type="Texture2D" uid="uid://cmoklpx3gbysq" path="res://assets/GUI/HUD/hp_progress.png" id="5_gggrj"]
 [ext_resource type="Texture2D" uid="uid://lwjynf31af2b" path="res://assets/GUI/icon.png" id="6_gfv0j"]
+[ext_resource type="Script" uid="uid://phjcutp8cmfo" path="res://scripts/misc/button.gd" id="8_nswkq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2fxv8"]
 texture = ExtResource("1_ophvr")
@@ -155,7 +156,8 @@ offset_right = 570.0
 offset_bottom = 77.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(75.84, 18.575)
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(570.485, 77)
 alignment = 1
 
 [node name="restart_text" type="Label" parent="gui/restart_contaner"]
@@ -179,7 +181,8 @@ offset_right = 31.0
 offset_bottom = 201.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(32, 0)
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(32, 77)
 alignment = 1
 
 [node name="death_score_text" type="Label" parent="gui/death_score_contaner"]
@@ -189,6 +192,70 @@ size_flags_vertical = 6
 theme_override_fonts/font = ExtResource("2_2odc3")
 theme_override_font_sizes/font_size = 128
 text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="settings_option" type="VBoxContainer" parent="gui"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -188.0
+offset_top = 47.0
+offset_right = -124.0
+offset_bottom = 201.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(205, 77)
+alignment = 1
+
+[node name="settings_label" type="Label" parent="gui/settings_option"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_fonts/font = ExtResource("2_2odc3")
+theme_override_font_sizes/font_size = 128
+text = "Options"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="exit_option" type="VBoxContainer" parent="gui"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = 47.0
+offset_right = 361.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+pivot_offset = Vector2(205, 77)
+alignment = 1
+
+[node name="exit_button" type="Button" parent="gui/exit_option"]
+layout_mode = 2
+size_flags_vertical = 3
+flat = true
+script = ExtResource("8_nswkq")
+
+[node name="exit_label" type="Label" parent="gui/exit_option/exit_button"]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 9.0
+offset_right = 333.0
+offset_bottom = 163.0
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_fonts/font = ExtResource("2_2odc3")
+theme_override_font_sizes/font_size = 128
+text = "Exit"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -227,6 +294,7 @@ rotation = -0.0013853367
 wait_time = 7.7
 autostart = true
 
+[connection signal="pressed" from="gui/exit_option/exit_button" to="." method="_on_exit_button_pressed"]
 [connection signal="health_depleted" from="player" to="." method="_on_player_health_depleted"]
 [connection signal="restart_game" from="player" to="." method="_on_player_restart_game"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

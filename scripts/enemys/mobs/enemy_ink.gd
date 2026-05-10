@@ -87,6 +87,9 @@ func take_damage(damage, knockback):
 		Scores.points += 35
 		Scores.enemys_killed += 1
 		Scores.real_kills += 1
+		base.visible = false
+		onhit_particle.emitting = true
+		await get_tree().create_timer(0.25).timeout
 		queue_free()
 	
 	elif damage < 0 and enemy_ink_health < enemy_ink_max_health:
