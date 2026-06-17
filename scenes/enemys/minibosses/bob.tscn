@@ -1,11 +1,16 @@
-[gd_scene load_steps=24 format=3 uid="uid://cup86bsd7xjx4"]
+[gd_scene format=3 uid="uid://cup86bsd7xjx4"]
 
 [ext_resource type="Script" uid="uid://mjxp38jpdf72" path="res://scripts/enemys/miniboss/bob.gd" id="1_kiqm6"]
 [ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="1_lqwej"]
 [ext_resource type="Texture2D" uid="uid://bmleq33mk6c4h" path="res://assets/enemys/bob/base.png" id="1_yild4"]
 [ext_resource type="Texture2D" uid="uid://dytnwqi56cck3" path="res://assets/enemys/bob/eyes.png" id="2_yild4"]
 [ext_resource type="Texture2D" uid="uid://db78851yqqagq" path="res://assets/enemys/bob/clutch_indicator.png" id="3_gucj0"]
+[ext_resource type="Texture2D" uid="uid://bqjlvxt1jd0ux" path="res://assets/misc/damage_effect.png" id="6_3mxv4"]
 [ext_resource type="Texture2D" uid="uid://cjxlmkv8arjmu" path="res://assets/misc/healing_effect.png" id="6_5x658"]
+
+[sub_resource type="Curve" id="Curve_3mxv4"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="Animation" id="Animation_lqsb0"]
 length = 0.001
@@ -101,7 +106,8 @@ _data = {
 &"hurt": SubResource("Animation_yalps")
 }
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_kiqm6"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5x658"]
+size = Vector2(15, 13)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kiqm6"]
 normal = Vector2(1, 0)
@@ -320,116 +326,107 @@ _data = {
 &"hurt": SubResource("Animation_7lsvw")
 }
 
-[sub_resource type="Curve" id="Curve_gucj0"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
 [sub_resource type="Curve" id="Curve_5x658"]
 _data = [Vector2(0.05952382, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7191011), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="bob" type="CharacterBody2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3mxv4"]
+size = Vector2(8, 6)
+
+[node name="bob" type="CharacterBody2D" unique_id=512954164]
 z_index = 6
 collision_layer = 6
 collision_mask = 23
-platform_floor_layers = 0
+platform_floor_layers = 2
 script = ExtResource("1_kiqm6")
 
-[node name="pellet_shooter" parent="." instance=ExtResource("1_lqwej")]
-position = Vector2(0, -7)
-
-[node name="clutch_spawner" type="Marker2D" parent="."]
-top_level = true
-
-[node name="Sprite2D" type="Sprite2D" parent="clutch_spawner"]
-texture = ExtResource("3_gucj0")
-
-[node name="base" type="Sprite2D" parent="."]
-position = Vector2(0, -8)
-texture = ExtResource("1_yild4")
-
-[node name="eyes" type="Sprite2D" parent="base"]
-modulate = Color(1.9078391, 2.0181825, 2.1836977, 1)
-position = Vector2(-7, 1)
-rotation = -0.02617994
-texture = ExtResource("2_yild4")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_lqsb0")
-}
-
-[node name="timerfirerate" type="Timer" parent="."]
-wait_time = 0.978
-autostart = true
-
-[node name="stuntimer" type="Timer" parent="."]
-wait_time = 0.25
-
-[node name="clutchfirerate" type="Timer" parent="."]
-wait_time = 7.77
-one_shot = true
-autostart = true
-
-[node name="clutch_startup" type="Timer" parent="."]
-wait_time = 0.555
-one_shot = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -9)
-shape = SubResource("CircleShape2D_kiqm6")
-
-[node name="AreaRight" type="Area2D" parent="."]
-collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaRight"]
-shape = SubResource("WorldBoundaryShape2D_kiqm6")
-
-[node name="AreaLeft" type="Area2D" parent="."]
-collision_layer = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLeft"]
-shape = SubResource("WorldBoundaryShape2D_gucj0")
-
-[node name="movement_player" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_jmtdh")
-}
-autoplay = "idle"
-speed_scale = 2.0
-
-[node name="i_animation_player" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_evfur")
-}
-
-[node name="onhit_particle" type="CPUParticles2D" parent="."]
+[node name="onhit_particle" type="CPUParticles2D" parent="." unique_id=1883916787]
 position = Vector2(0, -6)
 emitting = false
-amount = 40
+amount = 9
+texture = ExtResource("6_3mxv4")
 one_shot = true
 speed_scale = 4.0
 explosiveness = 1.0
 randomness = 1.0
 spread = 180.0
 gravity = Vector2(0, 0)
-initial_velocity_min = 20.0
-initial_velocity_max = 35.0
-angular_velocity_min = 197.05
-angular_velocity_max = 197.05
+initial_velocity_min = 10.0
+initial_velocity_max = 15.0
 linear_accel_min = 31.58
 linear_accel_max = 31.58
 radial_accel_min = 18.95
 radial_accel_max = 46.5
-damping_min = 11.579
 damping_max = 11.634
 angle_max = 720.0
 scale_amount_min = 2.0
-scale_amount_max = 4.0
-scale_amount_curve = SubResource("Curve_gucj0")
-color = Color(0.76, 0.35, 0.35, 1)
+scale_amount_max = 2.5
+scale_amount_curve = SubResource("Curve_3mxv4")
+color = Color(0.7607843, 0.34901962, 0.34901962, 1)
 
-[node name="healing_paricle" type="CPUParticles2D" parent="."]
+[node name="pellet_shooter" parent="." unique_id=163274993 instance=ExtResource("1_lqwej")]
+position = Vector2(0, -7)
+
+[node name="clutch_spawner" type="Marker2D" parent="." unique_id=1777377620]
+top_level = true
+
+[node name="Sprite2D" type="Sprite2D" parent="clutch_spawner" unique_id=61088057]
+texture = ExtResource("3_gucj0")
+
+[node name="base" type="Sprite2D" parent="." unique_id=1091964719]
+position = Vector2(0, -8)
+texture = ExtResource("1_yild4")
+
+[node name="eyes" type="Sprite2D" parent="base" unique_id=252804803]
+modulate = Color(1.9078391, 2.0181825, 2.1836977, 1)
+position = Vector2(-7, 1)
+rotation = -0.02617994
+texture = ExtResource("2_yild4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1674222854]
+libraries/ = SubResource("AnimationLibrary_lqsb0")
+
+[node name="timerfirerate" type="Timer" parent="." unique_id=1403719007]
+wait_time = 0.978
+autostart = true
+
+[node name="stuntimer" type="Timer" parent="." unique_id=444223621]
+wait_time = 0.25
+
+[node name="clutchfirerate" type="Timer" parent="." unique_id=1090605336]
+wait_time = 7.77
+one_shot = true
+autostart = true
+
+[node name="clutch_startup" type="Timer" parent="." unique_id=306779056]
+wait_time = 0.555
+one_shot = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=530155273]
+position = Vector2(-0.5, -7.5)
+shape = SubResource("RectangleShape2D_5x658")
+
+[node name="AreaRight" type="Area2D" parent="." unique_id=1548646132]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaRight" unique_id=1607091635]
+shape = SubResource("WorldBoundaryShape2D_kiqm6")
+
+[node name="AreaLeft" type="Area2D" parent="." unique_id=1462412]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLeft" unique_id=404485181]
+shape = SubResource("WorldBoundaryShape2D_gucj0")
+
+[node name="movement_player" type="AnimationPlayer" parent="." unique_id=1372409629]
+libraries/ = SubResource("AnimationLibrary_jmtdh")
+autoplay = &"idle"
+speed_scale = 2.0
+
+[node name="i_animation_player" type="AnimationPlayer" parent="." unique_id=1801334756]
+libraries/ = SubResource("AnimationLibrary_evfur")
+
+[node name="healing_paricle" type="CPUParticles2D" parent="." unique_id=1818187953]
 z_index = 4096
 emitting = false
 amount = 3
@@ -445,6 +442,14 @@ damping_max = 1.053
 scale_amount_curve = SubResource("Curve_5x658")
 color = Color(0.7564044, 0.7564044, 0.7564044, 1)
 
+[node name="aoe_hitbox" type="Area2D" parent="." unique_id=665051555]
+collision_layer = 0
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="aoe_hitbox" unique_id=1802991890]
+position = Vector2(0, -7)
+shape = SubResource("RectangleShape2D_3mxv4")
+
 [connection signal="timeout" from="timerfirerate" to="." method="_on_timerfirerate_timeout"]
 [connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]
 [connection signal="timeout" from="clutchfirerate" to="." method="_on_clutchfirerate_timeout"]
@@ -453,3 +458,4 @@ color = Color(0.7564044, 0.7564044, 0.7564044, 1)
 [connection signal="body_exited" from="AreaRight" to="." method="_on_area_right_body_entered"]
 [connection signal="body_entered" from="AreaLeft" to="." method="_on_area_right_body_entered"]
 [connection signal="body_exited" from="AreaLeft" to="." method="_on_area_left_body_entered"]
+[connection signal="area_entered" from="aoe_hitbox" to="." method="_on_aoe_hitbox_area_entered"]

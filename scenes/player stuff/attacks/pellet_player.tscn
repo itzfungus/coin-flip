@@ -7,7 +7,7 @@
 size = Vector2(18.46154, 18.46154)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_il6rx"]
-radius = 38.492294
+radius = 7.844646
 
 [node name="pellet_player" type="Area2D"]
 top_level = true
@@ -38,6 +38,7 @@ shape = SubResource("CircleShape2D_il6rx")
 debug_color = Color(0.8576736, 0.29065415, 0.5705274, 0.41960785)
 
 [node name="impact_detector" type="Area2D" parent="."]
+visible = false
 collision_layer = 0
 collision_mask = 2
 

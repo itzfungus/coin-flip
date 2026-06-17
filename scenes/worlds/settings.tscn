@@ -1,0 +1,383 @@
+[gd_scene load_steps=9 format=3 uid="uid://bceoaiyoy4dwj"]
+
+[ext_resource type="FontFile" uid="uid://cmkmggypagq56" path="res://assets/GUI/fonts/Pixer Regular 400.otf" id="1_25xe6"]
+[ext_resource type="Script" uid="uid://bktn4gtdiil3h" path="res://scripts/worlds/settings.gd" id="1_syfxh"]
+[ext_resource type="Script" uid="uid://phjcutp8cmfo" path="res://scripts/misc/button.gd" id="2_2w4o2"]
+[ext_resource type="Texture2D" uid="uid://bmm18neptdrl8" path="res://assets/GUI/blue_coin.png" id="2_pyy6i"]
+[ext_resource type="Texture2D" uid="uid://d11p7sfmncpe1" path="res://assets/GUI/button.png" id="3_16ha6"]
+[ext_resource type="Script" uid="uid://bt87nv3ngylnh" path="res://scripts/misc/remapper.gd" id="4_2w4o2"]
+[ext_resource type="Script" uid="uid://cka0pp65jyj5q" path="res://scripts/misc/input_mapper.gd" id="5_16ha6"]
+[ext_resource type="Texture2D" uid="uid://dx5ymuu5ef3ai" path="res://assets/GUI/button_long.png" id="5_cn028"]
+
+[node name="settings" type="Node2D"]
+script = ExtResource("1_syfxh")
+
+[node name="inf_bg" type="Node2D" parent="."]
+
+[node name="color" type="ColorRect" parent="inf_bg"]
+z_index = -5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4942.448
+offset_top = -2900.0
+offset_right = 4907.448
+offset_bottom = 2924.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.35686275, 0.43137255, 0.88235295, 1)
+
+[node name="Parallax2D" type="Parallax2D" parent="inf_bg"]
+scale = Vector2(3.235, 3.235)
+repeat_size = Vector2(128, 128)
+autoscroll = Vector2(10, 10)
+repeat_times = 55
+
+[node name="Sprite2D" type="Sprite2D" parent="inf_bg/Parallax2D"]
+z_index = -2
+texture = ExtResource("2_pyy6i")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.3, 0.3)
+
+[node name="menu_options" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="remapping" type="Button" parent="menu_options"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1593.0
+offset_top = -804.0
+offset_right = -1009.0
+offset_bottom = -642.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+text = "remapping"
+flat = true
+icon_alignment = 1
+script = ExtResource("2_2w4o2")
+
+[node name="Sprite2D" type="Sprite2D" parent="menu_options/remapping"]
+z_index = -1
+position = Vector2(296, 106)
+scale = Vector2(13.845, 13.845)
+texture = ExtResource("3_16ha6")
+
+[node name="backbutton" type="Button" parent="menu_options"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1593.0
+offset_top = 574.0
+offset_right = -1009.0
+offset_bottom = 736.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+text = "back
+"
+flat = true
+icon_alignment = 1
+script = ExtResource("2_2w4o2")
+
+[node name="Sprite2D" type="Sprite2D" parent="menu_options/backbutton"]
+z_index = -1
+position = Vector2(296, 106)
+scale = Vector2(13.845, 13.845)
+texture = ExtResource("3_16ha6")
+
+[node name="option_groups" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="remapping" type="Control" parent="option_groups"]
+anchors_preset = 0
+offset_top = -113.0
+offset_right = 40.0
+offset_bottom = -73.0
+
+[node name="text" type="Label" parent="option_groups/remapping"]
+layout_mode = 0
+offset_left = -121.0
+offset_top = -930.0
+offset_right = 481.0
+offset_bottom = 951.0
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+text = "Switch:
+
+Left:
+Right:
+Up:
+Down:
+
+Primary:
+Secondary:
+Mobility:
+Coin:
+
+Restart:
+Pause:"
+
+[node name="buttons" type="Control" parent="option_groups/remapping"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="left" type="Button" parent="option_groups/remapping/buttons"]
+layout_mode = 0
+offset_left = 389.0
+offset_top = -675.0
+offset_right = 1271.0
+offset_bottom = -563.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+toggle_mode = true
+flat = true
+autowrap_mode = 3
+script = ExtResource("4_2w4o2")
+action = "move_left"
+
+[node name="Sprite2D" type="Sprite2D" parent="option_groups/remapping/buttons/left"]
+z_index = -1
+position = Vector2(451, 101)
+scale = Vector2(8, 8)
+texture = ExtResource("5_cn028")
+
+[node name="right" type="Button" parent="option_groups/remapping/buttons"]
+layout_mode = 0
+offset_left = 389.0
+offset_top = -480.0
+offset_right = 1271.0
+offset_bottom = -368.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+toggle_mode = true
+flat = true
+autowrap_mode = 3
+script = ExtResource("4_2w4o2")
+action = "move_right"
+
+[node name="Sprite2D" type="Sprite2D" parent="option_groups/remapping/buttons/right"]
+z_index = -1
+position = Vector2(451, 101)
+scale = Vector2(8, 8)
+texture = ExtResource("5_cn028")
+
+[node name="up" type="Button" parent="option_groups/remapping/buttons"]
+layout_mode = 0
+offset_left = 389.0
+offset_top = -284.0
+offset_right = 1271.0
+offset_bottom = -172.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+toggle_mode = true
+flat = true
+autowrap_mode = 3
+script = ExtResource("4_2w4o2")
+action = "move_up"
+
+[node name="Sprite2D" type="Sprite2D" parent="option_groups/remapping/buttons/up"]
+z_index = -1
+position = Vector2(451, 101)
+scale = Vector2(8, 8)
+texture = ExtResource("5_cn028")
+
+[node name="down" type="Button" parent="option_groups/remapping/buttons"]
+layout_mode = 0
+offset_left = 389.0
+offset_top = -86.0
+offset_right = 1271.0
+offset_bottom = 26.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+toggle_mode = true
+flat = true
+autowrap_mode = 3
+script = ExtResource("4_2w4o2")
+action = "move_down"
+
+[node name="Sprite2D" type="Sprite2D" parent="option_groups/remapping/buttons/down"]
+z_index = -1
+position = Vector2(451, 101)
+scale = Vector2(8, 8)
+texture = ExtResource("5_cn028")
+
+[node name="primary" type="Button" parent="option_groups/remapping/buttons"]
+layout_mode = 0
+offset_left = 586.0
+offset_top = 176.0
+offset_right = 1468.0
+offset_bottom = 288.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+toggle_mode = true
+flat = true
+autowrap_mode = 3
+script = ExtResource("4_2w4o2")
+action = "action_one"
+
+[node name="Sprite2D" type="Sprite2D" parent="option_groups/remapping/buttons/primary"]
+z_index = -1
+position = Vector2(451, 101)
+scale = Vector2(8, 8)
+texture = ExtResource("5_cn028")
+
+[node name="secomdary" type="Button" parent="option_groups/remapping/buttons"]
+layout_mode = 0
+offset_left = 586.0
+offset_top = 371.0
+offset_right = 1468.0
+offset_bottom = 483.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+toggle_mode = true
+flat = true
+autowrap_mode = 3
+script = ExtResource("4_2w4o2")
+action = "action_two"
+
+[node name="Sprite2D" type="Sprite2D" parent="option_groups/remapping/buttons/secomdary"]
+z_index = -1
+position = Vector2(451, 101)
+scale = Vector2(8, 8)
+texture = ExtResource("5_cn028")
+
+[node name="mobility" type="Button" parent="option_groups/remapping/buttons"]
+layout_mode = 0
+offset_left = 586.0
+offset_top = 567.0
+offset_right = 1468.0
+offset_bottom = 679.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+toggle_mode = true
+flat = true
+autowrap_mode = 3
+script = ExtResource("4_2w4o2")
+action = "action_three"
+
+[node name="Sprite2D" type="Sprite2D" parent="option_groups/remapping/buttons/mobility"]
+z_index = -1
+position = Vector2(451, 101)
+scale = Vector2(8, 8)
+texture = ExtResource("5_cn028")
+
+[node name="coin" type="Button" parent="option_groups/remapping/buttons"]
+layout_mode = 0
+offset_left = 586.0
+offset_top = 765.0
+offset_right = 1468.0
+offset_bottom = 877.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+toggle_mode = true
+flat = true
+autowrap_mode = 3
+script = ExtResource("4_2w4o2")
+action = "action_coin"
+
+[node name="Sprite2D" type="Sprite2D" parent="option_groups/remapping/buttons/coin"]
+z_index = -1
+position = Vector2(451, 101)
+scale = Vector2(8, 8)
+texture = ExtResource("5_cn028")
+
+[node name="switch" type="Button" parent="option_groups/remapping/buttons"]
+layout_mode = 0
+offset_left = 385.0
+offset_top = -919.0
+offset_right = 1267.0
+offset_bottom = -807.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+toggle_mode = true
+flat = true
+autowrap_mode = 3
+script = ExtResource("4_2w4o2")
+action = "action_switch"
+
+[node name="Sprite2D" type="Sprite2D" parent="option_groups/remapping/buttons/switch"]
+z_index = -1
+position = Vector2(451, 101)
+scale = Vector2(8, 8)
+texture = ExtResource("5_cn028")
+
+[node name="restart" type="Button" parent="option_groups/remapping/buttons"]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 950.0
+offset_right = 1292.0
+offset_bottom = 1062.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+toggle_mode = true
+flat = true
+autowrap_mode = 3
+script = ExtResource("4_2w4o2")
+action = "action_restart"
+
+[node name="Sprite2D" type="Sprite2D" parent="option_groups/remapping/buttons/restart"]
+z_index = -1
+position = Vector2(451, 101)
+scale = Vector2(8, 8)
+texture = ExtResource("5_cn028")
+
+[node name="pause" type="Button" parent="option_groups/remapping/buttons"]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 1147.0
+offset_right = 1292.0
+offset_bottom = 1259.0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("1_25xe6")
+theme_override_font_sizes/font_size = 128
+toggle_mode = true
+flat = true
+autowrap_mode = 3
+script = ExtResource("4_2w4o2")
+action = "action_pause"
+
+[node name="Sprite2D" type="Sprite2D" parent="option_groups/remapping/buttons/pause"]
+z_index = -1
+position = Vector2(451, 101)
+scale = Vector2(8, 8)
+texture = ExtResource("5_cn028")
+
+[node name="input_mapper" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_16ha6")
+
+[connection signal="pressed" from="menu_options/backbutton" to="." method="_on_backbutton_pressed"]

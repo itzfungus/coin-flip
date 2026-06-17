@@ -29,6 +29,9 @@ signal coin_updated
 @onready var eyes: Sprite2D = $base/eyes
 @onready var onhit_particle: CPUParticles2D = $onhit_particle
 @onready var collision_box: CollisionShape2D = $collision_box
+@onready var bubblemaker: Sprite2D = $bubblemaker
+
+
 
 var i_coin_timer_timeout := true
 var greatsword_timeout := true
@@ -45,6 +48,8 @@ var trail_timeout := true
 
 var current_primary_weapon_instance : Node 
 var current_secondary_weapon_instance : Node
+
+var heavy_is_primary := true
 
 @onready var last_attack_dir := PlayerProperties.attack_dir
 
@@ -73,6 +78,22 @@ func shoot_pellet():
 	
 	pellet_firerate.start(0.4)
 	pellet_firerate_timeout = false
+
+func switch_to(slot: String):
+	var slot_weapon_name : String = PlayerProperties.attack_dir[slot]
+	
+	set_weapon(slot, slot_weapon_name)
+	
+	if slot == "primary":
+		if current_secondary_weapon_instance:
+			current_secondary_weapon_instance.queue_free()
+			current_secondary_weapon_instance = null
+	elif slot == "secondary" and not name == "clutch":
+		if current_primary_weapon_instance:
+			current_primary_weapon_instance.queue_free()
+			current_primary_weapon_instance = null
+		
+	
 
 func set_weapon(slot: String, weapon_name: String):
 	var weapon_path : String = PlayerProperties.weapon_scene_path[weapon_name]
@@ -103,6 +124,10 @@ func set_weapon(slot: String, weapon_name: String):
 	elif slot == "secondary" and not name == "clutch":
 		current_secondary_weapon_instance = weapon_scene.instantiate()
 		add_child(current_secondary_weapon_instance)
+		if weapon_name == "bubble":
+			current_secondary_weapon_instance.z_index -= 2
+			current_secondary_weapon_instance.position.x = 0.0
+			
 	
 	if weapon_name == "pellet":
 		pellet_shooter = $pellet_shooter
@@ -113,10 +138,12 @@ func set_weapon(slot: String, weapon_name: String):
 		greatsword_marker = $greatsword
 	elif weapon_name == "bazooka":
 		bazooka_launcher = $bazooka_launcher
+	elif weapon_name == "bubble":
+		bubblemaker = $bubblemaker
 	
 
 func hp_regen() -> void:
-	if randi_range(1, 25) == 1:
+	if randi_range(1, 10) == 1:
 		if Stats.player_health != Stats.player_max_health:
 			healing_paricle.emitting = true
 			Stats.player_health += 0.5
@@ -164,13 +191,21 @@ func take_damage(damage: float, knockback: float) -> void:
 
 
 func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("action_switch"):
+		if PlayerProperties.heavy_weapon_dir[PlayerProperties.attack_dir["primary"]] and PlayerProperties.heavy_weapon_dir[PlayerProperties.attack_dir["secondary"]]:
+			if heavy_is_primary:
+				switch_to("secondary")
+				heavy_is_primary = false
+			else:
+				switch_to("primary")
+				heavy_is_primary = true
 	if Input.is_action_pressed("action_one") and not Stats.player_health <= 0 and on_floor and not PlayerProperties.game_paused:
 		if PlayerProperties.attack_dir["primary"] == "pellet":
 			if pellet_firerate_timeout:
 				if PlayerProperties.pellet_type != "shot":
 					pellet_shooter.look_at(get_global_mouse_position())
 				shoot_pellet()
-				if PlayerProperties.voucher_dir[1] == "likelyhood" or PlayerProperties.voucher_dir[2] == "likelyhood" or PlayerProperties.voucher_dir[3] == "likelyhood":
+				if PlayerProperties.any_voucher_is("likelyhood"):
 					if Stats.coin_status > 0:
 						pellet_shooter.global_rotation_degrees += 180
 						shoot_pellet()
@@ -180,9 +215,11 @@ func _input(_event: InputEvent) -> void:
 					greatsword.attack()
 		elif PlayerProperties.attack_dir["primary"] == "bazooka":
 			if pellet_firerate_timeout:
-				bazooka_launcher.attack()
-				pellet_firerate.start(0.8)
-				pellet_firerate_timeout = false
+				if heavy_is_primary:
+					if bazooka_launcher:
+						bazooka_launcher.attack()
+						pellet_firerate.start(0.8)
+						pellet_firerate_timeout = false
 			
 	if Input.is_action_just_pressed("action_two") and not Stats.player_health <= 0 and not PlayerProperties.game_paused:
 		if PlayerProperties.attack_dir["secondary"] == "clutch":
@@ -323,6 +360,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(_delta: float) -> void:
+	base_sprite.global_rotation_degrees = 0
 	
 	if velocity < Vector2(0.5, 0.5):
 		movement_player.play("idle")
@@ -334,9 +372,11 @@ func _process(_delta: float) -> void:
 			greatsword_marker.look_at(get_global_mouse_position())
 			greatsword_marker.global_rotation_degrees += 33.3
 	elif PlayerProperties.attack_dir["primary"] == "bazooka":
-		bazooka_launcher.look_at(get_global_mouse_position())
+		if bazooka_launcher:
+			bazooka_launcher.look_at(get_global_mouse_position())
+			bazooka_launcher.scale = Vector2(1, 1)
 	
-	if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+	if PlayerProperties.any_voucher_is("dopplegambler"):
 		if Stats.coin_status > 0:
 			if enemy_scanner.get_overlapping_bodies().size() > 0:
 				PlayerProperties.pellet_type = enemy_scanner.get_overlapping_bodies().front().type

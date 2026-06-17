@@ -34,8 +34,8 @@ func _on_area_entered(area: Area2D) -> void:
 
 
 func _on_impact_detector_body_entered(_body: Node2D) -> void:
-	hitbox.collision_layer = 4 + 8
-	hitbox.collision_mask = 8
+	hitbox.collision_layer = 64
+	hitbox.collision_mask = 64
 	onhit_particle.emitting = true
 	
 	move_permisson = false

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://cu3l0dpth6pv7"]
+
+[ext_resource type="Texture2D" uid="uid://b1uwhrevdpo70" path="res://assets/player/attacks/bubble_maker.png" id="1_31md4"]
+[ext_resource type="Script" uid="uid://cspab8kb3b2tq" path="res://scripts/player stuff/attacks/bubblemaker.gd" id="1_pbein"]
+
+[node name="bubblemaker" type="Sprite2D"]
+z_index = -4096
+texture = ExtResource("1_31md4")
+offset = Vector2(0, -17)
+script = ExtResource("1_pbein")
+
+[node name="firerate" type="Timer" parent="."]
+wait_time = 5.0
+
+[connection signal="timeout" from="firerate" to="." method="_on_firerate_timeout"]

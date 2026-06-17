@@ -15,6 +15,8 @@ extends CharacterBody2D
 @onready var movement_player: AnimationPlayer = $movement_player
 @onready var onhit_particle: CPUParticles2D = $onhit_particle
 @onready var healing_paricle: CPUParticles2D = $healing_paricle
+@onready var hurtbox: CollisionShape2D = $hurtbox
+@onready var aoe_hitbox_shape: CollisionShape2D = $aoe_hitbox/aoe_hitbox_shape
 
 var firerate_timeout := false
 var pellet_timeout := true
@@ -26,17 +28,21 @@ func _ready() -> void:
 	Scores.enemys_alive += 1
 
 func attack():
-	trail_spawner.spawn_trail_as_ink()
-	
-	timerfirerate.start()
-	firerate_timeout = false
+	if base.visible:
+		trail_spawner.spawn_trail_as_ink()
+		
+		timerfirerate.start()
+		firerate_timeout = false
 	
 
 func _physics_process(delta: float) -> void:
-	var direction = global_position.direction_to(player.global_position)
-	if not PlayerProperties.game_paused:
-		if stun != true:
+	var direction = global_position.direction_to(player.global_position + Vector2(randf_range(-0.5, 0.5), randf_range(-0.5, 0.5)))
+	
+	if not PlayerProperties.game_paused: 
+		if stun != true and not player.global_position.distance_to(global_position) < 50:
 			velocity = direction * Stats.enemy_ink_speed * 10 * delta
+			if randi_range(0, 500) == 1 or direction.y == -1 or direction.y == 1:
+				velocity *= 2
 		elif stun:
 			velocity = lerp(velocity, Vector2(0,0), 0.3)
 	
@@ -49,12 +55,19 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _process(_delta: float) -> void:
+	if not base.visible:
+		aoe_hitbox_shape.disabled = true
+		hurtbox.disabled = true
+	
 	if velocity < Vector2(0.5, 0.5):
 		movement_player.play("idle")
 	else :
 		movement_player.play("moving")
+		
+	if enemy_ink_health > enemy_ink_max_health:
+		enemy_ink_health = enemy_ink_max_health
 	
-	if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+	if PlayerProperties.any_voucher_is("dopplegambler"):
 		if Stats.coin_status < 0:
 			if PlayerProperties.pellet_type == "ink":
 				if pellet_timeout:
@@ -65,21 +78,19 @@ func _process(_delta: float) -> void:
 					
 
 func take_damage(damage, knockback):
-	if not damage == 0.0:
+	if not damage <= 0.0:
 		onhit_particle.emitting = true
 		animation_player.play("hurt")
-	
-	PlayerProperties.pellet_type = "enemy"
-	
-	if knockback > 0:
-		stun = true
-		stuntimer.start()
-		velocity = -velocity * knockback
-	
-	Scores.damage_dealt += damage
-	
-	if damage > 0:
-		enemy_ink_health -= damage
+		
+		PlayerProperties.pellet_type = "enemy"
+		
+		if knockback > 0:
+			stun = true
+			stuntimer.start()
+			velocity = -velocity * knockback
+		
+		
+		
 	
 	
 	if enemy_ink_health <= 0:
@@ -89,13 +100,15 @@ func take_damage(damage, knockback):
 		Scores.real_kills += 1
 		base.visible = false
 		onhit_particle.emitting = true
-		await get_tree().create_timer(0.25).timeout
+		await get_tree().create_timer(3.0).timeout
 		queue_free()
 	
 	elif damage < 0 and enemy_ink_health < enemy_ink_max_health:
 		enemy_ink_health -= damage
 		healing_paricle.emitting = true
-
+	Scores.damage_dealt += damage
+	
+	enemy_ink_health -= damage
 
 func _on_area_right_body_entered(_body: Node2D) -> void:
 	base.flip_h = true
@@ -122,3 +135,7 @@ func _on_stuntimer_timeout() -> void:
 
 func _on_pellet_firerate_timeout() -> void:
 	pellet_timeout = true
+
+
+func _on_aoe_hitbox_area_entered(area: Area2D) -> void:
+	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)

@@ -1,12 +1,18 @@
-[gd_scene load_steps=18 format=3 uid="uid://djkwp4gyww336"]
+[gd_scene format=3 uid="uid://djkwp4gyww336"]
 
 [ext_resource type="Script" uid="uid://pkg7tnuxj2f3" path="res://scripts/enemys/mobs/doo_doo_bird.gd" id="1_wm4ak"]
 [ext_resource type="Texture2D" uid="uid://b48gg7qgng8bo" path="res://assets/enemys/doodoo bird/base.png" id="1_yjyqb"]
 [ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="2_op1n8"]
 [ext_resource type="Texture2D" uid="uid://smjx1cdp2grs" path="res://assets/enemys/doodoo bird/eyes.png" id="2_wm4ak"]
 [ext_resource type="Texture2D" uid="uid://cjxlmkv8arjmu" path="res://assets/misc/healing_effect.png" id="5_ccuaa"]
+[ext_resource type="Texture2D" uid="uid://bqjlvxt1jd0ux" path="res://assets/misc/damage_effect.png" id="5_takat"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_op1n8"]
+[sub_resource type="Curve" id="Curve_takat"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccuaa"]
+size = Vector2(13, 15)
 
 [sub_resource type="Animation" id="Animation_gucj0"]
 length = 0.001
@@ -219,10 +225,6 @@ _data = {
 &"hurt": SubResource("Animation_7lsvw")
 }
 
-[sub_resource type="Curve" id="Curve_op1n8"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_op1n8"]
 normal = Vector2(1, 0)
 
@@ -233,94 +235,92 @@ normal = Vector2(-1, 0)
 _data = [Vector2(0.05952382, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7191011), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="doo_doo_bird" type="CharacterBody2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_takat"]
+size = Vector2(8, 12)
+
+[node name="doo_doo_bird" type="CharacterBody2D" unique_id=1779729156]
 collision_layer = 6
 collision_mask = 23
+platform_floor_layers = 2
 script = ExtResource("1_wm4ak")
 
-[node name="pellet_shooter" parent="." instance=ExtResource("2_op1n8")]
-position = Vector2(0, -3)
-
-[node name="healer_spawner" type="Marker2D" parent="."]
-position = Vector2(0, 3)
-
-[node name="base" type="Sprite2D" parent="."]
-position = Vector2(0, -8)
-texture = ExtResource("1_yjyqb")
-flip_h = true
-
-[node name="eyes" type="Sprite2D" parent="base"]
-modulate = Color(0.55815613, 0.55815613, 0.55815613, 1)
-position = Vector2(-7.0000005, 5.0000005)
-rotation = -0.02617994
-texture = ExtResource("2_wm4ak")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -7)
-shape = SubResource("CircleShape2D_op1n8")
-
-[node name="stuntimer" type="Timer" parent="."]
-wait_time = 0.25
-
-[node name="pellet_firerate" type="Timer" parent="."]
-wait_time = 0.4
-one_shot = true
-
-[node name="healer_timer" type="Timer" parent="."]
-wait_time = 5.0
-autostart = true
-
-[node name="movement_player" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_jmtdh")
-}
-autoplay = "idle"
-speed_scale = 2.0
-
-[node name="i_animation_player" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_evfur")
-}
-
-[node name="onhit_particle" type="CPUParticles2D" parent="."]
+[node name="onhit_particle" type="CPUParticles2D" parent="." unique_id=323862017]
 position = Vector2(0, -6)
 emitting = false
-amount = 40
+amount = 9
+texture = ExtResource("5_takat")
 one_shot = true
 speed_scale = 4.0
 explosiveness = 1.0
 randomness = 1.0
 spread = 180.0
 gravity = Vector2(0, 0)
-initial_velocity_min = 20.0
-initial_velocity_max = 35.0
-angular_velocity_min = 197.05
-angular_velocity_max = 197.05
+initial_velocity_min = 10.0
+initial_velocity_max = 15.0
 linear_accel_min = 31.58
 linear_accel_max = 31.58
 radial_accel_min = 18.95
 radial_accel_max = 46.5
-damping_min = 11.579
 damping_max = 11.634
 angle_max = 720.0
 scale_amount_min = 2.0
-scale_amount_max = 4.0
-scale_amount_curve = SubResource("Curve_op1n8")
+scale_amount_max = 2.5
+scale_amount_curve = SubResource("Curve_takat")
 color = Color(0.2, 0.7019608, 0.5686275, 1)
 
-[node name="AreaRight" type="Area2D" parent="."]
+[node name="pellet_shooter" parent="." unique_id=1868009934 instance=ExtResource("2_op1n8")]
+position = Vector2(0, -3)
+
+[node name="healer_spawner" type="Marker2D" parent="." unique_id=1542667798]
+position = Vector2(0, 3)
+
+[node name="base" type="Sprite2D" parent="." unique_id=38333097]
+position = Vector2(0, -8)
+texture = ExtResource("1_yjyqb")
+flip_h = true
+
+[node name="eyes" type="Sprite2D" parent="base" unique_id=1949456381]
+modulate = Color(0.55815613, 0.55815613, 0.55815613, 1)
+position = Vector2(-7.0000005, 5.0000005)
+rotation = -0.02617994
+texture = ExtResource("2_wm4ak")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=477519365]
+position = Vector2(-0.5, -4.5)
+shape = SubResource("RectangleShape2D_ccuaa")
+
+[node name="stuntimer" type="Timer" parent="." unique_id=1992722065]
+wait_time = 0.25
+
+[node name="pellet_firerate" type="Timer" parent="." unique_id=880572943]
+wait_time = 0.4
+one_shot = true
+
+[node name="healer_timer" type="Timer" parent="." unique_id=332038359]
+wait_time = 5.0
+autostart = true
+
+[node name="movement_player" type="AnimationPlayer" parent="." unique_id=376538425]
+libraries/ = SubResource("AnimationLibrary_jmtdh")
+autoplay = &"idle"
+speed_scale = 2.0
+
+[node name="i_animation_player" type="AnimationPlayer" parent="." unique_id=220362802]
+libraries/ = SubResource("AnimationLibrary_evfur")
+
+[node name="AreaRight" type="Area2D" parent="." unique_id=284102258]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaRight"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaRight" unique_id=1255811546]
 shape = SubResource("WorldBoundaryShape2D_op1n8")
 
-[node name="AreaLeft" type="Area2D" parent="."]
+[node name="AreaLeft" type="Area2D" parent="." unique_id=616093837]
 collision_layer = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLeft"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLeft" unique_id=390191353]
 shape = SubResource("WorldBoundaryShape2D_ccuaa")
 
-[node name="healing_paricle" type="CPUParticles2D" parent="."]
+[node name="healing_paricle" type="CPUParticles2D" parent="." unique_id=33473608]
 z_index = 4096
 emitting = false
 amount = 3
@@ -336,6 +336,15 @@ damping_max = 1.053
 scale_amount_curve = SubResource("Curve_ccuaa")
 color = Color(0.7564044, 0.7564044, 0.7564044, 1)
 
+[node name="aoe_hitbox" type="Area2D" parent="." unique_id=1156607547]
+visible = false
+collision_layer = 0
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="aoe_hitbox" unique_id=333845796]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_takat")
+
 [connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]
 [connection signal="timeout" from="pellet_firerate" to="." method="_on_pellet_firerate_timeout"]
 [connection signal="timeout" from="healer_timer" to="." method="_on_healer_timer_timeout"]
@@ -343,3 +352,4 @@ color = Color(0.7564044, 0.7564044, 0.7564044, 1)
 [connection signal="body_exited" from="AreaRight" to="." method="_on_area_left_body_entered"]
 [connection signal="body_entered" from="AreaLeft" to="." method="_on_area_left_body_entered"]
 [connection signal="body_exited" from="AreaLeft" to="." method="_on_area_right_body_entered"]
+[connection signal="area_entered" from="aoe_hitbox" to="." method="_on_aoe_hitbox_area_entered"]

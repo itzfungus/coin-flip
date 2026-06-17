@@ -142,6 +142,5 @@ func _on_likelyhood_pressed() -> void:
 
 
 func _on_exit_pressed() -> void:
-	if Input.is_action_just_pressed("action_pause"):
-		var scene = load("res://scenes/worlds/main_menu.tscn")
-		get_tree().change_scene_to_packed(scene)
+	var scene = load("res://scenes/worlds/main_menu.tscn")
+	get_tree().change_scene_to_packed(scene)

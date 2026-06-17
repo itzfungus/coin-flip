@@ -1,9 +1,10 @@
-[gd_scene load_steps=19 format=3 uid="uid://drt3gwi1dm75s"]
+[gd_scene format=3 uid="uid://drt3gwi1dm75s"]
 
 [ext_resource type="Script" uid="uid://s7egp1hokuef" path="res://scripts/player stuff/player.gd" id="1_4xdku"]
 [ext_resource type="Texture2D" uid="uid://dlep31th3w53a" path="res://assets/player/body/default.png" id="1_nivmv"]
 [ext_resource type="Texture2D" uid="uid://dbptbs5hp1vii" path="res://assets/player/eyes/default.png" id="2_4xdku"]
 [ext_resource type="Texture2D" uid="uid://cjxlmkv8arjmu" path="res://assets/misc/healing_effect.png" id="2_i3rim"]
+[ext_resource type="Texture2D" uid="uid://bqjlvxt1jd0ux" path="res://assets/misc/damage_effect.png" id="2_jmtdh"]
 [ext_resource type="Texture2D" uid="uid://dsmfllbs20kmi" path="res://assets/player/body/shadow.png" id="5_lqsb0"]
 
 [sub_resource type="Curve" id="Curve_3ytlk"]
@@ -237,7 +238,7 @@ _data = {
 &"hurt": SubResource("Animation_7lsvw")
 }
 
-[node name="player" type="CharacterBody2D"]
+[node name="player" type="CharacterBody2D" unique_id=352518637]
 z_index = 4
 position = Vector2(1, 0)
 collision_layer = 9
@@ -245,33 +246,31 @@ collision_mask = 9
 up_direction = Vector2(0, 1)
 script = ExtResource("1_4xdku")
 
-[node name="onhit_particle" type="CPUParticles2D" parent="."]
+[node name="onhit_particle" type="CPUParticles2D" parent="." unique_id=329778373]
 position = Vector2(0, -6)
 emitting = false
-amount = 40
+amount = 9
+texture = ExtResource("2_jmtdh")
 one_shot = true
 speed_scale = 4.0
 explosiveness = 1.0
 randomness = 1.0
 spread = 180.0
 gravity = Vector2(0, 0)
-initial_velocity_min = 20.0
-initial_velocity_max = 35.0
-angular_velocity_min = 197.05
-angular_velocity_max = 197.05
+initial_velocity_min = 10.0
+initial_velocity_max = 15.0
 linear_accel_min = 31.58
 linear_accel_max = 31.58
 radial_accel_min = 18.95
 radial_accel_max = 46.5
-damping_min = 11.579
 damping_max = 11.634
 angle_max = 720.0
 scale_amount_min = 2.0
-scale_amount_max = 4.0
+scale_amount_max = 2.5
 scale_amount_curve = SubResource("Curve_3ytlk")
 color = Color(0.2784314, 0.49019608, 0.7058824, 1)
 
-[node name="healing_paricle" type="CPUParticles2D" parent="."]
+[node name="healing_paricle" type="CPUParticles2D" parent="." unique_id=470819495]
 z_index = 4096
 emitting = false
 amount = 3
@@ -287,100 +286,96 @@ damping_max = 1.053
 scale_amount_curve = SubResource("Curve_jmtdh")
 color = Color(0.7564044, 0.7564044, 0.7564044, 1)
 
-[node name="base" type="Sprite2D" parent="."]
+[node name="base" type="Sprite2D" parent="." unique_id=1416457340]
 position = Vector2(0, -8)
 texture = ExtResource("1_nivmv")
 
-[node name="eyes" type="Sprite2D" parent="base"]
+[node name="eyes" type="Sprite2D" parent="base" unique_id=1561780468]
 modulate = Color(1.908, 2.019, 2.184, 1)
 position = Vector2(-7, 1)
 rotation = -0.02617994
 texture = ExtResource("2_4xdku")
 
-[node name="shadow" type="Sprite2D" parent="."]
+[node name="shadow" type="Sprite2D" parent="." unique_id=531239639]
 visible = false
 modulate = Color(0.65034926, 0.65034926, 0.65034926, 0.59607846)
 position = Vector2(0, 24)
 texture = ExtResource("5_lqsb0")
 
-[node name="collision_box" type="CollisionShape2D" parent="."]
+[node name="collision_box" type="CollisionShape2D" parent="." unique_id=956689185]
 visible = false
 position = Vector2(0, -7)
 shape = SubResource("RectangleShape2D_3ytlk")
 
-[node name="hurtbox" type="Area2D" parent="."]
+[node name="hurtbox" type="Area2D" parent="." unique_id=1018505060]
 visible = false
 collision_layer = 8
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hurtbox" unique_id=772303556]
 position = Vector2(0, -7)
 shape = SubResource("CircleShape2D_3ytlk")
 debug_color = Color(0.8239385, 0.3382635, 0.55746496, 0.41960785)
 
-[node name="movement_player" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_jmtdh")
-}
-autoplay = "idle"
+[node name="movement_player" type="AnimationPlayer" parent="." unique_id=1056137249]
+libraries/ = SubResource("AnimationLibrary_jmtdh")
+autoplay = &"idle"
 speed_scale = 2.0
 
-[node name="pellet_firerate" type="Timer" parent="."]
+[node name="pellet_firerate" type="Timer" parent="." unique_id=1022827430]
 wait_time = 0.4
 
-[node name="slimeclutch_cooldown" type="Timer" parent="."]
+[node name="slimeclutch_cooldown" type="Timer" parent="." unique_id=2140314729]
 wait_time = 3.5
 
-[node name="shockwave_cooldown" type="Timer" parent="."]
+[node name="shockwave_cooldown" type="Timer" parent="." unique_id=2016271629]
 wait_time = 2.5
 
-[node name="shockwave_startup" type="Timer" parent="."]
+[node name="shockwave_startup" type="Timer" parent="." unique_id=879630497]
 wait_time = 0.8
 
-[node name="stuntimer" type="Timer" parent="."]
+[node name="stuntimer" type="Timer" parent="." unique_id=1435927149]
 wait_time = 0.25
 one_shot = true
 
-[node name="i_timer" type="Timer" parent="."]
+[node name="i_timer" type="Timer" parent="." unique_id=1144253240]
 wait_time = 1.6999999999999995
 one_shot = true
 
-[node name="greatsword_cooldown" type="Timer" parent="."]
+[node name="greatsword_cooldown" type="Timer" parent="." unique_id=595907174]
 
-[node name="trail_cooldown" type="Timer" parent="."]
+[node name="trail_cooldown" type="Timer" parent="." unique_id=1555220694]
 wait_time = 0.05
 
-[node name="i_coin_timer" type="Timer" parent="."]
+[node name="i_coin_timer" type="Timer" parent="." unique_id=2007968845]
 wait_time = 0.8
 
-[node name="area_left" type="Area2D" parent="."]
+[node name="area_left" type="Area2D" parent="." unique_id=1205323650]
 position = Vector2(0, -6)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="area_left"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_left" unique_id=698849371]
 position = Vector2(-1, 0)
 shape = SubResource("WorldBoundaryShape2D_jmtdh")
 
-[node name="area_right" type="Area2D" parent="."]
+[node name="area_right" type="Area2D" parent="." unique_id=774144215]
 position = Vector2(0, -6)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="area_right"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="area_right" unique_id=764123205]
 position = Vector2(-1, 0)
 scale = Vector2(-1, 1)
 shape = SubResource("WorldBoundaryShape2D_jmtdh")
 
-[node name="enemy_scanner" type="Area2D" parent="."]
+[node name="enemy_scanner" type="Area2D" parent="." unique_id=845880874]
 visible = false
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_scanner"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_scanner" unique_id=169885340]
 position = Vector2(0, -6.5)
 shape = SubResource("RectangleShape2D_i3rim")
 
-[node name="i_animation_player" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_evfur")
-}
+[node name="i_animation_player" type="AnimationPlayer" parent="." unique_id=1221199433]
+libraries/ = SubResource("AnimationLibrary_evfur")
 
 [connection signal="timeout" from="pellet_firerate" to="." method="_on_pellet_firerate_timeout"]
 [connection signal="timeout" from="slimeclutch_cooldown" to="." method="_on_slimeclutch_cooldown_timeout"]

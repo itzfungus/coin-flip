@@ -64,10 +64,17 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _process(_delta: float) -> void:
+	if Stats.player_health == 0:
+		queue_free()
+	
 	if velocity < Vector2(0.5, 0.5):
 		movement_player.play("idle")
 	else :
 		movement_player.play("moving")
+	
+	if bob_slime_health > bob_slime_max_health:
+		bob_slime_health = bob_slime_max_health
+	
 	
 	if clutch_startup_timeout:
 		spawn_clutch()
@@ -82,22 +89,18 @@ func _process(_delta: float) -> void:
 		clutch_spawner.global_position = player.global_position
 
 func take_damage(damage: float, knockback: float) -> void:
-	if not damage > 0.0:
+	if not damage <= 0.0:
 		onhit_particle.emitting = true
 		animation_player.play("hurt")
-	
-	PlayerProperties.pellet_type = "enemy"
-	
-	if knockback > 0:
-		stun = true
-		stuntimer.start()
-		velocity = -velocity * knockback
-	
-	
-	if damage > 0:
-		bob_slime_health -= damage
-	
-	Scores.damage_dealt += damage
+		
+		PlayerProperties.pellet_type = "enemy"
+		
+		if knockback > 0:
+			stun = true
+			stuntimer.start()
+			velocity = -velocity * knockback
+		
+		
 	
 	if bob_slime_health <= 0:
 		Scores.enemys_alive -= 1
@@ -114,6 +117,10 @@ func take_damage(damage: float, knockback: float) -> void:
 	elif damage < 0 and bob_slime_health < bob_slime_max_health:
 		bob_slime_health -= damage
 		healing_paricle.emitting = true
+	
+	bob_slime_health -= damage
+	
+	Scores.damage_dealt += damage
 
 
 func _on_area_right_body_entered(_body: Node2D) -> void:
@@ -147,3 +154,7 @@ func _on_clutchfirerate_timeout() -> void:
 
 func _on_clutch_startup_timeout() -> void:
 	clutch_startup_timeout = true
+
+
+func _on_aoe_hitbox_area_entered(area: Area2D) -> void:
+	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)

@@ -93,7 +93,7 @@ extends Node
 @export var base_shot_pellet_knockback := 0.0
 
 @export_category("base_ink constant variables")
-@export var base_enemy_ink_speed = 470.0
+@export var base_enemy_ink_speed = 500.0
 #@export var base_enemy_ink_health := 2.0
 
 @export_category("base_ink trail constants")
@@ -210,7 +210,7 @@ var coin_status := 0 # 0 not flipped, -1 debuff, 1 buff
 @export var shot_pellet_knockback := 0.0
 
 @export_category("ink constant variables")
-@export var enemy_ink_speed = 470.0
+@export var enemy_ink_speed = 550.0
 #@export var enemy_ink_health := 2.0
 
 @export_category("ink trail constants")

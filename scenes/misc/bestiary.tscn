@@ -1,0 +1,529 @@
+[gd_scene load_steps=28 format=3 uid="uid://cuambavkg8pg5"]
+
+[ext_resource type="Script" uid="uid://g4wvorfnfmda" path="res://scripts/misc/bestiary.gd" id="1_7w8rc"]
+[ext_resource type="Script" uid="uid://dnbj6bd7exwn7" path="res://scenes/misc/second_page_master.gd" id="2_2wdjk"]
+[ext_resource type="Texture2D" uid="uid://c0qsasy3111u7" path="res://assets/GUI/bestiary/page.png" id="2_86cje"]
+[ext_resource type="Script" uid="uid://phjcutp8cmfo" path="res://scripts/misc/button.gd" id="2_s3qga"]
+[ext_resource type="Texture2D" uid="uid://b6h4grqjbx41" path="res://assets/GUI/bestiary/button.png" id="3_okcvh"]
+[ext_resource type="Texture2D" uid="uid://c6kpo8wtbsn26" path="res://assets/player/attacks/slime_pellet.png" id="4_aaopi"]
+[ext_resource type="FontFile" uid="uid://cmkmggypagq56" path="res://assets/GUI/fonts/Pixer Regular 400.otf" id="4_br22x"]
+[ext_resource type="Texture2D" uid="uid://dpg22w6qpmaom" path="res://assets/player/attacks/greatsword.png" id="4_okcvh"]
+[ext_resource type="Texture2D" uid="uid://dfmestd2liqg7" path="res://assets/enemys/slime/base.png" id="5_i3e3h"]
+[ext_resource type="Texture2D" uid="uid://bss5umhnbmujv" path="res://assets/enemys/slime/eyes.png" id="6_ehggm"]
+[ext_resource type="Texture2D" uid="uid://cpoa5yk3cfsnf" path="res://assets/player/attacks/bazooka_launcher.png" id="6_x31r7"]
+[ext_resource type="Texture2D" uid="uid://c16lvi1nn6nw5" path="res://assets/player/attacks/slime_clutch_firstframe.png" id="7_yg7wy"]
+[ext_resource type="Texture2D" uid="uid://b1uwhrevdpo70" path="res://assets/player/attacks/bubble_maker.png" id="8_q77wo"]
+[ext_resource type="Texture2D" uid="uid://c28mddcsh84lg" path="res://assets/player/attacks/slime_shockwave.png" id="9_8re5e"]
+[ext_resource type="Texture2D" uid="uid://jfoeiki2tjvq" path="res://assets/enemys/ink/trail.png" id="10_ngj4f"]
+[ext_resource type="Texture2D" uid="uid://cb3elitosxp6h" path="res://assets/enemys/dizzy_slime/base.png" id="13_4y5dx"]
+[ext_resource type="Texture2D" uid="uid://c6uty52kjo1rf" path="res://assets/enemys/dizzy_slime/eyes.png" id="14_y78ap"]
+[ext_resource type="Texture2D" uid="uid://nm5iborl27m" path="res://assets/enemys/shot_slime/base.png" id="15_xojet"]
+[ext_resource type="Texture2D" uid="uid://cak4c7fx8ml7d" path="res://assets/enemys/shot_slime/eyes.png" id="16_wcbuo"]
+[ext_resource type="Texture2D" uid="uid://b57c25ynkj2y1" path="res://assets/enemys/sunny_slime/base.png" id="17_4bpyd"]
+[ext_resource type="Texture2D" uid="uid://bdl4i2hack5tj" path="res://assets/enemys/sunny_slime/eyes.png" id="18_7w8rc"]
+[ext_resource type="Texture2D" uid="uid://dpxu6aotgry3" path="res://assets/enemys/ink/base.png" id="19_2wdjk"]
+[ext_resource type="Texture2D" uid="uid://d3kui5v5gk5u6" path="res://assets/enemys/ink/eyes.png" id="20_br22x"]
+[ext_resource type="Texture2D" uid="uid://bmleq33mk6c4h" path="res://assets/enemys/bob/base.png" id="21_xojet"]
+[ext_resource type="Texture2D" uid="uid://dytnwqi56cck3" path="res://assets/enemys/bob/eyes.png" id="22_wcbuo"]
+[ext_resource type="Texture2D" uid="uid://2d3d6hv4tfk0" path="res://assets/misc/vouchers/likelyhood.png" id="23_wcbuo"]
+[ext_resource type="Texture2D" uid="uid://bxoobnkgwkbd1" path="res://assets/misc/vouchers/doppelgambler.png" id="24_4bpyd"]
+
+[node name="bestiary" type="Control"]
+z_index = 4096
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_7w8rc")
+
+[node name="second_page_master" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_2wdjk")
+
+[node name="first_page" type="Sprite2D" parent="."]
+position = Vector2(-46.5, 0)
+texture = ExtResource("2_86cje")
+
+[node name="second_page" type="Sprite2D" parent="."]
+position = Vector2(46.5, 0)
+texture = ExtResource("2_86cje")
+
+[node name="name" type="RichTextLabel" parent="second_page"]
+unique_name_in_owner = true
+offset_left = -14.5
+offset_top = -46.0
+offset_right = 997.5
+offset_bottom = 108.0
+scale = Vector2(0.08, 0.08)
+theme_override_fonts/normal_font = ExtResource("4_br22x")
+theme_override_font_sizes/normal_font_size = 128
+bbcode_enabled = true
+text = "[wave] [/wave]"
+
+[node name="type" type="RichTextLabel" parent="second_page"]
+unique_name_in_owner = true
+offset_left = -14.5
+offset_top = -35.0
+offset_right = 997.5
+offset_bottom = 119.0
+scale = Vector2(0.06, 0.06)
+theme_override_fonts/normal_font = ExtResource("4_br22x")
+theme_override_font_sizes/normal_font_size = 128
+bbcode_enabled = true
+text = "[wave][/wave]"
+
+[node name="desc" type="RichTextLabel" parent="second_page"]
+unique_name_in_owner = true
+offset_left = -34.5
+offset_top = -23.0
+offset_right = 977.5
+offset_bottom = 930.8462
+scale = Vector2(0.065, 0.065)
+theme_override_fonts/normal_font = ExtResource("4_br22x")
+theme_override_font_sizes/normal_font_size = 128
+bbcode_enabled = true
+text = "[wave][/wave]"
+
+[node name="indicator_base" type="Sprite2D" parent="second_page"]
+position = Vector2(-24.5, -32)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="second_page/indicator_base"]
+unique_name_in_owner = true
+
+[node name="indicator_eye" type="Sprite2D" parent="second_page/indicator_base"]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1.908, 2.018, 2.184, 1)
+rotation = 0.33443967
+texture = ExtResource("22_wcbuo")
+
+[node name="weapons" type="Node2D" parent="."]
+visible = false
+position = Vector2(-46.5, 0)
+
+[node name="pellet" type="Button" parent="weapons"]
+offset_left = -35.0
+offset_top = -42.0
+offset_right = -19.0
+offset_bottom = -26.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "pellet"
+
+[node name="base" type="Sprite2D" parent="weapons/pellet"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="weapons/pellet/base"]
+position = Vector2(1.1920929e-07, 5.9604645e-08)
+rotation = 0.54105204
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_aaopi")
+
+[node name="greatsword" type="Button" parent="weapons"]
+offset_left = -35.0
+offset_top = -23.0
+offset_right = -19.0
+offset_bottom = -7.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "greatsword"
+
+[node name="base" type="Sprite2D" parent="weapons/greatsword"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="weapons/greatsword/base"]
+position = Vector2(-1.25, 5.9604645e-08)
+rotation = 0.54105204
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_okcvh")
+
+[node name="bazooka" type="Button" parent="weapons"]
+offset_left = -35.0
+offset_top = -5.0
+offset_right = -19.0
+offset_bottom = 11.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "bazooka"
+
+[node name="base" type="Sprite2D" parent="weapons/bazooka"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="weapons/bazooka/base"]
+position = Vector2(-1.25, 5.9604645e-08)
+rotation = 0.54105204
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("6_x31r7")
+
+[node name="clutch" type="Button" parent="weapons"]
+offset_left = -16.0
+offset_top = -42.0
+offset_bottom = -26.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "clutch"
+
+[node name="base" type="Sprite2D" parent="weapons/clutch"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="weapons/clutch/base"]
+position = Vector2(-1.25, 5.9604645e-08)
+rotation = 0.54105204
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("7_yg7wy")
+
+[node name="bubble" type="Button" parent="weapons"]
+offset_left = -15.0
+offset_top = -22.0
+offset_right = 1.0
+offset_bottom = -6.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "bubble"
+
+[node name="base" type="Sprite2D" parent="weapons/bubble"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="weapons/bubble/base"]
+position = Vector2(-1.25, 5.9604645e-08)
+rotation = 0.54105204
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("8_q77wo")
+
+[node name="shock" type="Button" parent="weapons"]
+offset_left = 4.0
+offset_top = -42.0
+offset_right = 20.0
+offset_bottom = -26.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "shock"
+
+[node name="base" type="Sprite2D" parent="weapons/shock"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="weapons/shock/base"]
+position = Vector2(-1.25, 5.9604645e-08)
+rotation = 0.54105204
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("9_8re5e")
+
+[node name="trail" type="Button" parent="weapons"]
+offset_left = 4.0
+offset_top = -22.0
+offset_right = 20.0
+offset_bottom = -6.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "trail"
+
+[node name="base" type="Sprite2D" parent="weapons/trail"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="weapons/trail/base"]
+position = Vector2(1.2500002, -1.25)
+rotation = 0.54105204
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("10_ngj4f")
+
+[node name="enemys" type="Node2D" parent="."]
+position = Vector2(-46.5, 1)
+
+[node name="enemy" type="Button" parent="enemys"]
+offset_left = -35.0
+offset_top = -43.0
+offset_right = -19.0
+offset_bottom = -27.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "enemy"
+eye_item_name = "enemy_eye"
+
+[node name="base" type="Sprite2D" parent="enemys/enemy"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="base" type="Sprite2D" parent="enemys/enemy/base"]
+position = Vector2(1.2499999, 1.1920929e-06)
+rotation = 0.4943129
+texture = ExtResource("5_i3e3h")
+
+[node name="eyes" type="Sprite2D" parent="enemys/enemy/base/base"]
+modulate = Color(1.908, 2.018, 2.184, 1)
+position = Vector2(-7, 1)
+rotation = -0.02617994
+texture = ExtResource("6_ehggm")
+
+[node name="dizzy" type="Button" parent="enemys"]
+offset_left = -35.0
+offset_top = -25.0
+offset_right = -19.0
+offset_bottom = -9.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "dizzy"
+eye_item_name = "dizzy_eye"
+
+[node name="base" type="Sprite2D" parent="enemys/dizzy"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="base" type="Sprite2D" parent="enemys/dizzy/base"]
+position = Vector2(1.2499999, 1.1920929e-06)
+rotation = 0.4943129
+texture = ExtResource("13_4y5dx")
+
+[node name="eyes" type="Sprite2D" parent="enemys/dizzy/base/base"]
+modulate = Color(1.9078391, 2.0181825, 2.1836977, 1)
+position = Vector2(-7, 1)
+rotation = -0.02617994
+texture = ExtResource("14_y78ap")
+
+[node name="shot" type="Button" parent="enemys"]
+offset_left = -35.0
+offset_top = -6.0
+offset_right = -19.0
+offset_bottom = 10.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "shot"
+eye_item_name = "shot_eye"
+
+[node name="base" type="Sprite2D" parent="enemys/shot"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="base" type="Sprite2D" parent="enemys/shot/base"]
+position = Vector2(1.2499999, 1.1920929e-06)
+rotation = 0.4943129
+texture = ExtResource("15_xojet")
+
+[node name="eyes" type="Sprite2D" parent="enemys/shot/base/base"]
+modulate = Color(1.9078391, 2.0181825, 2.1836977, 1)
+position = Vector2(-7, 1)
+rotation = -0.02617994
+texture = ExtResource("16_wcbuo")
+
+[node name="sunny" type="Button" parent="enemys"]
+offset_left = -16.0
+offset_top = -43.0
+offset_bottom = -27.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "sunny"
+eye_item_name = "sunny_eye"
+
+[node name="base" type="Sprite2D" parent="enemys/sunny"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="base" type="Sprite2D" parent="enemys/sunny/base"]
+position = Vector2(1.2499999, 1.1920929e-06)
+rotation = 0.4943129
+texture = ExtResource("17_4bpyd")
+
+[node name="eyes" type="Sprite2D" parent="enemys/sunny/base/base"]
+modulate = Color(1.9078391, 2.0181825, 2.1836977, 1)
+position = Vector2(-7, 1)
+rotation = -0.02617994
+texture = ExtResource("18_7w8rc")
+
+[node name="ink" type="Button" parent="enemys"]
+offset_left = -16.0
+offset_top = -25.0
+offset_bottom = -9.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "ink"
+eye_item_name = "ink_eye"
+
+[node name="base" type="Sprite2D" parent="enemys/ink"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="base" type="Sprite2D" parent="enemys/ink/base"]
+position = Vector2(1.2499999, 1.1920929e-06)
+rotation = 0.4943129
+texture = ExtResource("19_2wdjk")
+
+[node name="eyes" type="Sprite2D" parent="enemys/ink/base/base"]
+modulate = Color(1.6372112, 1.6372112, 1.6372112, 1)
+position = Vector2(-7, 1)
+rotation = -0.02617994
+texture = ExtResource("20_br22x")
+
+[node name="bob" type="Button" parent="enemys"]
+offset_left = -16.0
+offset_top = -6.0
+offset_bottom = 10.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "bob"
+eye_item_name = "bob_eye"
+
+[node name="base" type="Sprite2D" parent="enemys/bob"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="base" type="Sprite2D" parent="enemys/bob/base"]
+position = Vector2(1.2499999, 1.1920929e-06)
+rotation = 0.4943129
+texture = ExtResource("21_xojet")
+
+[node name="eyes" type="Sprite2D" parent="enemys/bob/base/base"]
+modulate = Color(1.9078391, 2.0181825, 2.1836977, 1)
+position = Vector2(-7, 1)
+rotation = -0.02617994
+texture = ExtResource("22_wcbuo")
+
+[node name="vouchers" type="Node2D" parent="."]
+visible = false
+position = Vector2(-46.5, 0)
+
+[node name="likelyhood" type="Button" parent="vouchers"]
+offset_left = -35.0
+offset_top = -42.0
+offset_right = -19.0
+offset_bottom = -26.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "likelyhood"
+
+[node name="base" type="Sprite2D" parent="vouchers/likelyhood"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="vouchers/likelyhood/base"]
+position = Vector2(1.1920929e-07, 5.9604645e-08)
+rotation = 0.54105204
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("23_wcbuo")
+
+[node name="dopplegambler" type="Button" parent="vouchers"]
+offset_left = -16.0
+offset_top = -42.0
+offset_bottom = -26.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "dopplegambler"
+
+[node name="base" type="Sprite2D" parent="vouchers/dopplegambler"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="vouchers/dopplegambler/base"]
+position = Vector2(-1.25, 5.9604645e-08)
+rotation = 0.54105204
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("24_4bpyd")
+
+[node name="weapon" type="Button" parent="."]
+layout_mode = 0
+offset_left = -81.5
+offset_top = 24.0
+offset_right = -65.5
+offset_bottom = 40.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "fah"
+
+[node name="base" type="Sprite2D" parent="weapon"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="weapon/base"]
+position = Vector2(1.1920929e-07, 5.9604645e-08)
+rotation = 0.54105204
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_aaopi")
+
+[node name="enemy" type="Button" parent="."]
+layout_mode = 0
+offset_left = -61.5
+offset_top = 24.0
+offset_right = -45.5
+offset_bottom = 40.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "fah"
+
+[node name="base" type="Sprite2D" parent="enemy"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="base" type="Sprite2D" parent="enemy/base"]
+position = Vector2(1.2499999, 1.1920929e-06)
+rotation = 0.4943129
+texture = ExtResource("5_i3e3h")
+
+[node name="eyes" type="Sprite2D" parent="enemy/base/base"]
+modulate = Color(1.9078391, 2.0181825, 2.1836977, 1)
+position = Vector2(-7, 1)
+rotation = -0.02617994
+texture = ExtResource("6_ehggm")
+
+[node name="voucher" type="Button" parent="."]
+layout_mode = 0
+offset_left = -41.5
+offset_top = 24.0
+offset_right = -25.5
+offset_bottom = 40.0
+mouse_default_cursor_shape = 2
+flat = true
+script = ExtResource("2_s3qga")
+item_name = "fah"
+
+[node name="base" type="Sprite2D" parent="voucher"]
+position = Vector2(8, 8)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_okcvh")
+
+[node name="indicator" type="Sprite2D" parent="voucher/base"]
+position = Vector2(1.1920929e-07, 5.9604645e-08)
+rotation = 0.54105204
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("23_wcbuo")
+
+[connection signal="pressed" from="weapon" to="." method="_on_weapon_pressed"]
+[connection signal="pressed" from="enemy" to="." method="_on_enemy_pressed"]
+[connection signal="pressed" from="voucher" to="." method="_on_voucher_pressed"]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="luck_pool" format=3 uid="uid://bisw24lbxi802"]
+
+[ext_resource type="Script" uid="uid://b44l05ssplpxu" path="res://resource/enemy_spawn_luck_pool/luckpool.gd" id="1_sdfwc"]
+
+[resource]
+script = ExtResource("1_sdfwc")
+luckpool_dir = {
+"dizzy": 500,
+"enemy": 700,
+"shot": 200,
+"sunny": 300
+}
+metadata/_custom_type_script = "uid://b44l05ssplpxu"

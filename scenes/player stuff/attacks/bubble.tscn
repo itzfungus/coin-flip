@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://0j0oprxnc2ha"]
+
+[ext_resource type="Script" uid="uid://cn2stvwygttep" path="res://scripts/player stuff/attacks/bubble.gd" id="1_caslh"]
+[ext_resource type="Texture2D" uid="uid://cfn27kx2r0uar" path="res://assets/player/attacks/bubble.png" id="1_dnptr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_caslh"]
+radius = 14.0
+
+[node name="bubble" type="Area2D"]
+z_index = 4096
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("1_caslh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_dnptr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_caslh")
+debug_color = Color(0.5655683, 0.5170906, 0.5770197, 0.41960785)

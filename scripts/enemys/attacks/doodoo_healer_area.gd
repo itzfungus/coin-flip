@@ -21,4 +21,5 @@ func _on_lifetime_timeout() -> void:
 
 
 func _on_real_area_body_entered(body: Node2D) -> void:
-	body.take_damage(damage, 0)
+	if body.has_method("take_damage"):
+		body.take_damage(damage, 0)

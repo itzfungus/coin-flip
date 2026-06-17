@@ -1,15 +1,42 @@
-[gd_scene load_steps=5 format=3 uid="uid://y7wrgwkossmq"]
+[gd_scene load_steps=8 format=3 uid="uid://y7wrgwkossmq"]
 
 [ext_resource type="Script" uid="uid://d1aguedsqrjj7" path="res://scripts/worlds/main_menu.gd" id="1_p8ngq"]
 [ext_resource type="FontFile" uid="uid://cmkmggypagq56" path="res://assets/GUI/fonts/Pixer Regular 400.otf" id="2_wbiwk"]
-[ext_resource type="Texture2D" uid="uid://d11p7sfmncpe1" path="res://assets/GUI/button.png" id="3_sh8mt"]
 [ext_resource type="Script" uid="uid://phjcutp8cmfo" path="res://scripts/misc/button.gd" id="3_v0ctj"]
+[ext_resource type="Texture2D" uid="uid://bmm18neptdrl8" path="res://assets/GUI/blue_coin.png" id="5_jixok"]
+[ext_resource type="FontFile" uid="uid://d3p54snhwm7p5" path="res://assets/GUI/fonts/Kenney Blocks.ttf" id="6_oa4j6"]
+[ext_resource type="Texture2D" uid="uid://lwjynf31af2b" path="res://assets/GUI/icon.png" id="7_ugu2i"]
+[ext_resource type="Texture2D" uid="uid://dwvg3335olvhm" path="res://assets/GUI/slot_machine.png" id="8_4o5m6"]
 
 [node name="main_menu" type="Node2D"]
 script = ExtResource("1_p8ngq")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 zoom = Vector2(0.995, 0.995)
+
+[node name="inf_bg" type="Node2D" parent="."]
+
+[node name="color" type="ColorRect" parent="inf_bg"]
+z_index = -5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4942.448
+offset_top = -2900.0
+offset_right = 4907.448
+offset_bottom = 2924.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.35686275, 0.43137255, 0.88235295, 1)
+
+[node name="Parallax2D" type="Parallax2D" parent="inf_bg"]
+repeat_size = Vector2(128, 128)
+autoscroll = Vector2(10, 10)
+repeat_times = 25
+
+[node name="Sprite2D" type="Sprite2D" parent="inf_bg/Parallax2D"]
+z_index = -2
+texture = ExtResource("5_jixok")
 
 [node name="startcontainer" type="Control" parent="."]
 layout_mode = 3
@@ -28,10 +55,13 @@ size_flags_vertical = 3
 
 [node name="start" type="Button" parent="startcontainer"]
 layout_mode = 0
-offset_top = 13.0
-offset_right = 350.0
-offset_bottom = 137.0
+offset_left = 115.0
+offset_top = 58.0
+offset_right = 465.0
+offset_bottom = 182.0
 pivot_offset = Vector2(176.315, 73.425)
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 10
 theme_override_constants/h_separation = -1101
 theme_override_fonts/font = ExtResource("2_wbiwk")
 theme_override_font_sizes/font_size = 96
@@ -39,12 +69,6 @@ text = "start
 "
 flat = true
 script = ExtResource("3_v0ctj")
-
-[node name="Sprite2D" type="Sprite2D" parent="startcontainer/start"]
-z_index = -1
-position = Vector2(181.20107, 76.76242)
-scale = Vector2(7, 7)
-texture = ExtResource("3_sh8mt")
 
 [node name="tutorial" type="Control" parent="."]
 layout_mode = 3
@@ -59,53 +83,113 @@ size_flags_vertical = 3
 
 [node name="tutorial" type="Button" parent="tutorial"]
 layout_mode = 0
-offset_top = -1.0
-offset_right = 404.0
-offset_bottom = 156.0
+offset_left = -284.0
+offset_top = -10.0
+offset_right = 41.0
+offset_bottom = 114.0
+scale = Vector2(0.67, 0.67)
 pivot_offset = Vector2(202, 83.815)
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 10
 theme_override_constants/h_separation = -1101
 theme_override_fonts/font = ExtResource("2_wbiwk")
 theme_override_font_sizes/font_size = 96
 text = "Tutorial"
 flat = true
 script = ExtResource("3_v0ctj")
-
-[node name="Sprite2D" type="Sprite2D" parent="tutorial/tutorial"]
-z_index = -1
-position = Vector2(205, 93)
-scale = Vector2(7, 7)
-texture = ExtResource("3_sh8mt")
+large_size_x = 0.77
+large_size_y = 0.77
+base_size_x = 0.67
+base_size_y = 0.67
 
 [node name="exit" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -571.0
-offset_top = -88.0
-offset_right = -166.82599
-offset_bottom = 101.33899
+offset_left = -583.0
+offset_top = -93.0
+offset_right = -381.174
+offset_bottom = 36.33899
 pivot_offset = Vector2(193.235, 91.358)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="exit" type="Button" parent="exit"]
 layout_mode = 0
-offset_top = -1.0
-offset_right = 404.0
+offset_left = 30.999985
+offset_top = 32.0
+offset_right = 193.0
 offset_bottom = 156.0
+scale = Vector2(0.67, 0.67)
 pivot_offset = Vector2(202, 83.815)
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 10
 theme_override_constants/h_separation = -1101
 theme_override_fonts/font = ExtResource("2_wbiwk")
 theme_override_font_sizes/font_size = 96
 text = "Exit"
 flat = true
 script = ExtResource("3_v0ctj")
+large_size_x = 0.77
+large_size_y = 0.77
+base_size_x = 0.67
+base_size_y = 0.67
 
-[node name="Sprite2D" type="Sprite2D" parent="exit/exit"]
-z_index = -1
-position = Vector2(205, 93)
-scale = Vector2(7, 7)
-texture = ExtResource("3_sh8mt")
+[node name="options" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 152.0
+offset_top = -88.0
+offset_right = 556.174
+offset_bottom = 101.33899
+pivot_offset = Vector2(193.235, 91.358)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="options" type="Button" parent="options"]
+layout_mode = 0
+offset_left = -511.5
+offset_top = 135.11
+offset_right = -157.5
+offset_bottom = 259.11
+scale = Vector2(0.67, 0.67)
+pivot_offset = Vector2(202, 83.815)
+mouse_default_cursor_shape = 2
+theme_override_constants/outline_size = 10
+theme_override_constants/h_separation = -1101
+theme_override_fonts/font = ExtResource("2_wbiwk")
+theme_override_font_sizes/font_size = 96
+text = "settings"
+flat = true
+script = ExtResource("3_v0ctj")
+large_size_x = 0.77
+large_size_y = 0.77
+base_size_x = 0.67
+base_size_y = 0.67
+
+[node name="logo" type="Label" parent="."]
+z_index = 4096
+offset_left = -290.0
+offset_top = -296.0
+offset_right = 542.0
+offset_bottom = -104.0
+theme_override_fonts/font = ExtResource("6_oa4j6")
+theme_override_font_sizes/font_size = 128
+text = "C    IN FLIP"
+
+[node name="Sprite2D" type="Sprite2D" parent="logo"]
+z_index = -590
+position = Vector2(146, 105)
+rotation = 2.5042427
+scale = Vector2(8.08, 8.08)
+texture = ExtResource("7_ugu2i")
+
+[node name="SlotMachine" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(-219, 73)
+scale = Vector2(15, 15)
+texture = ExtResource("8_4o5m6")
 
 [connection signal="button_down" from="startcontainer/start" to="." method="_on_start_button_down"]
 [connection signal="button_down" from="tutorial/tutorial" to="." method="_on_tutorial_button_down"]
 [connection signal="pressed" from="exit/exit" to="." method="_on_exit_pressed"]
+[connection signal="button_down" from="options/options" to="." method="_on_options_button_down"]

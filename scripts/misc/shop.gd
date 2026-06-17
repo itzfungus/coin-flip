@@ -51,6 +51,7 @@ func randomize_whole_option(option: String) -> void:
 func _ready() -> void:
 	randomize_whole_option("one")
 	randomize_whole_option("two")
+	
 	button_update()
 	
 
@@ -97,11 +98,11 @@ func _on_dice_pressed() -> void:
 
 func _on_shop_option_1_pressed() -> void:
 	if Scores.gambs >= PlayerProperties.rarity_price_dir[PlayerProperties.rarity_dir[option_one]]:
-		if option_one_type == "weapon":
+		if option_one_type == "weapon" and option_one not in PlayerProperties.voucher_list:
 			if PlayerProperties.attack_dir["primary"] != option_one and PlayerProperties.attack_dir["secondary"] != option_one and PlayerProperties.attack_dir["mobility"] != option_one:
 				player.set_weapon(PlayerProperties.weapon_properties_dir[option_one], option_one)
 				PlayerProperties.attack_dir[PlayerProperties.weapon_properties_dir[option_one]] = option_one 
-		if option_one_type == "voucher":
+		if option_one_type == "voucher" and option_one not in PlayerProperties.weapon_list:
 			if PlayerProperties.voucher_dir[1] == "":
 				PlayerProperties.voucher_dir[1] = option_one
 			elif PlayerProperties.voucher_dir[2] == "":
@@ -115,11 +116,11 @@ func _on_shop_option_1_pressed() -> void:
 
 func _on_shop_option_2_pressed() -> void:
 	if Scores.gambs >= PlayerProperties.rarity_price_dir[PlayerProperties.rarity_dir[option_two]]:
-		if option_two_type == "weapon":
+		if option_two_type == "weapon" and option_two not in PlayerProperties.voucher_list:
 			if PlayerProperties.attack_dir["primary"] != option_two and PlayerProperties.attack_dir["secondary"] != option_two and PlayerProperties.attack_dir["mobility"] != option_two:
 				player.set_weapon(PlayerProperties.weapon_properties_dir[option_two], option_two)
 				PlayerProperties.attack_dir[PlayerProperties.weapon_properties_dir[option_two]] = option_two
-		if option_two_type == "voucher":
+		if option_two_type == "voucher" and option_two not in PlayerProperties.weapon_list:
 			if PlayerProperties.voucher_dir[1] == "":
 				PlayerProperties.voucher_dir[1] = option_two
 			elif PlayerProperties.voucher_dir[2] == "":

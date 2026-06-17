@@ -10,6 +10,7 @@ size = Vector2(18.46154, 18.46154)
 radius = 38.5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_plcyx"]
+radius = 12.3076935
 
 [sub_resource type="Curve" id="Curve_8g335"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]

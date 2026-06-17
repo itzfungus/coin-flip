@@ -1,0 +1,75 @@
+[gd_scene load_steps=8 format=4 uid="uid://bww1ihtguq1mf"]
+
+[ext_resource type="Script" uid="uid://dq128qp2psqfm" path="res://scripts/worlds/chess_board_world.gd" id="1_2odc3"]
+[ext_resource type="Texture2D" uid="uid://drkh5krpp0tb8" path="res://assets/tileset/normal.png" id="1_ophvr"]
+[ext_resource type="PackedScene" uid="uid://drt3gwi1dm75s" path="res://scenes/player stuff/player.tscn" id="2_2fxv8"]
+[ext_resource type="PackedScene" uid="uid://ckwptana58h2b" path="res://scenes/misc/gui.tscn" id="2_2odc3"]
+
+[sub_resource type="Curve2D" id="Curve2D_2125p"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -158.76288, -103.78006, 0, 0, 0, 0, 0, -104, 0, 0, 0, 0, 165, -104, 0, 0, 0, 0, 164.94844, 101.03092, 0, 0, 0, 0, -159, 101)
+}
+point_count = 5
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2fxv8"]
+texture = ExtResource("1_ophvr")
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_2ih1v"]
+physics_layer_0/collision_layer = 253
+physics_layer_0/collision_mask = 255
+sources/0 = SubResource("TileSetAtlasSource_2fxv8")
+
+[node name="chess_board_world" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_2odc3")
+
+[node name="gui" parent="." instance=ExtResource("2_2odc3")]
+
+[node name="player" parent="." instance=ExtResource("2_2fxv8")]
+z_index = 4095
+platform_floor_layers = 0
+
+[node name="Camera2D" type="Camera2D" parent="player"]
+zoom = Vector2(3.33, 3.33)
+limit_left = -3825
+limit_top = -2281
+limit_right = 4473
+limit_bottom = 2591
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+editor_draw_limits = true
+
+[node name="Path2D" type="Path2D" parent="player/Camera2D"]
+position = Vector2(1, 0)
+scale = Vector2(2.225, 2.225)
+curve = SubResource("Curve2D_2125p")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="player/Camera2D/Path2D"]
+unique_name_in_owner = true
+position = Vector2(-158.76288, -103.78006)
+rotation = -0.0013853367
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 7.7
+autostart = true
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+repeat_size = Vector2(243, 163)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D"]
+z_index = -67
+texture_repeat = 3
+scale = Vector2(5.095, 5.095)
+tile_map_data = PackedByteArray("AAD+/yzfAAAAAAAAAAD//yzfAAAAAAAAAAD//y3fAAAAAAAAAAAAAC3fAAAAAAAAAAABACzfAAAAAAAAAAAAACzfAAAAAAAAAAABAC3fAAAAAAAAAAABAC7fAAAAAAAAAAAAAC7fAAAAAAAAAAD//y7fAAAAAAAAAAD+/y7fAAAAAAAAAAD+/y3fAAAAAAAAAAD9/yzfAAAAAAAAAAD9/y3fAAAAAAAAAAD9/y7fAAAAAAAAAAACAC7fAAAAAAAAAAACAC3fAAAAAAAAAAACACzfAAAAAAAAAAACACvfAAAAAAAAAAABACvfAAAAAAAAAAAAACvfAAAAAAAAAAD+/yvfAAAAAAAAAAD9/yvfAAAAAAAAAAD//yvfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_2ih1v")
+
+[connection signal="pressed" from="gui/exit_option/exit_button" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="gui/settings_option/settings_button" to="." method="_on_settings_button_pressed"]
+[connection signal="health_depleted" from="player" to="." method="_on_player_health_depleted"]
+[connection signal="restart_game" from="player" to="." method="_on_player_restart_game"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="gui"]

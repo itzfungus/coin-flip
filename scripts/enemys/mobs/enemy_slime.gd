@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @export var enemy_slime_max_health := 3.0
+@export var type := "enemy"
 
 @onready var enemy_slime_health := enemy_slime_max_health
 @onready var player: CharacterBody2D = $"../player"
@@ -16,7 +17,6 @@ extends CharacterBody2D
 
 var firerate_timeout := false
 var stun := false
-var type := "enemy"
 
 func sprite_change() -> void:
 	if type == "enemy":
@@ -36,24 +36,28 @@ func _ready() -> void:
 	sprite_change()
 	Scores.enemys_alive += 1
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if velocity < Vector2(0.5, 0.5):
 		movement_player.play("idle")
 	else :
 		movement_player.play("moving")
+	
+	if enemy_slime_health > enemy_slime_max_health:
+		enemy_slime_health = enemy_slime_max_health
+	
 
 func attack() -> void:
 	if type == "enemy":
 		pellet_shooter.look_at(player.global_position)
 		pellet_shooter.shoot_as_enemy("enemy")
-		if PlayerProperties.voucher_dir[1] == "likelyhood" or PlayerProperties.voucher_dir[2] == "likelyhood" or PlayerProperties.voucher_dir[3] == "likelyhood":
+		if PlayerProperties.any_voucher_is("likelyhood"):
 			if Stats.coin_status <= -1:
 				pellet_shooter.global_rotation_degrees += 180
 				pellet_shooter.shoot_as_enemy("enemy")
 	elif type == "dizzy":
 		if PlayerProperties.pellet_type == "dizzy":
 			if Stats.coin_status < 0:
-				if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+				if PlayerProperties.any_voucher_is("dopplegambler"):
 					pellet_shooter.look_at(player.global_position)
 					pellet_shooter.shoot_as_enemy("dizzy")
 					
@@ -68,7 +72,7 @@ func attack() -> void:
 	elif type == "sunny":
 		if PlayerProperties.pellet_type == "sunny":
 			if Stats.coin_status < 0:
-				if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+				if PlayerProperties.any_voucher_is("dopplegambler"):
 					pellet_shooter.look_at(player.global_position)
 					pellet_shooter.shoot_as_enemy("sunny")
 		else:
@@ -77,7 +81,7 @@ func attack() -> void:
 			pellet_shooter.shoot_as_enemy("sunny")
 	elif type == "shot":
 		if PlayerProperties.pellet_type == "shot":
-			if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+			if PlayerProperties.any_voucher_is("dopplegambler"):
 				if Stats.coin_status < 0:
 					pellet_shooter.look_at(player.global_position)
 					pellet_shooter.shoot_as_enemy("shot")
@@ -124,7 +128,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func take_damage(damage: float, knockback: float) -> void:
-	if damage > 0.0:
+	if not damage <= 0.0:
 		if type == "enemy":
 			onhit_particle.color = Color(0.76, 0.35, 0.35)
 		elif type == "dizzy":
@@ -136,19 +140,15 @@ func take_damage(damage: float, knockback: float) -> void:
 		
 		onhit_particle.emitting = true
 		animation_player.play("hurt")
-	
-	PlayerProperties.pellet_type = "enemy"
-	
-	if knockback > 0:
-		stun = true
-		stuntimer.start()
-		velocity = -velocity * knockback
-	
-	
-	if damage > 0:
-		enemy_slime_health -= damage
-	
-	Scores.damage_dealt += damage
+		
+		PlayerProperties.pellet_type = "enemy"
+		
+		if knockback > 0:
+			stun = true
+			stuntimer.start()
+			velocity = -velocity * knockback
+		
+		
 	
 	if enemy_slime_health <= 0:
 		Scores.enemys_alive -= 1
@@ -164,7 +164,10 @@ func take_damage(damage: float, knockback: float) -> void:
 	elif damage < 0 and enemy_slime_health < enemy_slime_max_health:
 		enemy_slime_health -= damage
 		healing_paricle.emitting = true
-
+	enemy_slime_health -= damage
+	
+	Scores.damage_dealt += damage
+	
 
 func _on_area_right_body_entered(_body: Node2D) -> void:
 	eyes.position.x = 7.0
@@ -185,3 +188,7 @@ func _on_timerfirerate_timeout() -> void:
 
 func _on_stuntimer_timeout() -> void:
 	stun = false
+
+
+func _on_aoe_hitbox_area_entered(area: Area2D) -> void:
+	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)

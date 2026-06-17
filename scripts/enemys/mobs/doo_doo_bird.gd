@@ -44,9 +44,12 @@ func _process(_delta: float) -> void:
 		movement_player.play("idle")
 	else :
 		movement_player.play("moving")
-		
 	
-	if PlayerProperties.voucher_dir[1] == "dopplegambler" or PlayerProperties.voucher_dir[2] == "dopplegambler" or PlayerProperties.voucher_dir[3] == "dopplegambler":
+	if enemy_slime_health > enemy_slime_max_health:
+		enemy_slime_health = enemy_slime_max_health
+	
+	
+	if PlayerProperties.any_voucher_is("dopplegambler"):
 		if Stats.coin_status < 0:
 			if PlayerProperties.pellet_type == "doodoo":
 				if pellet_timeout:
@@ -57,22 +60,18 @@ func _process(_delta: float) -> void:
 	
 
 func take_damage(damage: float, knockback: float) -> void:
-	if not damage > 0.0:
+	if not damage <= 0.0:
 		onhit_particle.emitting = true
 		i_animation_player.play("hurt")
-	
-	PlayerProperties.pellet_type = "enemy"
-	
-	if knockback > 0:
-		stun = true
-		stuntimer.start()
-		velocity = -velocity * knockback
-	
-	
-	if damage > 0:
-		enemy_slime_health -= damage
-	
-	Scores.damage_dealt += damage
+		
+		PlayerProperties.pellet_type = "enemy"
+		
+		if knockback > 0:
+			stun = true
+			stuntimer.start()
+			velocity = -velocity * knockback
+		
+		
 	
 	if enemy_slime_health <= 0:
 		Scores.enemys_alive -= 1
@@ -87,6 +86,10 @@ func take_damage(damage: float, knockback: float) -> void:
 	elif damage < 0 and enemy_slime_health < enemy_slime_max_health:
 		enemy_slime_health -= damage
 		healing_paricle.emitting = true
+	
+	enemy_slime_health -= damage
+	
+	Scores.damage_dealt += damage
 
 
 func _on_area_right_body_entered(_body: Node2D) -> void:
@@ -118,3 +121,7 @@ func _on_healer_timer_timeout() -> void:
 
 func _on_pellet_firerate_timeout() -> void:
 	pellet_timeout = true
+	
+
+func _on_aoe_hitbox_area_entered(area: Area2D) -> void:
+	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)
