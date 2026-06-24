@@ -27,3 +27,7 @@ func _on_area_left_body_entered(_body: Node2D) -> void:
 
 func _on_player_restart_game() -> void:
 	queue_free()
+
+func _on_aoe_hitbox_area_entered(area: Area2D) -> void:
+	Stats.coin_status = 0
+	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)

@@ -231,6 +231,9 @@ _data = {
 _data = [Vector2(0.05952382, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7191011), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6n6cw"]
+size = Vector2(8, 12)
+
 [node name="dummy" type="CharacterBody2D" unique_id=378918451]
 z_index = 2
 collision_layer = 6
@@ -316,5 +319,15 @@ damping_max = 1.053
 scale_amount_curve = SubResource("Curve_gx1eq")
 color = Color(0.7564044, 0.7564044, 0.7564044, 1)
 
+[node name="aoe_hitbox" type="Area2D" parent="." unique_id=1897670055]
+visible = false
+collision_layer = 0
+collision_mask = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="aoe_hitbox" unique_id=27707202]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_6n6cw")
+
 [connection signal="body_entered" from="AreaRight" to="." method="_on_area_right_body_entered"]
 [connection signal="body_entered" from="AreaLeft" to="." method="_on_area_left_body_entered"]
+[connection signal="area_entered" from="aoe_hitbox" to="." method="_on_aoe_hitbox_area_entered"]

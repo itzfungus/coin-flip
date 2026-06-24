@@ -134,6 +134,7 @@ func take_damage(damage, knockback):
 	
 	
 	if enemy_ink_health <= 0:
+		Scores.bishop_kills += 1
 		Scores.enemys_alive -= 1
 		Scores.points += 35
 		Scores.enemys_killed += 1
@@ -181,3 +182,10 @@ func _on_ink_trail_scannner_area_entered(_area: Area2D) -> void:
 
 func _on_directionchange_timeout() -> void:
 	config_direction()
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	body.take_damage(0.5, 1.0)
+
+func _on_aoe_hitbox_area_entered(area: Area2D) -> void:
+	Stats.coin_status = 0
+	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)

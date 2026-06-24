@@ -1,0 +1,126 @@
+[gd_scene format=4 uid="uid://ccpmqt6du56hn"]
+
+[ext_resource type="Script" uid="uid://dq128qp2psqfm" path="res://scripts/worlds/chess_board_world.gd" id="1_hev7o"]
+[ext_resource type="Resource" uid="uid://dgksjk8j2puwp" path="res://resource/enemy_spawn_luck_pool/startup.tres" id="2_aw5tt"]
+[ext_resource type="Resource" uid="uid://skjwm1g0o6af" path="res://resource/enemy_spawn_luck_pool/poststartup.tres" id="3_52qy6"]
+[ext_resource type="Resource" uid="uid://bisw24lbxi802" path="res://resource/enemy_spawn_luck_pool/slimeonly.tres" id="4_hjlrm"]
+[ext_resource type="Resource" uid="uid://cn423s8c84t6y" path="res://resource/enemy_spawn_luck_pool/postslime.tres" id="5_rtj11"]
+[ext_resource type="Resource" uid="uid://0p51cadnxprq" path="res://resource/enemy_spawn_luck_pool/chesspieces.tres" id="6_0drmb"]
+[ext_resource type="Resource" uid="uid://dxmxogsk0ljd6" path="res://resource/enemy_spawn_luck_pool/postchesspieces.tres" id="7_3vcwl"]
+[ext_resource type="Resource" uid="uid://b0k4n5s4kkp3s" path="res://resource/enemy_spawn_luck_pool/chessonly.tres" id="8_vi8ci"]
+[ext_resource type="PackedScene" uid="uid://ckwptana58h2b" path="res://scenes/misc/gui.tscn" id="9_csf36"]
+[ext_resource type="PackedScene" uid="uid://cuambavkg8pg5" path="res://scenes/misc/bestiary.tscn" id="10_4jerm"]
+[ext_resource type="PackedScene" uid="uid://drt3gwi1dm75s" path="res://scenes/player stuff/player.tscn" id="11_yblga"]
+[ext_resource type="Texture2D" uid="uid://drkh5krpp0tb8" path="res://assets/tileset/normal.png" id="12_fchk5"]
+[ext_resource type="Texture2D" uid="uid://dafemobbwtkw2" path="res://assets/tileset/grass.png" id="13_aw5tt"]
+[ext_resource type="Script" uid="uid://ccoe5f57a1qwk" path="res://scripts/misc/bosses.gd" id="13_pxqdj"]
+[ext_resource type="PackedScene" uid="uid://dqd7wh0owi4us" path="res://scenes/enemys/mobs/flowers/flower_guy.tscn" id="15_52qy6"]
+
+[sub_resource type="Curve2D" id="Curve2D_2125p"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -158.76288, -103.78006, 0, 0, 0, 0, 0, -104, 0, 0, 0, 0, 165, -104, 0, 0, 0, 0, 164.94844, 101.03092, 0, 0, 0, 0, -159, 101)
+}
+point_count = 5
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_aw5tt"]
+texture = ExtResource("12_fchk5")
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_52qy6"]
+texture = ExtResource("13_aw5tt")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_hjlrm"]
+physics_layer_0/collision_layer = 253
+physics_layer_0/collision_mask = 255
+sources/0 = SubResource("TileSetAtlasSource_aw5tt")
+sources/1 = SubResource("TileSetAtlasSource_52qy6")
+
+[node name="backyard_world" type="Node2D" unique_id=370065082]
+y_sort_enabled = true
+script = ExtResource("1_hev7o")
+startup = ExtResource("2_aw5tt")
+poststartup = ExtResource("3_52qy6")
+slimeonly = ExtResource("4_hjlrm")
+postslime = ExtResource("5_rtj11")
+chesspieces = ExtResource("6_0drmb")
+postchesspieces = ExtResource("7_3vcwl")
+onlychess = ExtResource("8_vi8ci")
+
+[node name="gui" parent="." unique_id=1938537687 instance=ExtResource("9_csf36")]
+
+[node name="bestiary" type="CanvasLayer" parent="." unique_id=2143075708]
+layer = 2
+
+[node name="bestiary" parent="bestiary" unique_id=1317608404 instance=ExtResource("10_4jerm")]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="player" parent="." unique_id=770603958 instance=ExtResource("11_yblga")]
+z_index = 4095
+platform_floor_layers = 0
+
+[node name="Camera2D" type="Camera2D" parent="player" unique_id=99897498]
+zoom = Vector2(3.33, 3.33)
+limit_enabled = false
+position_smoothing_enabled = true
+rotation_smoothing_enabled = true
+editor_draw_limits = true
+
+[node name="Path2D" type="Path2D" parent="player/Camera2D" unique_id=356897284]
+position = Vector2(1, 0)
+scale = Vector2(2.225, 2.225)
+curve = SubResource("Curve2D_2125p")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="player/Camera2D/Path2D" unique_id=2054784565]
+unique_name_in_owner = true
+position = Vector2(-158.76288, -103.78006)
+rotation = -0.0013853367
+
+[node name="Timer" type="Timer" parent="." unique_id=572699472]
+wait_time = 5.0
+autostart = true
+
+[node name="bosses" type="Node2D" parent="." unique_id=1580333796]
+script = ExtResource("13_pxqdj")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1807408928]
+repeat_size = Vector2(243, 163)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="Parallax2D" unique_id=649932851]
+z_index = -67
+texture_repeat = 3
+scale = Vector2(5.095, 5.095)
+tile_map_data = PackedByteArray("AAD+/yzfAQAAAAAAAAD//yzfAQAAAAAAAAD//y3fAQAAAAAAAAAAAC3fAQAAAAAAAAABACzfAQAAAAAAAAAAACzfAQAAAAAAAAABAC3fAQAAAAAAAAABAC7fAQAAAAAAAAAAAC7fAQAAAAAAAAD//y7fAQAAAAAAAAD+/y7fAQAAAAAAAAD+/y3fAQAAAAAAAAD9/yzfAQAAAAAAAAD9/y3fAQAAAAAAAAD9/y7fAQAAAAAAAAACAC7fAQAAAAAAAAACAC3fAQAAAAAAAAACACzfAQAAAAAAAAACACvfAQAAAAAAAAABACvfAQAAAAAAAAAAACvfAQAAAAAAAAD+/yvfAQAAAAAAAAD9/yvfAQAAAAAAAAD//yvfAQAAAAAAAAAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAAUAAQAAAAAAAAAAAAYAAQAAAAAAAAAAAAcAAQAAAAAAAAABAAAAAQAAAAAAAAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAABAAUAAQAAAAAAAAABAAYAAQAAAAAAAAABAAcAAQAAAAAAAAACAAAAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAACAAUAAQAAAAAAAAACAAYAAQAAAAAAAAACAAcAAQAAAAAAAAADAAAAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAADAAUAAQAAAAAAAAADAAYAAQAAAAAAAAADAAcAAQAAAAAAAAAEAAAAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAYAAQAAAAAAAAAEAAcAAQAAAAAAAAAFAAAAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAAFAAUAAQAAAAAAAAAFAAYAAQAAAAAAAAAFAAcAAQAAAAAAAAAGAAAAAQAAAAAAAAAGAAEAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAAQAAQAAAAAAAAAGAAUAAQAAAAAAAAAGAAYAAQAAAAAAAAAGAAcAAQAAAAAAAAAHAAAAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAMAAQAAAAAAAAAHAAQAAQAAAAAAAAAHAAUAAQAAAAAAAAAHAAYAAQAAAAAAAAAHAAcAAQAAAAAAAAAIAAAAAQAAAAAAAAAIAAEAAQAAAAAAAAAIAAIAAQAAAAAAAAAIAAMAAQAAAAAAAAAIAAQAAQAAAAAAAAAIAAUAAQAAAAAAAAAIAAYAAQAAAAAAAAAIAAcAAQAAAAAAAAAJAAAAAQAAAAAAAAAJAAEAAQAAAAAAAAAJAAIAAQAAAAAAAAAJAAMAAQAAAAAAAAAJAAQAAQAAAAAAAAAJAAUAAQAAAAAAAAAJAAYAAQAAAAAAAAAJAAcAAQAAAAAAAAAKAAAAAQAAAAAAAAAKAAEAAQAAAAAAAAAKAAIAAQAAAAAAAAAKAAMAAQAAAAAAAAAKAAQAAQAAAAAAAAAKAAUAAQAAAAAAAAAKAAYAAQAAAAAAAAAKAAcAAQAAAAAAAAALAAAAAQAAAAAAAAALAAEAAQAAAAAAAAALAAIAAQAAAAAAAAALAAMAAQAAAAAAAAALAAQAAQAAAAAAAAALAAUAAQAAAAAAAAALAAYAAQAAAAAAAAALAAcAAQAAAAAAAAAMAAAAAQAAAAAAAAAMAAEAAQAAAAAAAAAMAAIAAQAAAAAAAAAMAAMAAQAAAAAAAAAMAAQAAQAAAAAAAAAMAAUAAQAAAAAAAAAMAAYAAQAAAAAAAAAMAAcAAQAAAAAAAAANAAAAAQAAAAAAAAANAAEAAQAAAAAAAAANAAIAAQAAAAAAAAANAAMAAQAAAAAAAAANAAQAAQAAAAAAAAANAAUAAQAAAAAAAAANAAYAAQAAAAAAAAANAAcAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_hjlrm")
+
+[node name="flower_guy" parent="." unique_id=1594510880 instance=ExtResource("15_52qy6")]
+position = Vector2(56, 25)
+
+[connection signal="pressed" from="gui/exit_option/exit_button" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="gui/settings_option/settings_button" to="." method="_on_settings_button_pressed"]
+[connection signal="health_depleted" from="player" to="." method="_on_player_health_depleted"]
+[connection signal="restart_game" from="player" to="." method="_on_player_restart_game"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="gui"]

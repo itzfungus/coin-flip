@@ -1,8 +1,8 @@
-[gd_scene format=3 uid="uid://bgj0o1hfggs74"]
+[gd_scene format=3 uid="uid://cjlq5ilklnv4p"]
 
-[ext_resource type="Texture2D" uid="uid://dfmestd2liqg7" path="res://assets/enemys/slime/base.png" id="1_ahn03"]
+[ext_resource type="Texture2D" uid="uid://dfmestd2liqg7" path="res://assets/enemys/slimes/slime/base.png" id="1_ahn03"]
 [ext_resource type="Script" uid="uid://bv6enxujjwthw" path="res://scripts/enemys/mobs/enemy_slime.gd" id="1_ga7fn"]
-[ext_resource type="Texture2D" uid="uid://bss5umhnbmujv" path="res://assets/enemys/slime/eyes.png" id="2_ga7fn"]
+[ext_resource type="Texture2D" uid="uid://bss5umhnbmujv" path="res://assets/enemys/slimes/slime/eyes.png" id="2_ga7fn"]
 [ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="4_lxbt8"]
 [ext_resource type="Texture2D" uid="uid://bqjlvxt1jd0ux" path="res://assets/misc/damage_effect.png" id="5_br32m"]
 [ext_resource type="Texture2D" uid="uid://cjxlmkv8arjmu" path="res://assets/misc/healing_effect.png" id="5_jaq1w"]

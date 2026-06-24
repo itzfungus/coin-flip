@@ -1,4 +1,5 @@
 extends Node2D
+class_name world
 
 @export var rarities : Dictionary
 
@@ -8,10 +9,12 @@ extends Node2D
 @export var postslime : Resource
 @export var chesspieces : Resource
 @export var postchesspieces : Resource
+@export var onlychess : Resource
 
 var player_alive := true
 var new_mob : Node
 var new_miniboss : Node
+var new_boss : Node
 var required_shop_kills := 16
 var required_bob_kills := 20
 var show_pause_ui := true
@@ -33,16 +36,19 @@ var pause_override := false
 @onready var settings_option: VBoxContainer = $gui/settings_option
 @onready var tip_text: VBoxContainer = $gui/tip_text
 @onready var bestiary: Control = %bestiary
+@onready var spawn_timer: Timer = $Timer
+@onready var bosses: Node2D = $bosses
 
-const ENEMY := preload("res://scenes/enemys/mobs/enemy_slime.tscn")
-const INK := preload("res://scenes/enemys/mobs/enemy_ink.tscn")
-const BOB := preload("res://scenes/enemys/minibosses/bob.tscn")
-const DOODOO := preload("res://scenes/enemys/mobs/doo_doo_bird.tscn")
+const ENEMY := preload("uid://bgj0o1hfggs74")
+const INK := preload("uid://ddq04nr3swfkg")
+const BOB := preload("uid://cup86bsd7xjx4")
+const DOODOO := preload("uid://djkwp4gyww336")
 const BISHOP = preload("uid://dur60drgtqoo3")
 const ROOK = preload("uid://1lhsgflwkiw2")
 const KNIGHT = preload("uid://bjoffxfud6fob")
+const BISHOP_BRO = preload("uid://bx5g451utciml")
 
-
+var required_bishop_kills := 10
 var new_shop := preload("res://scenes/misc/shop.tscn").instantiate()
 var rng = RandomNumberGenerator.new()
 
@@ -114,6 +120,24 @@ func spawn_miniboss(type: String):
 	path_follow_2d.progress_ratio = randf()
 	new_miniboss.global_position = path_follow_2d.global_position
 	add_child(new_miniboss)
+
+func spawn_boss(type: String):
+	if type == "BISHOP_BROS":
+		new_boss = BISHOP_BRO.instantiate()
+		
+	
+	
+	path_follow_2d.progress_ratio = randf()
+	new_boss.global_position = path_follow_2d.global_position
+	bosses.add_child(new_boss)
+	
+	if type == "BISHOP_BROS":
+		new_boss = BISHOP_BRO.instantiate()
+		new_boss.is_dark = true
+		path_follow_2d.progress_ratio = randf()
+		new_boss.global_position = path_follow_2d.global_position
+		bosses.add_child(new_boss)
+	
 
 func _ready() -> void:
 	rarities = startup.luckpool_dir
@@ -190,9 +214,14 @@ func update_coin_text() -> void:
 	
 
 func switch_resources() -> void:
+	if bosses.get_child_count() > 0:
+		if bosses.get_child(0).boss_name == "bb":
+			rarities = onlychess.luckpool_dir
+			spawn_timer.wait_time = 7.7
+			return
 	if Scores.real_kills >= 8:
 		rarities = poststartup.luckpool_dir
-	elif Scores.real_kills >= 15:
+	elif Scores.real_kills >= 16:
 		rarities = slimeonly.luckpool_dir
 	elif Scores.real_kills >= 27:
 		rarities = postslime.luckpool_dir
@@ -201,7 +230,7 @@ func switch_resources() -> void:
 	elif Scores.real_kills >= 48:
 		rarities = postchesspieces.luckpool_dir
 	
-	
+	spawn_timer.wait_time = 5.0
 
 func _process(_delta: float) -> void:
 	switch_resources()
@@ -213,6 +242,10 @@ func _process(_delta: float) -> void:
 		required_bob_kills += 15
 		spawn_miniboss("BOB")
 		
+	
+	if Scores.bishop_kills >= required_bishop_kills:
+		required_bishop_kills += 999
+		spawn_boss("BISHOP_BROS")
 	
 	if Scores.real_kills >= required_shop_kills:
 		required_shop_kills += required_shop_kills

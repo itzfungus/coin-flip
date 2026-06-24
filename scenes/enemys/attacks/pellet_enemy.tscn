@@ -1,7 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://uwt44vhos5wr"]
+[gd_scene format=3 uid="uid://uwt44vhos5wr"]
 
 [ext_resource type="Script" uid="uid://dmoojxvtxeaw2" path="res://scripts/enemys/attacks/pellet_enemy.gd" id="1_6fq7y"]
-[ext_resource type="Texture2D" uid="uid://bppv2ohp7og78" path="res://assets/enemys/slime/attack.png" id="2_gqm1a"]
+[ext_resource type="Texture2D" uid="uid://bppv2ohp7og78" path="res://assets/enemys/slimes/slime/attack.png" id="2_gqm1a"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_il6rx"]
 radius = 8.0
@@ -9,7 +9,7 @@ radius = 8.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6fq7y"]
 size = Vector2(15.384617, 15.384617)
 
-[node name="pellet_enemy" type="Area2D"]
+[node name="pellet_enemy" type="Area2D" unique_id=1410201567]
 top_level = true
 z_index = 1
 scale = Vector2(0.65, 0.65)
@@ -17,18 +17,18 @@ collision_layer = 8
 collision_mask = 8
 script = ExtResource("1_6fq7y")
 
-[node name="sprite" type="Sprite2D" parent="."]
+[node name="sprite" type="Sprite2D" parent="." unique_id=120345583]
 texture = ExtResource("2_gqm1a")
 
-[node name="hitbox" type="CollisionShape2D" parent="."]
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=1066044245]
 shape = SubResource("CircleShape2D_il6rx")
 debug_color = Color(0.8576736, 0.29065415, 0.5705274, 0.41960785)
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1914765835]
 collision_layer = 0
 collision_mask = 16
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1560048764]
 position = Vector2(-1.8339892e-07, 0)
 shape = SubResource("RectangleShape2D_6fq7y")
 

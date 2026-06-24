@@ -11,6 +11,9 @@
 [ext_resource type="Resource" uid="uid://cn423s8c84t6y" path="res://resource/enemy_spawn_luck_pool/postslime.tres" id="5_k61o4"]
 [ext_resource type="Resource" uid="uid://0p51cadnxprq" path="res://resource/enemy_spawn_luck_pool/chesspieces.tres" id="6_rev1v"]
 [ext_resource type="Resource" uid="uid://dxmxogsk0ljd6" path="res://resource/enemy_spawn_luck_pool/postchesspieces.tres" id="7_jblkq"]
+[ext_resource type="Resource" uid="uid://b0k4n5s4kkp3s" path="res://resource/enemy_spawn_luck_pool/chessonly.tres" id="8_k61o4"]
+[ext_resource type="Script" uid="uid://ccoe5f57a1qwk" path="res://scripts/misc/bosses.gd" id="13_k61o4"]
+[ext_resource type="Texture2D" uid="uid://dafemobbwtkw2" path="res://assets/tileset/grass.png" id="13_rev1v"]
 
 [sub_resource type="Curve2D" id="Curve2D_2125p"]
 _data = {
@@ -18,16 +21,29 @@ _data = {
 }
 point_count = 5
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2fxv8"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jblkq"]
 texture = ExtResource("1_ophvr")
 0:0/0 = 0
 1:0/0 = 0
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_oqetf"]
+texture = ExtResource("13_rev1v")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_2ih1v"]
 physics_layer_0/collision_layer = 253
 physics_layer_0/collision_mask = 255
-sources/0 = SubResource("TileSetAtlasSource_2fxv8")
+sources/0 = SubResource("TileSetAtlasSource_jblkq")
+sources/1 = SubResource("TileSetAtlasSource_oqetf")
 
 [node name="chess_board_world" type="Node2D" unique_id=370065082]
 y_sort_enabled = true
@@ -38,6 +54,7 @@ slimeonly = ExtResource("4_nw52x")
 postslime = ExtResource("5_k61o4")
 chesspieces = ExtResource("6_rev1v")
 postchesspieces = ExtResource("7_jblkq")
+onlychess = ExtResource("8_k61o4")
 
 [node name="gui" parent="." unique_id=1938537687 instance=ExtResource("2_2odc3")]
 
@@ -64,10 +81,7 @@ platform_floor_layers = 0
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=99897498]
 zoom = Vector2(3.33, 3.33)
-limit_left = -3825
-limit_top = -2281
-limit_right = 4473
-limit_bottom = 2591
+limit_enabled = false
 position_smoothing_enabled = true
 rotation_smoothing_enabled = true
 editor_draw_limits = true
@@ -95,6 +109,9 @@ texture_repeat = 3
 scale = Vector2(5.095, 5.095)
 tile_map_data = PackedByteArray("AAD+/yzfAAAAAAAAAAD//yzfAAAAAAAAAAD//y3fAAAAAAAAAAAAAC3fAAAAAAAAAAABACzfAAAAAAAAAAAAACzfAAAAAAAAAAABAC3fAAAAAAAAAAABAC7fAAAAAAAAAAAAAC7fAAAAAAAAAAD//y7fAAAAAAAAAAD+/y7fAAAAAAAAAAD+/y3fAAAAAAAAAAD9/yzfAAAAAAAAAAD9/y3fAAAAAAAAAAD9/y7fAAAAAAAAAAACAC7fAAAAAAAAAAACAC3fAAAAAAAAAAACACzfAAAAAAAAAAACACvfAAAAAAAAAAABACvfAAAAAAAAAAAAACvfAAAAAAAAAAD+/yvfAAAAAAAAAAD9/yvfAAAAAAAAAAD//yvfAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAEAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAAAAAAAAAAAAAANAAEAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAA=")
 tile_set = SubResource("TileSet_2ih1v")
+
+[node name="bosses" type="Node2D" parent="." unique_id=1580333796]
+script = ExtResource("13_k61o4")
 
 [connection signal="pressed" from="gui/exit_option/exit_button" to="." method="_on_exit_button_pressed"]
 [connection signal="pressed" from="gui/settings_option/settings_button" to="." method="_on_settings_button_pressed"]

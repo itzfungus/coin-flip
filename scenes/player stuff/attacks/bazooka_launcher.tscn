@@ -1,14 +1,14 @@
-[gd_scene load_steps=4 format=3 uid="uid://b6tqa00d28vhd"]
+[gd_scene format=3 uid="uid://b6tqa00d28vhd"]
 
 [ext_resource type="Texture2D" uid="uid://cpoa5yk3cfsnf" path="res://assets/player/attacks/bazooka_launcher.png" id="1_kulkn"]
 [ext_resource type="Script" uid="uid://ci4788vfmycx1" path="res://scripts/player stuff/attacks/bazooka_launcher.gd" id="2_40fsl"]
 [ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="3_61apq"]
 
-[node name="bazooka_launcher" type="Sprite2D"]
+[node name="bazooka_launcher" type="Sprite2D" unique_id=1682534705]
 z_index = -9
 texture = ExtResource("1_kulkn")
 offset = Vector2(9.585, 2)
 script = ExtResource("2_40fsl")
 
-[node name="pellet_shooter" parent="." instance=ExtResource("3_61apq")]
+[node name="pellet_shooter" parent="." unique_id=720744397 instance=ExtResource("3_61apq")]
 position = Vector2(19, 0)

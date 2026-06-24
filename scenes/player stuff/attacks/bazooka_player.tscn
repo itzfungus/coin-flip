@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://dclo5s5c3wws1"]
+[gd_scene format=3 uid="uid://dclo5s5c3wws1"]
 
 [ext_resource type="Script" uid="uid://b2ymc04mwkdq5" path="res://scenes/player stuff/attacks/bazooka_player.gd" id="1_8g335"]
 [ext_resource type="Texture2D" uid="uid://bfjoafqxmsmvr" path="res://assets/player/attacks/bazooka_pellet.png" id="2_a2wh8"]
+[ext_resource type="Texture2D" uid="uid://dwo38slctp52a" path="res://assets/misc/explosion.png" id="3_a2wh8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_il6rx"]
 size = Vector2(18.46154, 18.46154)
@@ -16,48 +17,49 @@ radius = 12.3076935
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="bazooka_player" type="Area2D"]
+[node name="bazooka_player" type="Area2D" unique_id=935739127]
 top_level = true
 z_index = 4
 scale = Vector2(0.65, 0.65)
-collision_layer = 4
-collision_mask = 4
+collision_layer = 64
+collision_mask = 64
 script = ExtResource("1_8g335")
 
-[node name="SlimePellet" type="Sprite2D" parent="."]
+[node name="SlimePellet" type="Sprite2D" parent="." unique_id=963356889]
 texture = ExtResource("2_a2wh8")
 
-[node name="parrybox" type="Area2D" parent="."]
+[node name="parrybox" type="Area2D" parent="." unique_id=446405562]
 collision_layer = 0
 collision_mask = 32
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="parrybox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="parrybox" unique_id=230812229]
 position = Vector2(-1.8339892e-07, 0)
 shape = SubResource("RectangleShape2D_il6rx")
 
-[node name="hitbox" type="Area2D" parent="."]
+[node name="hitbox" type="Area2D" parent="." unique_id=1319831613]
 collision_layer = 0
 collision_mask = 0
 
-[node name="hitboxshape" type="CollisionShape2D" parent="hitbox"]
+[node name="hitboxshape" type="CollisionShape2D" parent="hitbox" unique_id=1343911689]
 shape = SubResource("CircleShape2D_il6rx")
 debug_color = Color(0.8576736, 0.29065415, 0.5705274, 0.41960785)
 
-[node name="impact_detector" type="Area2D" parent="."]
+[node name="impact_detector" type="Area2D" parent="." unique_id=337367207]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="impact_detector"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="impact_detector" unique_id=119877598]
 shape = SubResource("CircleShape2D_plcyx")
 
-[node name="bazooka_hit_delay" type="Timer" parent="."]
+[node name="bazooka_hit_delay" type="Timer" parent="." unique_id=460045248]
 wait_time = 0.25
 one_shot = true
 
-[node name="onhit_particle" type="CPUParticles2D" parent="."]
-position = Vector2(0, -6)
+[node name="onhit_particle" type="CPUParticles2D" parent="." unique_id=757276983]
+position = Vector2(0, 4.7683716e-07)
 emitting = false
-amount = 40
+amount = 20
+texture = ExtResource("3_a2wh8")
 one_shot = true
 speed_scale = 4.0
 explosiveness = 1.0
@@ -80,8 +82,8 @@ scale_amount_max = 4.0
 scale_amount_curve = SubResource("Curve_8g335")
 color = Color(0.2784314, 0.49019608, 0.7058824, 1)
 
+[connection signal="body_entered" from="." to="." method="_on_hitbox_body_entered"]
 [connection signal="area_entered" from="parrybox" to="." method="_on_area_entered"]
 [connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
-[connection signal="area_entered" from="impact_detector" to="." method="_on_area_entered"]
 [connection signal="body_entered" from="impact_detector" to="." method="_on_impact_detector_body_entered"]
 [connection signal="timeout" from="bazooka_hit_delay" to="." method="_on_bazookahit_delay_timeout"]

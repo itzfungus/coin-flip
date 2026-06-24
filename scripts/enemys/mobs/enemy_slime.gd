@@ -20,17 +20,17 @@ var stun := false
 
 func sprite_change() -> void:
 	if type == "enemy":
-		base.texture = load("res://assets/enemys/slime/base.png")
-		eyes.texture = load("res://assets/enemys/slime/eyes.png")
+		base.texture = load("uid://dfmestd2liqg7")
+		eyes.texture = load("uid://bss5umhnbmujv")
 	elif type == "dizzy":
-		base.texture = load("res://assets/enemys/dizzy_slime/base.png")
-		eyes.texture = load("res://assets/enemys/dizzy_slime/eyes.png")
+		base.texture = load("uid://cb3elitosxp6h")
+		eyes.texture = load("uid://c6uty52kjo1rf")
 	elif type == "shot":
-		base.texture = load("res://assets/enemys/shot_slime/base.png")
-		eyes.texture = load("res://assets/enemys/shot_slime/eyes.png")
+		base.texture = load("uid://nm5iborl27m")
+		eyes.texture = load("uid://cak4c7fx8ml7d")
 	elif type == "sunny":
-		base.texture = load("res://assets/enemys/sunny_slime/base.png")
-		eyes.texture = load("res://assets/enemys/sunny_slime/eyes.png")
+		base.texture = load("uid://b57c25ynkj2y1")
+		eyes.texture = load("uid://bdl4i2hack5tj")
 
 func _ready() -> void:
 	sprite_change()
@@ -191,4 +191,5 @@ func _on_stuntimer_timeout() -> void:
 
 
 func _on_aoe_hitbox_area_entered(area: Area2D) -> void:
+	Stats.coin_status = 0
 	take_damage(area.get_parent().damage + Stats.player_base_damage, area.get_parent().knockback + Stats.player_base_knockback)

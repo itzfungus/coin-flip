@@ -156,12 +156,12 @@ func _ready() -> void:
 	#"trail"
 	
 	PlayerProperties.attack_dir = {
-	"primary": "pellet",
+	"primary": "bazooka",
 	"secondary": "",
 	"mobility": ""
 	}
 	
-	set_weapon("primary", "pellet")
+	set_weapon("primary", "bazooka")
 	
 
 func take_damage(damage: float, knockback: float) -> void:

@@ -1,0 +1,282 @@
+[gd_scene format=3 uid="uid://bx5g451utciml"]
+
+[ext_resource type="Script" uid="uid://d2tfflwototr" path="res://scripts/enemys/boss/bishop_bro.gd" id="1_1xyh3"]
+[ext_resource type="Texture2D" uid="uid://bqjlvxt1jd0ux" path="res://assets/misc/damage_effect.png" id="2_426uf"]
+[ext_resource type="PackedScene" uid="uid://coxjaq1x1s0rn" path="res://scenes/global attacks/pellet_shooter.tscn" id="3_pu883"]
+[ext_resource type="Texture2D" uid="uid://dxu6tri1s6pu0" path="res://assets/enemys/bishop_bros/laser_white.png" id="4_pu883"]
+[ext_resource type="PackedScene" uid="uid://dclcktgbs7wxr" path="res://scenes/global attacks/trail_spawner.tscn" id="5_0h8ec"]
+[ext_resource type="Texture2D" uid="uid://dlnrmq1pqo0dd" path="res://assets/enemys/bishop_bros/light.png" id="5_pu883"]
+[ext_resource type="Texture2D" uid="uid://cjxlmkv8arjmu" path="res://assets/misc/healing_effect.png" id="6_hmlin"]
+[ext_resource type="AudioStream" uid="uid://b4yitrn77xe3r" path="res://assets/music/enpause.wav" id="7_426uf"]
+
+[sub_resource type="Curve" id="Curve_33rp1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_1xyh3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_426uf"]
+curve = SubResource("Curve_1xyh3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pu883"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1, 49.195, 1)
+emission_shape = 4
+emission_point_count = 1
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 20.0
+initial_velocity_max = 35.0
+angular_velocity_min = 197.05
+angular_velocity_max = 197.05
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 4.9999976
+linear_accel_max = 9.999997
+radial_accel_min = 52.279995
+radial_accel_max = 52.279995
+damping_min = 4.927
+damping_max = 13.623001
+scale_min = 4.0
+scale_max = 8.0
+scale_curve = SubResource("CurveTexture_426uf")
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_16ins"]
+radius = 14.0
+height = 40.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lph7c"]
+radius = 6.0
+height = 26.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_sl622"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_q6yku"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="Animation" id="Animation_gucj0"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_5x658"]
+resource_name = "idle"
+loop_mode = 1
+
+[sub_resource type="Animation" id="Animation_3ytlk"]
+resource_name = "moving"
+loop_mode = 1
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jmtdh"]
+_data = {
+&"RESET": SubResource("Animation_gucj0"),
+&"idle": SubResource("Animation_5x658"),
+&"moving": SubResource("Animation_3ytlk")
+}
+
+[sub_resource type="Animation" id="Animation_evfur"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_7lsvw"]
+resource_name = "hurt"
+length = 0.0667
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_evfur"]
+_data = {
+&"RESET": SubResource("Animation_evfur"),
+&"hurt": SubResource("Animation_7lsvw")
+}
+
+[sub_resource type="Curve" id="Curve_lph7c"]
+_data = [Vector2(0.05952382, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.7191011), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="bishop_bro" type="CharacterBody2D" unique_id=1594510880]
+z_index = 2
+collision_layer = 6
+collision_mask = 23
+platform_floor_layers = 0
+script = ExtResource("1_1xyh3")
+
+[node name="onhit_particle" type="CPUParticles2D" parent="." unique_id=487920293]
+position = Vector2(0, -6)
+emitting = false
+amount = 9
+texture = ExtResource("2_426uf")
+one_shot = true
+speed_scale = 4.0
+explosiveness = 1.0
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 15.0
+linear_accel_min = 31.58
+linear_accel_max = 31.58
+radial_accel_min = 18.95
+radial_accel_max = 46.5
+damping_max = 11.634
+angle_max = 720.0
+scale_amount_min = 2.0
+scale_amount_max = 2.5
+scale_amount_curve = SubResource("Curve_33rp1")
+color = Color(0.2784314, 0.49019608, 0.7058824, 1)
+
+[node name="pellet_shooter" parent="." unique_id=770817391 instance=ExtResource("3_pu883")]
+position = Vector2(0, -8)
+
+[node name="laser" type="Area2D" parent="." unique_id=982973504]
+visible = false
+position = Vector2(0, -13)
+collision_layer = 8
+collision_mask = 8
+
+[node name="laser_particle" type="GPUParticles2D" parent="laser" unique_id=745220658]
+position = Vector2(0, -38)
+amount = 50
+lifetime = 0.8
+speed_scale = 3.1
+explosiveness = 1.0
+randomness = 1.0
+fixed_fps = 0
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_pu883")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="laser" unique_id=321179093]
+position = Vector2(0, -33)
+shape = SubResource("CapsuleShape2D_16ins")
+disabled = true
+
+[node name="laser_sprite" type="Sprite2D" parent="laser" unique_id=572677647]
+position = Vector2(0, -35)
+texture = ExtResource("4_pu883")
+
+[node name="base" type="Sprite2D" parent="." unique_id=984475368]
+position = Vector2(0, -15)
+scale = Vector2(1.24, 1.24)
+texture = ExtResource("5_pu883")
+
+[node name="hurtbox" type="CollisionShape2D" parent="." unique_id=1697672371]
+position = Vector2(0, -13)
+shape = SubResource("CapsuleShape2D_lph7c")
+
+[node name="timerfirerate" type="Timer" parent="." unique_id=1246380076]
+wait_time = 0.1
+autostart = true
+
+[node name="stuntimer" type="Timer" parent="." unique_id=2060075160]
+wait_time = 0.25
+
+[node name="pellet_firerate" type="Timer" parent="." unique_id=2131389913]
+wait_time = 0.8
+one_shot = true
+
+[node name="trail_spawner" parent="." unique_id=1867913658 instance=ExtResource("5_0h8ec")]
+position = Vector2(0, -8)
+
+[node name="AreaRight" type="Area2D" parent="." unique_id=1843012602]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaRight" unique_id=1748287038]
+shape = SubResource("WorldBoundaryShape2D_sl622")
+
+[node name="AreaLeft" type="Area2D" parent="." unique_id=1610152193]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaLeft" unique_id=1318525628]
+shape = SubResource("WorldBoundaryShape2D_q6yku")
+
+[node name="movement_player" type="AnimationPlayer" parent="." unique_id=233310135]
+libraries/ = SubResource("AnimationLibrary_jmtdh")
+autoplay = &"idle"
+speed_scale = 2.0
+
+[node name="i_animation_player" type="AnimationPlayer" parent="." unique_id=1774864521]
+libraries/ = SubResource("AnimationLibrary_evfur")
+
+[node name="healing_paricle" type="CPUParticles2D" parent="." unique_id=546644629]
+z_index = 4096
+emitting = false
+amount = 3
+texture = ExtResource("6_hmlin")
+one_shot = true
+randomness = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(10.455, 0)
+gravity = Vector2(0, -50)
+radial_accel_max = 0.6
+tangential_accel_max = 2.11
+damping_max = 1.053
+scale_amount_curve = SubResource("Curve_lph7c")
+color = Color(0.7564044, 0.7564044, 0.7564044, 1)
+
+[node name="aoe_hitbox" type="Area2D" parent="." unique_id=330728002]
+collision_layer = 0
+collision_mask = 64
+
+[node name="hurtbox" type="CollisionShape2D" parent="aoe_hitbox" unique_id=1875026625]
+position = Vector2(0, -13)
+shape = SubResource("CapsuleShape2D_lph7c")
+debug_color = Color(0, 0.5950001, 0.7, 0)
+
+[node name="hitbox" type="Area2D" parent="." unique_id=1323633583]
+collision_layer = 8
+collision_mask = 8
+
+[node name="hurtbox" type="CollisionShape2D" parent="hitbox" unique_id=1743466079]
+position = Vector2(0, -13)
+shape = SubResource("CapsuleShape2D_lph7c")
+debug_color = Color(0, 0.5950001, 0.7, 0)
+
+[node name="ink_trail_scannner" type="Area2D" parent="." unique_id=1162093602]
+collision_layer = 0
+collision_mask = 128
+
+[node name="hurtbox" type="CollisionShape2D" parent="ink_trail_scannner" unique_id=1894881351]
+position = Vector2(0, -13)
+shape = SubResource("CapsuleShape2D_lph7c")
+debug_color = Color(0, 0.5950001, 0.7, 0)
+
+[node name="directionchange" type="Timer" parent="." unique_id=190264570]
+wait_time = 0.5
+
+[node name="laser_timer" type="Timer" parent="." unique_id=2133613345]
+wait_time = 5.0
+autostart = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1703621938]
+stream = ExtResource("7_426uf")
+autoplay = true
+
+[node name="enraged" type="Sprite2D" parent="." unique_id=2072501252]
+visible = false
+modulate = Color(0.376, 0.353, 0.58, 1)
+position = Vector2(0, -27)
+texture = ExtResource("2_426uf")
+
+[node name="shockwave_spawner" type="Marker2D" parent="." unique_id=2028950317]
+top_level = true
+
+[node name="shock_spawn_tip" type="Sprite2D" parent="shockwave_spawner" unique_id=2038174339]
+modulate = Color(0.376, 0.353, 0.58, 1)
+texture = ExtResource("2_426uf")
+
+[node name="shockwave_cooldown" type="Timer" parent="." unique_id=1982227897]
+wait_time = 2.5
+autostart = true
+
+[connection signal="area_entered" from="laser" to="." method="_on_hitbox_area_entered"]
+[connection signal="body_entered" from="laser" to="." method="_on_laser_body_entered"]
+[connection signal="timeout" from="timerfirerate" to="." method="_on_timerfirerate_timeout"]
+[connection signal="timeout" from="stuntimer" to="." method="_on_stuntimer_timeout"]
+[connection signal="timeout" from="pellet_firerate" to="." method="_on_pellet_firerate_timeout"]
+[connection signal="body_entered" from="AreaRight" to="." method="_on_area_left_body_entered"]
+[connection signal="body_exited" from="AreaRight" to="." method="_on_area_right_body_entered"]
+[connection signal="body_entered" from="AreaLeft" to="." method="_on_area_right_body_entered"]
+[connection signal="body_exited" from="AreaLeft" to="." method="_on_area_left_body_entered"]
+[connection signal="area_entered" from="aoe_hitbox" to="." method="_on_aoe_hitbox_area_entered"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="area_entered" from="ink_trail_scannner" to="." method="_on_ink_trail_scannner_area_entered"]
+[connection signal="timeout" from="directionchange" to="." method="_on_directionchange_timeout"]
+[connection signal="timeout" from="laser_timer" to="." method="_on_laser_timer_timeout"]
+[connection signal="timeout" from="shockwave_cooldown" to="." method="_on_shockwave_cooldown_timeout"]

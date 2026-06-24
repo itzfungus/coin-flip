@@ -8,3 +8,4 @@ var coin_flips : int
 var enemys_alive : int = 0
 var gambs := 25
 var real_kills : int = 0
+var bishop_kills := 0

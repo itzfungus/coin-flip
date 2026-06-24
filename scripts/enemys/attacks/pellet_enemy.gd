@@ -6,19 +6,19 @@ var type = "enemy"
 
 func _ready() -> void:
 	if type == "enemy":
-		sprite.texture = load("res://assets/enemys/slime/attack.png")
+		sprite.texture = load("uid://bppv2ohp7og78")
 	elif type == "dizzy":
-		sprite.texture = load("res://assets/enemys/dizzy_slime/attack.png")
+		sprite.texture = load("uid://cx0w4s8qq374d")
 	elif type == "shot":
-		sprite.texture = load("res://assets/enemys/shot_slime/attack.png")
+		sprite.texture = load("uid://btkq8kwwo3rr6")
 	elif type == "sunny":
-		sprite.texture = load("res://assets/enemys/sunny_slime/attack.png")
+		sprite.texture = load("uid://b6o6wjwmgj8nj")
 	elif type == "bob":
-		sprite.texture = load("res://assets/enemys/bob/attack.png")
+		sprite.texture = load("uid://7s42ddrdpa4q")
 	elif type == "ink":
-		sprite.texture = load("res://assets/enemys/ink/pellet.png")
+		sprite.texture = load("uid://b57c25ynkj2y1")
 	elif type == "doodoo":
-		sprite.texture = load("res://assets/enemys/doodoo bird/attack.png")
+		sprite.texture = load("uid://cgfnjdefifo17")
 
 func _physics_process(delta: float) -> void:
 	if not PlayerProperties.game_paused:

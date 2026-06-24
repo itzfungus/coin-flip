@@ -18,6 +18,7 @@ func _process(_delta: float) -> void:
 
 func _on_start_button_down() -> void:
 	var scene = load("res://scenes/worlds/chess_board_world.tscn")
+	scene = load("res://scenes/worlds/backyard_world.tscn")
 	get_tree().change_scene_to_packed(scene)
 
 func _on_tutorial_button_down() -> void:
